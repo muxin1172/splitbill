@@ -148,6 +148,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 .dock-people{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
 .dock-people::-webkit-scrollbar{display:none}
 .dp{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:14px;border:1.5px solid transparent;background:var(--soft);text-align:left}
+.dock-people.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .dp:hover{border-color:var(--line)}
 .dp.active{border-color:var(--ink);background:#fff}
 .dp small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
@@ -208,7 +209,8 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 .res-actions .btn{height:46px;padding:0 20px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#222;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 12px}}
+.update-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}
+@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 14px}.dock .arr{display:none}.dock-in{gap:8px;padding:8px}.dock{padding-left:8px;padding-right:8px}.dock-people{gap:5px}.dp{flex:1 0 auto;padding:6px 8px 6px 7px;gap:5px}.dp .av{width:8px;height:8px;font-size:0}.dp strong{white-space:nowrap;font-size:13.5px}.dp small{width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dp .cnt{display:none}}
 @media print{.top,.dock,.res-actions,.toast{display:none!important}body{background:#fff}.pcard,.res-meta div{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
@@ -297,7 +299,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 <!-- Dock -->
 <div class="dock" id="dock"><div class="dock-in">
   <div class="dock-people" id="dock-people" aria-label="每人应付，点击进入快速分配"></div>
-  <button class="btn accent" id="see-results">结算 →</button>
+  <button class="btn accent" id="see-results">结算<span class="arr"> →</span></button>
 </div></div>
 
 <!-- Review sheet -->
@@ -329,6 +331,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 
 <div class="viewer hidden" id="viewer"><img id="viewer-img" alt="小票大图"><button class="close" id="viewer-close">×</button></div>
 <div class="toast" id="toast"></div>
+<button class="update-bar hidden" id="update-bar">网页有新版本，点这里刷新</button>
 
 <script type="module">
 'use strict';
@@ -450,7 +453,7 @@ function renderHero(b){
   bar.classList.toggle('done',!b.unassignedCount);bar.firstElementChild.style.width=pct+'%';
 }
 function renderDock(b){
-  $('dock-people').innerHTML=b.owed.map(p=>`<button class="dp ${paintPerson===p.id?'active':''}" data-paint="${p.id}" title="点击后，点商品即可分配给 ${esc(p.name)}"><span class="av" style="background:${color(p.id)}">${initial(p.name)}</span><span><small>${esc(p.name)} · ${p.count} 项</small><strong>${money(p.total)}</strong></span></button>`).join('');
+  $('dock-people').innerHTML=b.owed.map(p=>`<button class="dp ${paintPerson===p.id?'active':''}" data-paint="${p.id}" title="点击后，点商品即可分配给 ${esc(p.name)}"><span class="av" style="background:${color(p.id)}">${initial(p.name)}</span><span><small>${esc(p.name)}<span class="cnt"> · ${p.count} 项</span></small><strong>${money(p.total)}</strong></span></button>`).join('');dockFade();
   $('see-results').disabled=!items.length||!people.length;
 }
 function renderExtras(b){
@@ -902,6 +905,8 @@ $('review-import').addEventListener('click',()=>{
 });
 
 /* ---------------- Results ---------------- */
+function dockFade(){const d=$('dock-people');d.classList.toggle('more',d.scrollLeft+d.clientWidth<d.scrollWidth-2)}
+$('dock-people').addEventListener('scroll',dockFade,{passive:true});addEventListener('resize',dockFade);
 function showEditor(){$('results').classList.add('hidden');$('editor').classList.remove('hidden');$('dock').classList.remove('hidden')}
 function showResults(){
   paintPerson=null;const b=render();
@@ -925,6 +930,12 @@ $('print').addEventListener('click',()=>window.print());
 $('copy').addEventListener('click',async()=>{const b=calc();const lines=[`🦊 小狐狸分账 · 总额 ${money(b.total)}`];for(const p of b.owed)lines.push(`${p.name}：${money(p.total)}`);if(b.unassigned)lines.push(`未分配：${money(b.unassigned)}`);
   try{await navigator.clipboard.writeText(lines.join('\n'));toast('已复制，可直接粘贴到群聊')}catch{toast('复制失败，请手动选择文字')}});
 
+/* ---------------- 新版本提醒：页面一直开着时，回到页面检查是否已发布新版 ---------------- */
+let pageTag=null;
+const fetchTag=()=>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')).catch(()=>null);
+if(location.protocol.startsWith('http')){fetchTag().then(t=>pageTag=t);
+  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!pageTag)return;const t=await fetchTag();if(t&&t!==pageTag)$('update-bar').classList.remove('hidden')});}
+$('update-bar').addEventListener('click',()=>location.reload());
 newBill();
 </script>
 </body>
