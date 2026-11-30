@@ -847,7 +847,7 @@ async function scan(){
   }catch(err){console.error(err);setScanStatus(`识别失败：${err.message||err}`,true)}
   finally{btn.disabled=false;photos.forEach(p=>p.busy=false);renderPhotos()}
 }
-$('scan').addEventListener('click',scan);
+$('scan').addEventListener('click',()=>{track('scan','识别小票');scan()});
 
 /* 客户端兜底去重 + 对账
    1) 合并“日期时间 + 合计”都相同的小票（模型把同一张拆成了两张时）
@@ -968,12 +968,16 @@ function showResults(){
       lines.push(`<div class="pl"><span>${esc(it.name||'未命名')}${sh.length>1?`<small>${it.custom?pctOf(r.shares[p.id])+'%':frac(r.shares[p.id])}</small>`:''}</span><span>${money(v)}</span></div>`)}
     return`<div class="pcard"><div class="pcard-head"><span class="av" style="background:${color(p.id)}">${initial(p.name)}</span><span class="nm">${esc(p.name)}</span><span class="tot">${money(p.total)}</span></div><div class="pcard-lines">${lines.join('')||'<div class="pl"><span>未分配商品</span><span></span></div>'}${p.tax?`<div class="pl sum"><span>分摊税费</span><span>${money(p.tax)}</span></div>`:''}</div></div>`}).join('');
 }
-$('see-results').addEventListener('click',showResults);
+$('see-results').addEventListener('click',()=>{track('results','点结算');showResults()});
 $('back').addEventListener('click',showEditor);
-$('print').addEventListener('click',()=>window.print());
+$('print').addEventListener('click',()=>{track('print','打印 / 导出 PDF');window.print()});
 $('copy').addEventListener('click',async()=>{const b=calc();const lines=[`🦊 小狐狸分账 · 总额 ${money(b.total)}`];for(const p of b.owed)lines.push(`${p.name}：${money(p.total)}`);if(b.unassigned)lines.push(`未分配：${money(b.unassigned)}`);
   try{await navigator.clipboard.writeText(lines.join('\n'));toast('已复制，可直接粘贴到群聊')}catch{toast('复制失败，请手动选择文字')}});
 
+/* ---------------- 访问统计（GoatCounter）：只记页面打开次数和三个按钮被点的次数，不用 cookie，不记录任何账单内容或照片；只在正式网址统计 ---------------- */
+const STATS_ON=location.hostname==='splitbill-fox.netlify.app';
+if(STATS_ON){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://splitbill-fox.goatcounter.com/count';document.head.appendChild(g)}
+function track(path,title){if(STATS_ON)try{window.goatcounter?.count?.({path,title,event:true})}catch{}}
 /* ---------------- 新版本提醒：页面一直开着时，回到页面检查是否已发布新版 ---------------- */
 let pageTag=null;
 const fetchTag=()=>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>r.headers.get('etag')||r.headers.get('last-modified')).catch(()=>null);
