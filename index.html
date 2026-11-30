@@ -44,8 +44,8 @@ input,select{outline:none}:focus-visible{outline:2px solid #eaa98f;outline-offse
 /* Section */
 .sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.sec-head h2{margin:0;font-size:16px;font-weight:650}
-.sec-head .meta{font-size:12px;color:var(--muted)}
+.sec-head h2{margin:0;font-size:16px;font-weight:650;white-space:nowrap;flex-shrink:0}
+.sec-head .meta{font-size:12px;color:var(--muted);text-align:right;min-width:0}
 .btn{height:38px;padding:0 15px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .btn:hover{border-color:#d6d2ca}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.btn.primary:hover{background:#000}
@@ -123,10 +123,11 @@ input,select{outline:none}:focus-visible{outline:2px solid #eaa98f;outline-offse
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:16px 0 6px}
 
 /* Extras: promo/tax */
-details.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:650}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;font-weight:650}
+details.sec>summary .ttl{white-space:nowrap;flex-shrink:0}
 details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary .meta{font-size:12px;color:var(--muted);font-weight:400}
-details.sec>summary:after{content:"›";font-size:20px;color:var(--muted);transform:rotate(90deg);transition:.2s;margin-left:8px}
+details.sec>summary .meta{flex:1;min-width:0;text-align:right;font-size:12px;line-height:1.5;color:var(--muted);font-weight:400}
+details.sec>summary:after{content:"›";flex-shrink:0;font-size:20px;color:var(--muted);transform:rotate(90deg);transition:.2s}
 details[open].sec>summary:after{transform:rotate(-90deg)}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
 .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
@@ -207,7 +208,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 .res-actions .btn{height:46px;padding:0 20px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#222;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr 1fr}.grid3 .field:first-child{grid-column:1/-1}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 12px}}
+@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 12px}}
 @media print{.top,.dock,.res-actions,.toast{display:none!important}body{background:#fff}.pcard,.res-meta div{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
@@ -253,7 +254,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
     </section>
 
     <details class="sec" id="extras">
-      <summary>优惠 · 税费 · 实付 <span class="meta" id="extras-meta"></span></summary>
+      <summary><span class="ttl">优惠 · 税费 · 实付</span><span class="meta" id="extras-meta"></span></summary>
       <div class="grid3">
         <div class="field"><label for="coupon-val">整单优惠</label><div class="pair"><input id="coupon-val" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="coupon-kind" aria-label="优惠方式"><option value="amount">减金额</option><option value="percent">减 %</option><option value="zhe">打几折</option></select></div></div>
         <div class="field"><label for="svc">服务费</label><div class="pair"><input id="svc" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="svc-kind" aria-label="服务费单位"><option value="percent">%</option><option value="amount">金额</option></select></div></div>
@@ -587,6 +588,20 @@ function toCanvas(file){return new Promise((res,rej)=>{const img=new Image();img
   c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c)};
   img.onerror=()=>rej(new Error('图片无法读取'));img.src=URL.createObjectURL(file)})}
 
+// <test:reconcileOrderDisc>
+/* 小票末尾的“总优惠”常常只是逐项优惠的汇总（有时逐项优惠还漏读了一两行）。
+   用 商品原价 − 优惠 + 税费 + 服务费 = 实付 的关系判断：总优惠已经包含逐项优惠时，只保留没被逐项读到的差额，避免重复扣。 */
+function reconcileOrderDisc({gross=0,dsum=0,od=0,tax=0,svc=0,total=0}){
+  const c=x=>Math.round((Number(x)||0)*100);
+  if(!c(od)||!c(dsum))return od;
+  if(Math.abs(c(od)-c(dsum))<=1)return 0;
+  if(c(total)>0){
+    const both=c(gross)-c(dsum)-c(od)+c(tax)+c(svc),asSummary=c(gross)-c(od)+c(tax)+c(svc);
+    if(Math.abs(both-c(total))>1&&Math.abs(asSummary-c(total))<=1)return Math.max(0,c(od)-c(dsum))/100;
+  }
+  return od;
+}
+// </test>
 function photoBalanced(o){const net=o.items.reduce((s,i)=>s+i.line_total-i.discount,0);
   return o.items.length>0&&((o.subtotal>0&&(Math.abs(net-o.subtotal)<.011||Math.abs(net-o.orderDisc-o.subtotal)<.011))||(!o.subtotal&&o.total>0&&Math.abs(net-o.orderDisc+o.tax+o.service-o.total)<.011))}
 // 倾斜程度：倾斜/卷曲时，长文字行的外接框会被“撑高”，(框高−字高)/框宽 ≈ sin(倾角)
@@ -726,7 +741,7 @@ function parsePhoto(lines){
   }
   if(!o.total&&o.paid&&!o.change)o.total=o.paid;
   const gross=o.items.reduce((s,i)=>s+i.line_total,0),dsum=o.items.reduce((s,i)=>s+i.discount,0);
-  if(o.orderDisc&&dsum&&Math.abs(o.orderDisc-dsum)<.011)o.orderDisc=0;     // 末尾的总优惠只是逐项优惠的汇总，不能再扣一次
+  if(o.orderDisc&&dsum&&Math.abs(o.orderDisc-dsum)<.011)o.orderDisc=0;
   // 小计+税=合计 对不上时（标签和金额错行很常见），用金额之间的加法关系重新认定
   const F=[...new Set([...o.footer,o.subtotal,o.tax,o.total].filter(x=>x>0).map(x=>Math.round(x*100)))];
   const ok=!o.total||(o.subtotal&&o.tax<o.subtotal&&[0,o.orderDisc].some(d=>Math.abs(o.subtotal-d+o.tax+o.service-o.total)<.011));
@@ -734,6 +749,7 @@ function parsePhoto(lines){
     for(const a of F)for(const b of F)for(const c of F)if(b<a&&a+b===c&&b>0){const sc=(Math.abs(a-net)<=1?10:0)+(Math.abs(a-Math.round(gross*100))<=1?5:0)+c/1e9;if(!best||sc>best.sc)best={a,b,c,sc}}
     if(best){o.subtotal=best.a/100;o.tax=best.b/100;o.total=best.c/100;o.service=0}}
   if(o.subtotal&&dsum&&Math.abs(gross-o.subtotal)<.011&&Math.abs(gross-dsum-o.subtotal)>.011)o.items.forEach(i=>i.discount=0);   // 小计说明商品价已是折后价            // 合计没读出来时，用支付金额兜底
+  {const ds=o.items.reduce((s,i)=>s+i.discount,0);o.orderDisc=reconcileOrderDisc({gross:o.items.reduce((s,i)=>s+i.line_total,0),dsum:ds,od:o.orderDisc,tax:o.tax,svc:o.service,total:o.total})}   // 末尾的总优惠只是逐项优惠的汇总，不能再扣一次
   o.items.forEach(i=>{if(i.alt)i.name=`${i.name}（${i.alt}）`});
   return o;
 }
@@ -783,7 +799,7 @@ function buildReceipts(photoResults){
   const groups=new Map();photoResults.forEach((p,i)=>{const r=find(i);groups.set(r,[...(groups.get(r)||[]),p])});
   const pick=(ps,k)=>ps.map(p=>p[k]).find(v=>v)||0;
   return[...groups.values()].map((ps,gi)=>{const items=mergeGroup(ps);
-    let od=pick(ps,'orderDisc');const dsum=items.reduce((s,i)=>s+(i.discount||0),0);if(od&&Math.abs(od-dsum)<.011)od=0;
+    const od=reconcileOrderDisc({gross:items.reduce((s,i)=>s+(i.line_total||0),0),dsum:items.reduce((s,i)=>s+(i.discount||0),0),od:pick(ps,'orderDisc'),tax:pick(ps,'tax'),svc:pick(ps,'service'),total:pick(ps,'total')});
     return{
     label:pick(ps,'store')||`小票 ${String.fromCharCode(65+gi)}`,datetime:[pick(ps,'date')||'',pick(ps,'time')||''].join(' ').trim(),
     photos:ps.map(p=>p.idx).sort((a,b)=>a-b),subtotal:pick(ps,'subtotal'),tax:pick(ps,'tax'),service_charge:pick(ps,'service'),order_discount:od,total:pick(ps,'total'),
