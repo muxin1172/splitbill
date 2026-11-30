@@ -56,5 +56,37 @@ else {
       fail(`跨照片合并：重叠的商品应合并成 5 行、TREBENT 保留 −0.44、优惠合计 12.89，实际 ${seq.length} 行、TREBENT ${tre.map(x => x.discount)}、合计 ${dsum}。某张照片切掉了优惠行时要用另一张读到的优惠`);
   }
 }
+
+// 用宜家实拍小票（逐行录入）检查单品优惠核对，以及均分时零头是否轮流分
+const fx = JSON.parse(readFileSync(new URL('./fixtures/ikea-receipt.json', import.meta.url), 'utf8'));
+const mk = () => fx.items.map(([name, line_total, discount]) => ({ name, qty: 1, line_total, discount }));
+const cd = html.match(/\/\/ <test:checkDiscounts>([\s\S]*?)\/\/ <\/test>/);
+if (!cd) fail('找不到 checkDiscounts（单品优惠核对），请保留它和前后的 test 标记');
+else {
+  const check = new Function(cd[1] + '\nreturn checkDiscounts;')();
+  const sum = (its) => Math.round(its.reduce((s, i) => s + i.discount, 0) * 100) / 100;
+  let its = mk(); let r = check(its, fx.savings);
+  if (r.suspects.length || r.fixed || sum(its) !== 53.58) fail(`单品优惠核对：正确识别的小票不应有可疑行或更正，实际可疑 ${r.suspects.map(i => i.name)}、更正 ${r.fixed?.item?.name}`);
+  for (const [k, wrong] of [[2, 0.94], [6, 0.50], [23, 7.54], [0, 1.25]]) {   // 读错 0.05 的各种情况
+    its = mk(); its[k].discount = wrong; r = check(its, fx.savings);
+    if (r.fixed?.item !== its[k] || sum(its) !== 53.58) fail(`单品优惠核对：${fx.items[k][0]} 优惠读成 ${wrong} 时，应按小票总优惠 53.58 更正回 ${fx.items[k][2]}，实际 ${its[k].discount}，合计 ${sum(its)}`);
+    its = mk(); its[k].discount = wrong; r = check(its, 0);
+    if (r.fixed || r.suspects.length !== 1 || r.suspects[0] !== its[k] || !its[k].flag) fail(`单品优惠核对：没有小票总优惠时，${fx.items[k][0]} 读成 ${wrong} 应只标出可疑、不改数`);
+  }
+  its = mk(); its[2].discount = 0.94; its[8].discount = 1.00; r = check(its, fx.savings);
+  if (r.fixed || r.suspects.length !== 2) fail('单品优惠核对：两行都可疑时不能自动更正，只能都标出来');
+}
+const pr = html.match(/\/\/ <test:proportion>([\s\S]*?)\/\/ <\/test>/);
+if (!pr) fail('找不到 proportion（按比例拆分），请保留它和前后的 test 标记');
+else {
+  const proportion = new Function(pr[1] + '\nreturn proportion;')();
+  for (const n of [2, 3, 4]) {
+    const got = {}, tot = {}; const ids = [...Array(n).keys()].map(i => 'p' + i); ids.forEach(k => tot[k] = 0);
+    for (const [, price, disc] of fx.items) { const a = proportion(Math.round((price - disc) * 100), ids.map(k => [k, 1]), got); ids.forEach(k => tot[k] += a[k]); }
+    const items = { ...tot }; const t = proportion(Math.round(fx.tax * 100), ids.map(k => [k, items[k]]), got); ids.forEach(k => tot[k] += t[k]);
+    const v = Object.values(tot), all = v.reduce((s, x) => s + x, 0);
+    if (all !== 33551 || Math.max(...v) - Math.min(...v) > 1) fail(`均分：${n} 人全部均分时每人最多差 1 分、合计 335.51，实际 ${v.map(x => (x / 100).toFixed(2)).join(' / ')}。零头要轮流分，不能总给同一个人`);
+  }
+}
 if (failed) process.exit(1);
 console.log('✓ index.html 检查通过');
