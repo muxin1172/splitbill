@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小狐狸分账 · AA 小票识别</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fur%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f08a3e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9622b%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22gold%22%20cx%3D%22.38%22%20cy%3D%22.32%22%20r%3D%22.75%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe98a%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23f6c23a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d99a12%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23fdf0ea%22/%3E%3Cpath%20d%3D%22M8.5%206.5%20Q10%205%2012%206.2%20L28%2018%20L11%2029%20Q7%2018%208.5%206.5%20Z%22%20fill%3D%22url%28%23fur%29%22/%3E%3Cpath%20d%3D%22M55.5%206.5%20Q54%205%2052%206.2%20L36%2018%20L53%2029%20Q57%2018%2055.5%206.5%20Z%22%20fill%3D%22url%28%23fur%29%22/%3E%3Cpath%20d%3D%22M12%2011%20L22%2019%20L13%2024%20Q11%2017%2012%2011%20Z%22%20fill%3D%22%234a2a1c%22/%3E%3Cpath%20d%3D%22M52%2011%20L42%2019%20L51%2024%20Q53%2017%2052%2011%20Z%22%20fill%3D%22%234a2a1c%22/%3E%3Cpath%20d%3D%22M7%2029%20Q8%2016%2022%2015.5%20L42%2015.5%20Q56%2016%2057%2029%20Q57%2037%2050%2043%20L36%2051%20Q32%2053%2028%2051%20L14%2043%20Q7%2037%207%2029%20Z%22%20fill%3D%22url%28%23fur%29%22/%3E%3Cpath%20d%3D%22M7.5%2031%20Q17%2030.5%2024%2037%20Q28%2041%2032%2041%20Q36%2041%2040%2037%20Q47%2030.5%2056.5%2031%20Q56%2038%2050%2043%20L36%2051%20Q32%2053%2028%2051%20L14%2043%20Q8%2038%207.5%2031%20Z%22%20fill%3D%22%23fffaf5%22/%3E%3Cellipse%20cx%3D%2222.5%22%20cy%3D%2228%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20fill%3D%22%231d1410%22/%3E%3Cellipse%20cx%3D%2241.5%22%20cy%3D%2228%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20fill%3D%22%231d1410%22/%3E%3Ccircle%20cx%3D%2223.6%22%20cy%3D%2226.6%22%20r%3D%221.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2242.6%22%20cy%3D%2226.6%22%20r%3D%221.1%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M28.6%2040.2%20Q32%2038.6%2035.4%2040.2%20Q35%2043%2032%2043.6%20Q29%2043%2028.6%2040.2%20Z%22%20fill%3D%22%231d1410%22/%3E%3Cg%20transform%3D%22rotate%28-10%2032%2053.5%29%22%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2254%22%20rx%3D%229.2%22%20ry%3D%228.6%22%20fill%3D%22%23c98a0c%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2253%22%20r%3D%228.4%22%20fill%3D%22url%28%23gold%29%22%20stroke%3D%22%23c98a0c%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2253%22%20r%3D%225.6%22%20fill%3D%22none%22%20stroke%3D%22%23e0a11b%22%20stroke-width%3D%221.1%22/%3E%3Cpath%20d%3D%22M32%2049.2%20L33.1%2051.9%20L36%2052.1%20L33.8%2054%20L34.5%2056.8%20L32%2055.3%20L29.5%2056.8%20L30.2%2054%20L28%2052.1%20L30.9%2051.9%20Z%22%20fill%3D%22%23e0a11b%22/%3E%3Cpath%20d%3D%22M26.5%2050%20Q27.5%2047.4%2030%2046.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff6c8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cpath%20d%3D%22M23.6%2046.2%20Q25.4%2047.6%2026.4%2046.4%22%20fill%3D%22none%22%20stroke%3D%22%234a2a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M40.4%2046.2%20Q38.6%2047.6%2037.6%2046.4%22%20fill%3D%22none%22%20stroke%3D%22%234a2a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{
+  "onnxruntime-web":"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.all.bundle.min.mjs",
+  "ppu-ocv/canvas-web":"https://cdn.jsdelivr.net/npm/ppu-ocv@4.0.1/index.canvas-web.js"
+}}</script>
+<style>
+:root{
+  --bg:#f5f4f0;--card:#fff;--ink:#1d1d1b;--ink2:#55534f;--muted:#94918b;--line:#ebe8e2;--soft:#f8f7f4;
+  --accent:#d0603e;--accent-soft:#fdf0ea;--ok:#2f8a5f;--ok-soft:#e8f5ee;--warn:#b7791f;--warn-soft:#fdf4e3;
+  --r:14px;--r-sm:10px;--shadow:0 1px 2px rgba(30,25,20,.04),0 8px 24px rgba(30,25,20,.05);
+}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{outline:none}:focus-visible{outline:2px solid #eaa98f;outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 150px}
+
+/* Top bar */
+.top{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand .logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px #f6d9cc;flex-shrink:0}.brand .fox{width:32px;height:33px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.15}.brand .bt small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.02em}.brand .bt b{font-weight:700}.brand .bt em{font-style:normal;color:var(--accent)}
+.top-actions{display:flex;gap:6px}
+.icon-btn{height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.icon-btn:hover{border-color:#d6d2ca}
+.dot{width:7px;height:7px;border-radius:50%;background:#cfcac2}.dot.on{background:var(--ok)}
+
+/* Hero */
+.hero{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 18px;margin:4px 0 14px}
+.hero-label{font-size:13px;color:var(--muted)}
+.hero-amt{font-size:46px;font-weight:300;letter-spacing:-.035em;line-height:1.1;margin:4px 0 2px}
+.hero-amt.done{color:var(--ok)}
+.hero-sub{font-size:13px;color:var(--ink2)}
+.progress{height:6px;border-radius:9px;background:#f0ede7;overflow:hidden;margin:16px 0 0}
+.progress>span{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+.progress.done>span{background:var(--ok)}
+
+/* Section */
+.sec{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:16px;font-weight:650}
+.sec-head .meta{font-size:12px;color:var(--muted)}
+.btn{height:38px;padding:0 15px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#d6d2ca}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.btn.primary:hover{background:#000}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{height:32px;padding:0 11px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+
+/* Photos */
+.drop{border:1.5px dashed #dcd6cc;border-radius:var(--r);padding:26px 16px;text-align:center;background:var(--soft);transition:.15s;cursor:pointer}
+.drop:hover,.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{display:block;font-size:15px;margin-bottom:4px}.drop span{font-size:13px;color:var(--muted)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.ph{position:relative;flex:0 0 72px;height:92px;border-radius:10px;overflow:hidden;background:#eee;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph .n{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:0 5px;border-radius:5px}
+.ph .x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:22px;text-align:center}
+.ph.busy:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:200% 100%;animation:shine 1.2s infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+.ph-add{flex:0 0 72px;height:92px;border-radius:10px;border:1.5px dashed #dcd6cc;color:var(--muted);font-size:24px;display:grid;place-items:center;background:var(--soft)}
+.ph-add:hover{border-color:var(--accent);color:var(--accent)}
+.scan-row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.scan-status{font-size:13px;color:var(--ink2);flex:1;min-width:160px}
+.scan-status.err{color:#b4472c}
+
+/* People */
+.people{display:flex;gap:8px;flex-wrap:wrap}
+.pchip{display:flex;align-items:center;gap:7px;height:38px;padding:0 6px 0 4px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.pchip input{border:0;background:transparent;width:4.5em;font-size:14px;font-weight:600}
+.pchip .rm{width:22px;height:22px;border-radius:50%;color:#b9b4ac;font-size:15px}.pchip .rm:hover{color:var(--accent);background:#fff}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.av.sm{width:22px;height:22px;font-size:10px}
+.padd{height:38px;padding:0 14px;border-radius:99px;border:1.5px dashed #dcd6cc;color:var(--ink2);font-size:13px;font-weight:600}
+.padd:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Items */
+.paint-banner{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:var(--r-sm);padding:10px 12px;margin-bottom:10px;font-size:13px}
+.paint-banner b{font-weight:650}.paint-banner button{margin-left:auto;color:#fff;background:rgba(255,255,255,.16);border-radius:8px;padding:5px 10px;font-size:12px}
+.items{display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px 14px;position:relative;background:#fff;transition:border-color .15s,box-shadow .15s}
+.item:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:transparent}
+.item.unassigned:before{background:var(--accent)}
+.item.flash{box-shadow:0 0 0 2px var(--accent-soft)}
+.paint .item{cursor:pointer}.paint .item:hover{border-color:var(--accent)}
+.paint .item .r1 *,.paint .item .r2 *,.paint .item .extra{pointer-events:none}.paint .item .r1 .name{color:var(--ink)}
+.r1{display:flex;align-items:center;gap:8px}
+.r1 .name{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;padding:2px 0;font-size:15px;font-weight:600;background:transparent}
+.r1 .name:hover{border-bottom-color:var(--line)}.r1 .name:focus{border-bottom-color:var(--accent)}
+.amt{text-align:right;white-space:nowrap;font-weight:650;font-size:16px}
+.amt s{display:block;font-size:11px;color:var(--muted);font-weight:400;line-height:1}
+.del{width:26px;height:26px;border-radius:7px;color:#bdb8b0;font-size:18px}.del:hover{color:var(--accent);background:var(--soft)}
+.r2{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.num{width:58px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--soft);padding:0 7px;font-size:13px;color:var(--ink)}
+.num.qty{width:44px}
+.tag{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.tag.disc{background:var(--accent-soft);border-color:#f3d3c5;color:#b4522f}
+.more{font-size:12px;color:var(--ink2);padding:3px 7px;border-radius:6px}.more:hover{background:var(--soft)}
+.extra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:9px;font-size:13px;color:var(--ink2)}
+.extra select{height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 4px}
+.extra label{display:flex;align-items:center;gap:5px}
+.assign{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px 0 4px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--muted)}
+.chip:not(.on) .av{background:#e6e2db!important;color:#a7a199}
+.chip.on{background:var(--accent-soft);border-color:#f0c8b7;color:#9c4426;font-weight:600}
+.chip.on .av{color:#fff}
+.chip select{border:0;background:transparent;font-size:12px;font-weight:700;color:#9c4426;margin-left:2px;padding:0}
+.chip .pct{width:44px;height:22px;border:1px solid #f0c8b7;border-radius:7px;background:#fff;font-size:12px;font-weight:700;color:#9c4426;text-align:right;padding:0 4px;margin-left:2px;-moz-appearance:textfield}
+.chip .pct::-webkit-inner-spin-button,.chip .pct::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.chip i{font-style:normal;font-size:12px;margin-left:1px}
+.split-note{margin-top:6px;font-size:12px;color:var(--muted)}
+.aa-all{height:28px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--accent);border:1px solid #f0c8b7;background:var(--accent-soft)}.aa-all:hover{filter:brightness(.97)}
+.sec-head .right{display:flex;align-items:center;gap:10px}
+.all{height:30px;padding:0 10px;border-radius:99px;font-size:12px;color:var(--ink2);border:1px dashed #d6d1c8}.all:hover{border-color:var(--accent);color:var(--accent)}
+.add-item{width:100%;height:44px;margin-top:10px;border-radius:12px;border:1.5px dashed #dcd6cc;color:var(--ink2);font-size:14px;font-weight:600}
+.add-item:hover{border-color:var(--accent);color:var(--accent)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:16px 0 6px}
+
+/* Extras: promo/tax */
+details.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:650}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .meta{font-size:12px;color:var(--muted);font-weight:400}
+details.sec>summary:after{content:"›";font-size:20px;color:var(--muted);transform:rotate(90deg);transition:.2s;margin-left:8px}
+details[open].sec>summary:after{transform:rotate(-90deg)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.field input,.field select{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--soft)}
+.field .pair{display:flex;gap:6px}.field .pair select{width:92px;flex-shrink:0}
+.explain{margin:4px 0 2px;padding:10px 12px;border-radius:12px;background:var(--bg,#f6f4ef);font-size:13px;line-height:1.75;color:#555}.explain:empty{display:none}.explain b{color:#222;font-weight:600}.explain .hint{color:#b5562f}
+.eligible{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:9px;font-size:13px}
+.eligible label{display:block;margin:4px 0}
+.help{font-size:12px;color:var(--muted);margin:10px 0 0}
+.warn-text{font-size:12px;color:#b4472c;margin-top:8px}
+.check{border-radius:var(--r-sm);padding:11px 13px;font-size:13px;background:var(--warn-soft);color:var(--warn);margin-top:12px}
+.check.ok{background:var(--ok-soft);color:var(--ok)}
+.check b{display:block;margin-bottom:2px}
+
+/* Dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+.dock-in{max-width:720px;margin:0 auto;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(30,25,20,.14);padding:10px;display:flex;gap:10px;align-items:center}
+.dock-people{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.dock-people::-webkit-scrollbar{display:none}
+.dp{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:14px;border:1.5px solid transparent;background:var(--soft);text-align:left}
+.dp:hover{border-color:var(--line)}
+.dp.active{border-color:var(--ink);background:#fff}
+.dp small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.dp strong{display:block;font-size:14px;line-height:1.2}
+.dock .btn{height:46px;border-radius:14px;padding:0 16px}
+
+/* Modals */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,18,15,.45);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.modal{align-items:center}}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:88vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;box-shadow:0 -10px 50px rgba(0,0,0,.2)}
+@media(min-width:700px){.sheet{border-radius:22px}}
+.sheet-head{padding:18px 20px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sheet-head h3{margin:0;font-size:18px}.sheet-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.sheet-body{padding:4px 20px 10px;overflow-y:auto}
+.sheet-foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.close{width:32px;height:32px;border-radius:50%;background:var(--soft);font-size:18px;color:var(--ink2);flex-shrink:0}
+.rc{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.rc-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:var(--soft);font-size:13px}
+.rc-head b{font-size:14px}
+.rline{display:flex;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid #f2f0ec;font-size:14px}
+.rline input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);flex-shrink:0}
+.rline .nm{flex:1;min-width:0}.rline .nm small{display:block;font-size:11px;color:var(--muted)}
+.rline.off .nm,.rline.off .p{opacity:.45}
+.rline .p{white-space:nowrap;font-weight:600}
+.badge{font-size:10px;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.badge.merge{background:#eaf1fb;color:#3d659c}.badge.dup{background:var(--warn-soft);color:var(--warn)}.badge.blur{background:#f3efe9;color:#8b7f70}
+.recon{padding:9px 12px;border-top:1px solid #f2f0ec;font-size:12px}
+.recon.ok{color:var(--ok)}.recon.bad{color:var(--warn)}
+.opt{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin:10px 0}
+.opt input{accent-color:var(--ink)}
+.kv{font-size:13px;color:var(--ink2);margin:10px 0 4px}
+.set-field{margin:12px 0}.set-field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.set-field input,.set-field select{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--soft)}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.raw{margin:10px 0;font-size:13px;color:var(--ink2)}.raw summary{cursor:pointer}.raw-h{font-size:12px;color:var(--muted);margin:10px 0 4px}.raw pre{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:12px;margin:0;max-height:220px;overflow:auto}
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.viewer img{max-width:94vw;max-height:88vh;object-fit:contain}
+.viewer .close{position:absolute;right:16px;top:16px;background:rgba(255,255,255,.15);color:#fff}
+
+/* Results */
+.res-hero{text-align:center;padding:26px 10px 8px}
+.res-hero .ico{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);font-size:26px}
+.res-hero .ico.bad{background:var(--warn-soft);color:var(--warn)}
+.res-hero h1{margin:0;font-size:26px;font-weight:700}
+.res-hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.res-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 14px}
+.res-meta div{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:12px;text-align:center}
+.res-meta span{display:block;font-size:12px;color:var(--muted)}.res-meta b{font-size:16px}
+.pcard{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:10px}
+.pcard-head{display:flex;align-items:center;gap:10px}
+.pcard-head .nm{font-size:16px;font-weight:650;flex:1}
+.pcard-head .tot{font-size:24px;font-weight:650;letter-spacing:-.02em}
+.pcard-lines{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.pl{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;color:var(--ink2)}
+.pl small{color:var(--muted);margin-left:6px}
+.pl.sum{color:var(--muted);border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
+.res-actions{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.res-actions .btn{height:46px;padding:0 20px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#222;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr 1fr}.grid3 .field:first-child{grid-column:1/-1}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 12px}}
+@media print{.top,.dock,.res-actions,.toast{display:none!important}body{background:#fff}.pcard,.res-meta div{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg class="fox" viewBox="3 3 58 60" aria-hidden="true"><defs><linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3e"/><stop offset="1" stop-color="#d9622b"/></linearGradient><radialGradient id="gold" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe98a"/><stop offset=".6" stop-color="#f6c23a"/><stop offset="1" stop-color="#d99a12"/></radialGradient></defs><path d="M8.5 6.5 Q10 5 12 6.2 L28 18 L11 29 Q7 18 8.5 6.5 Z" fill="url(#fur)"/><path d="M55.5 6.5 Q54 5 52 6.2 L36 18 L53 29 Q57 18 55.5 6.5 Z" fill="url(#fur)"/><path d="M12 11 L22 19 L13 24 Q11 17 12 11 Z" fill="#4a2a1c"/><path d="M52 11 L42 19 L51 24 Q53 17 52 11 Z" fill="#4a2a1c"/><path d="M7 29 Q8 16 22 15.5 L42 15.5 Q56 16 57 29 Q57 37 50 43 L36 51 Q32 53 28 51 L14 43 Q7 37 7 29 Z" fill="url(#fur)"/><path d="M7.5 31 Q17 30.5 24 37 Q28 41 32 41 Q36 41 40 37 Q47 30.5 56.5 31 Q56 38 50 43 L36 51 Q32 53 28 51 L14 43 Q8 38 7.5 31 Z" fill="#fffaf5"/><ellipse cx="22.5" cy="28" rx="3.1" ry="3.9" fill="#1d1410"/><ellipse cx="41.5" cy="28" rx="3.1" ry="3.9" fill="#1d1410"/><circle cx="23.6" cy="26.6" r="1.1" fill="#fff"/><circle cx="42.6" cy="26.6" r="1.1" fill="#fff"/><path d="M28.6 40.2 Q32 38.6 35.4 40.2 Q35 43 32 43.6 Q29 43 28.6 40.2 Z" fill="#1d1410"/><g transform="rotate(-10 32 53.5)"><ellipse cx="32" cy="54" rx="9.2" ry="8.6" fill="#c98a0c"/><circle cx="32" cy="53" r="8.4" fill="url(#gold)" stroke="#c98a0c" stroke-width="1"/><circle cx="32" cy="53" r="5.6" fill="none" stroke="#e0a11b" stroke-width="1.1"/><path d="M32 49.2 L33.1 51.9 L36 52.1 L33.8 54 L34.5 56.8 L32 55.3 L29.5 56.8 L30.2 54 L28 52.1 L30.9 51.9 Z" fill="#e0a11b"/><path d="M26.5 50 Q27.5 47.4 30 46.6" fill="none" stroke="#fff6c8" stroke-width="1.2" stroke-linecap="round"/></g><path d="M23.6 46.2 Q25.4 47.6 26.4 46.4" fill="none" stroke="#4a2a1c" stroke-width="1.1" stroke-linecap="round"/><path d="M40.4 46.2 Q38.6 47.6 37.6 46.4" fill="none" stroke="#4a2a1c" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="bt"><b><em>小狐狸</em>分账</b><small>AA · 小票识别 · 本地运行</small></span></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="open-settings">识别设置</button>
+      <button class="icon-btn" id="reset">清空</button>
+    </div>
+  </header>
+
+  <!-- EDITOR -->
+  <div id="editor">
+    <section class="hero" aria-live="polite">
+      <div class="hero-label" id="hero-label">待分配</div>
+      <div class="hero-amt" id="hero-amt">$0.00</div>
+      <div class="hero-sub" id="hero-sub">上传小票或手动添加商品开始</div>
+      <div class="progress" id="progress"><span style="width:0"></span></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><h2>小票</h2><span class="meta" id="photo-meta">可多张 · 支持长小票分段拍</span></div>
+      <div id="photo-zone"></div>
+      <div class="scan-row" id="scan-row">
+        <button class="btn primary" id="scan">✦ 识别商品</button>
+        <span class="scan-status" id="scan-status"></span>
+      </div>
+      <input id="file" type="file" accept="image/*" multiple hidden>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><h2>成员</h2><span class="meta">点名字可修改</span></div>
+      <div class="people" id="people"></div>
+    </section>
+
+    <section class="sec" id="items-sec">
+      <div class="sec-head"><h2>商品 <span class="meta" id="item-count"></span></h2><span class="right"><span class="meta" id="assign-meta"></span><button class="aa-all" id="aa-all" title="所有商品都由全部成员平均分摊">全部 AA</button></span></div>
+      <div id="paint-banner"></div>
+      <div class="items" id="items"></div>
+      <button class="add-item" id="add-item">＋ 手动添加商品</button>
+    </section>
+
+    <details class="sec" id="extras">
+      <summary>优惠 · 税费 · 实付 <span class="meta" id="extras-meta"></span></summary>
+      <div class="grid3">
+        <div class="field"><label for="coupon-val">整单优惠</label><div class="pair"><input id="coupon-val" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="coupon-kind" aria-label="优惠方式"><option value="amount">减金额</option><option value="percent">减 %</option><option value="zhe">打几折</option></select></div></div>
+        <div class="field"><label for="svc">服务费</label><div class="pair"><input id="svc" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="svc-kind" aria-label="服务费单位"><option value="percent">%</option><option value="amount">金额</option></select></div></div>
+        <div class="field"><label for="tax">税费</label><div class="pair"><input id="tax" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="tax-kind" aria-label="税费单位"><option value="percent">%</option><option value="amount">金额</option></select></div></div>
+      </div>
+      <div class="grid3" style="grid-template-columns:1fr">
+        <div class="field"><label for="coupon-scope">整单优惠适用于</label><select id="coupon-scope"><option value="all">所有商品</option><option value="selected">部分商品</option></select></div>
+      </div>
+      <div id="eligible" class="eligible hidden"></div>
+      <div class="grid3" style="grid-template-columns:1fr auto">
+        <div class="field"><label for="paid">小票实付金额（用于核对）</label><input id="paid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="选填"></div>
+        <div class="field"><label>&nbsp;</label><button class="btn" id="set-paid">用计算金额</button></div>
+      </div>
+      <div id="explain" class="explain"></div>
+      <p class="help">整单优惠按适用商品金额比例分摊；服务费按折后金额计算，税费按（折后金额＋服务费）计算，两者都按各人消费比例分摊。</p>
+      <div id="calc-warn" class="warn-text hidden"></div>
+      <div id="check" class="check"></div>
+    </details>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="hidden">
+    <div class="res-hero"><div class="ico" id="res-ico">✓</div><h1 id="res-title">分账完成</h1><p id="res-desc">每个人应付多少，一目了然。</p></div>
+    <div class="res-meta">
+      <div><span>商品原价</span><b id="rm-raw"></b></div>
+      <div><span>优惠合计</span><b id="rm-disc"></b></div>
+      <div><span>税费</span><b id="rm-tax"></b></div>
+      <div><span>总额</span><b id="rm-total"></b></div>
+    </div>
+    <div id="res-warn" class="check hidden" style="margin-bottom:12px"></div>
+    <div id="res-people"></div>
+    <div class="res-actions">
+      <button class="btn primary" id="copy">复制结算文字</button>
+      <button class="btn" id="back">返回修改</button>
+      <button class="btn ghost" id="print">打印 / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dock -->
+<div class="dock" id="dock"><div class="dock-in">
+  <div class="dock-people" id="dock-people" aria-label="每人应付，点击进入快速分配"></div>
+  <button class="btn accent" id="see-results">结算 →</button>
+</div></div>
+
+<!-- Review sheet -->
+<div class="modal hidden" id="review"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="review-title">
+  <div class="sheet-head"><div><h3 id="review-title">确认识别结果</h3><p id="review-sub"></p></div><button class="close" data-close="review">×</button></div>
+  <div class="sheet-body" id="review-body"></div>
+  <div class="sheet-foot">
+    <label class="opt" style="margin:0;flex:1"><input type="checkbox" id="review-replace" checked> 替换当前商品列表</label>
+    <button class="btn" data-close="review">取消</button>
+    <button class="btn primary" id="review-import">导入</button>
+  </div>
+</div></div>
+
+<!-- Settings sheet -->
+<div class="modal hidden" id="settings"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="sheet-head"><div><h3 id="settings-title">识别设置</h3><p>本地识别，不调用 API，照片不上传</p></div><button class="close" data-close="settings">×</button></div>
+  <div class="sheet-body">
+    <div class="set-field"><label for="ocr-model">识别模型（PaddleOCR PP-OCRv6，中英文通用）</label>
+      <select id="ocr-model">
+        <option value="small">高精度 · small（约 31 MB，推荐）</option>
+        <option value="tiny">轻量 · tiny（约 6 MB，更快，适合手机流量）</option>
+        <option value="medium">最高精度 · medium（约 83 MB，适合模糊、低对比的照片）</option>
+      </select></div>
+    <label class="set-field" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="ocr-unwarp" style="margin-top:3px"><span>自动展平卷曲 / 倾斜的小票（推荐，多下载约 30 MB，每张多约 1 秒）</span></label>
+    <p class="note">识别使用百度开源的 PaddleOCR 视觉模型（PP-OCRv6），通过 ONNX Runtime 在你的浏览器里运行，不调用任何 API，照片不上传。首次使用会下载模型，之后由浏览器缓存。<br>拍照建议：小票铺平、正对拍摄、光线均匀；长小票可以分段拍，相邻两张留 2–3 行重叠，方便自动拼接去重。</p>
+  </div>
+  <div class="sheet-foot"><span style="flex:1"></span><button class="btn primary" id="lang-save">保存</button></div>
+</div></div>
+
+<div class="viewer hidden" id="viewer"><img id="viewer-img" alt="小票大图"><button class="close" id="viewer-close">×</button></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+'use strict';
+const $=id=>document.getElementById(id);
+const COLORS=['#d0603e','#5f8f80','#5f7fb3','#a97fb0','#c0973f','#7a8f7c','#a8726e','#7671b5'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cents=n=>Math.max(0,Math.round((Number(n)||0)*100));
+let CUR='$';
+const money=c=>CUR+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* ---------------- State ---------------- */
+let people=[],items=[],photos=[],pseq=0,iseq=0,phseq=0,paintPerson=null,lastScan=null;
+
+function newBill(){
+  people=[{id:++pseq,name:'我'},{id:++pseq,name:'朋友'}];items=[];paintPerson=null;CUR='$';
+  $('coupon-val').value='0';$('coupon-kind').value='amount';$('coupon-scope').value='all';$('svc').value='0';$('svc-kind').value='percent';$('tax').value='0';$('tax-kind').value='percent';$('paid').value='';
+  photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];lastScan=null;setScanStatus('');
+  renderAll();
+}
+
+/* ---------------- Calculation (integer cents, largest remainder) ---------------- */
+function proportion(total,entries){
+  const out={};entries.forEach(([k])=>out[k]=0);if(total<=0||!entries.length)return out;
+  const w=entries.map(([k,v])=>[k,Math.max(0,Number(v)||0)]),sum=w.reduce((s,x)=>s+x[1],0);if(!sum)return out;
+  const parts=w.map(([k,v],i)=>{const ex=total*v/sum;return{k,b:Math.floor(ex),r:ex-Math.floor(ex),i}});
+  let rem=total-parts.reduce((s,x)=>s+x.b,0);parts.sort((a,b)=>b.r-a.r||a.i-b.i);
+  parts.forEach(p=>{if(rem>0){p.b++;rem--}out[p.k]=p.b});return out;
+}
+function calc(){
+  const warnings=[];let raw=0,disc=0;const per=[];
+  for(const it of items){
+    const qty=Math.max(1,Math.floor(Number(it.qty)||1)),r=qty*cents(it.price);
+    const d=it.discType==='percent'?Math.round(r*Math.min(100,Math.max(0,Number(it.disc)||0))/100):cents(it.disc);
+    const fd=Math.min(r,d);if(d>r)warnings.push(`${it.name||'未命名'}：单品优惠超过原价，已封顶`);
+    raw+=r;disc+=fd;per.push({id:it.id,raw:r,itemDisc:fd,base:r-fd,net:0,orderDisc:0,taxable:it.taxable,shares:it.shares});
+  }
+  const scopeAll=$('coupon-scope').value==='all';
+  const elig=per.filter(x=>scopeAll||items.find(i=>i.id===x.id)?.eligible);
+  const eligTotal=elig.reduce((s,x)=>s+x.base,0);
+  const cp=Math.max(0,Number($('coupon-val').value)||0);
+  const ck=$('coupon-kind').value;let zhe=cp>10?cp/10:cp;     // “85”按 8.5 折理解
+  let od=ck==='percent'?Math.round(eligTotal*Math.min(cp,100)/100):ck==='zhe'?(cp>0?eligTotal-Math.round(eligTotal*Math.min(zhe,10)/10):0):cents(cp);
+  if(od>eligTotal){if(od)warnings.push('整单优惠超过适用商品金额，已封顶');od=eligTotal}
+  const dist=proportion(od,elig.map(x=>[x.id,x.base]));per.forEach(x=>{x.orderDisc=dist[x.id]||0;x.net=x.base-x.orderDisc});
+  const afterDisc=raw-disc-od,sv=Math.max(0,Number($('svc').value)||0),tv=Math.max(0,Number($('tax').value)||0);
+  const svc=$('svc-kind').value==='percent'?Math.round(afterDisc*sv/100):cents(sv);
+  const taxOnly=$('tax-kind').value==='percent'?Math.round((afterDisc+svc)*tv/100):cents(tv);
+  const tax=svc+taxOnly;
+  const pItems=Object.fromEntries(people.map(p=>[p.id,0])),pTaxable=Object.fromEntries(people.map(p=>[p.id,0])),pCount=Object.fromEntries(people.map(p=>[p.id,0]));
+  let unassigned=0,unassignedCount=0,net=0;
+  for(const r of per){
+    net+=r.net;
+    const parts=people.filter(p=>Number(r.shares[p.id])>0).map(p=>[p.id,r.shares[p.id]]);
+    if(!parts.length){unassigned+=r.net;unassignedCount++;continue}
+    const a=proportion(r.net,parts);
+    for(const p of people){const c=a[p.id]||0;pItems[p.id]+=c;if(r.taxable)pTaxable[p.id]+=c;if(r.shares[p.id]>0)pCount[p.id]++}
+  }
+  const taxableSum=Object.values(pTaxable).reduce((s,x)=>s+x,0);
+  const taxAlloc=proportion(tax,people.map(p=>[p.id,taxableSum?pTaxable[p.id]:pItems[p.id]]));   // 没勾“应税”就按全部消费分摊
+  const owed=people.map(p=>({...p,items:pItems[p.id],tax:taxAlloc[p.id]||0,count:pCount[p.id],total:pItems[p.id]+(taxAlloc[p.id]||0)}));
+  const total=raw-disc-od+tax,splitTotal=owed.reduce((s,p)=>s+p.total,0);
+  const taxUnallocated=0;
+  return{raw,disc,od,tax,svc,taxOnly,afterDisc,eligTotal,cp,ck,zhe,total,net,per,owed,unassigned,unassignedCount,splitTotal,taxUnallocated,warnings,
+    complete:items.length>0&&people.length>0&&unassignedCount===0&&!taxUnallocated};
+}
+
+/* ---------------- Render ---------------- */
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a||1}
+function frac(v){for(let d=1;d<=12;d++){const n=Math.round(v*d);if(n>0&&Math.abs(v-n/d)<1e-6){const g=gcd(n,d);return`${n/g}/${d/g}`}}return(v*100).toFixed(0)+'%'}
+function fracOptions(v){const base=[[1,6],[1,5],[1,4],[1,3],[2,5],[1,2],[3,5],[2,3],[3,4],[4,5],[5,6]];const list=base.map(([n,d])=>n/d);if(!list.some(x=>Math.abs(x-v)<1e-6))list.push(v);list.sort((a,b)=>a-b);return list.map(x=>`<option value="${x}" ${Math.abs(x-v)<1e-6?'selected':''}>${frac(x)}</option>`).join('')}
+const color=pid=>COLORS[people.findIndex(p=>p.id===pid)%COLORS.length];
+const initial=n=>esc((n||'?').trim().slice(0,1)||'?');
+
+function renderPhotos(){
+  const z=$('photo-zone');
+  if(!photos.length){z.innerHTML=`<div class="drop" id="drop" role="button" tabindex="0"><b>📷 上传或拍摄小票</b><span>可一次选多张；重复拍、长小票分段拍都没关系，会自动去重 · 本地识别，照片不上传</span></div>`;$('scan-row').classList.add('hidden')}
+  else{
+    z.innerHTML=`<div class="strip">${photos.map((p,i)=>`<div class="ph ${p.busy?'busy':''}"><img src="${p.url}" data-view="${p.id}" alt="小票 ${i+1}"><span class="n">#${i+1}</span><button class="x" data-rm-photo="${p.id}" aria-label="移除第 ${i+1} 张">×</button></div>`).join('')}<button class="ph-add" id="ph-add" aria-label="继续添加">＋</button></div>`;
+    $('scan-row').classList.remove('hidden');
+  }
+  $('photo-meta').textContent=photos.length?`${photos.length} 张`:'可多张 · 支持长小票分段拍';
+}
+function renderPeople(){
+  $('people').innerHTML=people.map(p=>`<div class="pchip"><span class="av" style="background:${color(p.id)}">${initial(p.name)}</span><input data-pname="${p.id}" value="${esc(p.name)}" maxlength="10" aria-label="成员名字"><button class="rm" data-rm-person="${p.id}" aria-label="删除 ${esc(p.name)}">×</button></div>`).join('')+`<button class="padd" id="add-person">＋ 添加</button>`;
+}
+function renderItems(b){
+  const list=$('items');
+  $('items-sec').classList.toggle('paint',!!paintPerson);
+  const pp=people.find(p=>p.id===paintPerson);
+  $('paint-banner').innerHTML=pp?`<div class="paint-banner"><span class="av sm" style="background:${color(pp.id)}">${initial(pp.name)}</span><span>正在给 <b>${esc(pp.name)}</b> 分配 · 点商品即可勾选/取消</span><button id="paint-done">完成</button></div>`:'';
+  if(!items.length){list.innerHTML=`<div class="empty">还没有商品。识别小票，或手动添加。</div>`}
+  else list.innerHTML=items.map(it=>{
+    const r=b.per.find(x=>x.id===it.id),sel=people.filter(p=>it.shares[p.id]>0);
+    const chips=people.map(p=>{const on=it.shares[p.id]>0;return`<span class="chip ${on?'on':''}"><button data-toggle="${p.id}" data-item="${it.id}" aria-pressed="${on}" style="display:inline-flex;align-items:center;gap:5px"><span class="av sm" style="background:${color(p.id)}">${initial(p.name)}</span>${esc(p.name)}</button>${on&&sel.length>1&&it.custom?`<input class="pct" type="number" min="0" max="100" step="1" inputmode="decimal" data-ratio="${p.id}" data-item="${it.id}" value="${pctOf(it.shares[p.id])}" aria-label="${esc(p.name)} 负责的百分比"><i>%</i>`:''}</span>`}).join('');
+    const split=sel.length>1?(it.custom?`<button class="all" data-even="${it.id}">改回均分</button>`:`<button class="all" data-custom="${it.id}" title="不是平均分时，可以设置每人负责百分之几">按比例</button>`):'';
+    const hasDisc=r.itemDisc>0;
+    return`<article class="item ${sel.length?'':'unassigned'}" data-item-id="${it.id}">
+      <div class="r1"><input class="name" data-field="name" data-item="${it.id}" value="${esc(it.name)}" placeholder="商品名称"><div class="amt">${hasDisc?`<s>${money(r.raw)}</s>`:''}${money(r.base)}</div><button class="del" data-del="${it.id}" aria-label="删除商品">×</button></div>
+      <div class="r2"><input class="num qty" type="number" min="1" step="1" inputmode="numeric" data-field="qty" data-item="${it.id}" value="${it.qty}" aria-label="数量"> × <input class="num" type="number" min="0" step="0.01" inputmode="decimal" data-field="price" data-item="${it.id}" value="${it.price}" aria-label="单价">
+        ${hasDisc?`<span class="tag disc">优惠 −${money(r.itemDisc)}</span>`:''}${it.src?`<span class="tag" title="来自照片">${esc(it.src)}</span>`:''}
+        <button class="more" data-more="${it.id}">${it.open?'收起':'优惠/税'}</button></div>
+      ${it.open?`<div class="extra"><label>单品优惠 <input class="num" type="number" min="0" step="0.01" data-field="disc" data-item="${it.id}" value="${it.disc}"></label><select data-field="discType" data-item="${it.id}"><option value="amount" ${it.discType==='amount'?'selected':''}>金额</option><option value="percent" ${it.discType==='percent'?'selected':''}>%</option></select><label><input type="checkbox" data-field="taxable" data-item="${it.id}" ${it.taxable?'checked':''}> 应税</label></div>`:''}
+      <div class="assign">${people.length?chips:'<span class="note">先添加成员</span>'}${people.length>1?`<button class="all" data-all="${it.id}">${sel.length===people.length?'清空':'全员'}</button>`:''}${split}</div>
+      ${it.custom&&sel.length>1?`<div class="split-note">${sel.map(p=>`${esc(p.name)} ${pctOf(it.shares[p.id])}% = ${money(proportion(r.net,sel.map(q=>[q.id,it.shares[q.id]]))[p.id]||0)}`).join(' · ')}</div>`:''}
+    </article>`}).join('');
+  $('item-count').textContent=items.length?`· ${items.length} 项`:'';
+  const done=items.filter(it=>people.some(p=>it.shares[p.id]>0)).length;
+  $('assign-meta').textContent=items.length?`已分配 ${done}/${items.length}`:'';
+}
+function renderHero(b){
+  const amt=$('hero-amt'),bar=$('progress');
+  if(!items.length){$('hero-label').textContent='账单总额';amt.textContent=money(0);amt.classList.remove('done');$('hero-sub').textContent='上传小票或手动添加商品开始';bar.classList.remove('done');bar.firstElementChild.style.width='0';return}
+  const assigned=b.net-b.unassigned,pct=b.net?Math.round(assigned/b.net*100):100;
+  if(b.unassignedCount){$('hero-label').textContent=`待分配 · ${b.unassignedCount} 项`;amt.textContent=money(b.unassigned);amt.classList.remove('done')}
+  else{$('hero-label').textContent='全部分配完成';amt.textContent=money(b.total);amt.classList.add('done')}
+  const bits=[`总额 ${money(b.total)}`];if(b.disc+b.od)bits.push(`已优惠 ${money(b.disc+b.od)}`);if(b.tax)bits.push(`含税费 ${money(b.tax)}`);
+  $('hero-sub').textContent=bits.join(' · ');
+  bar.classList.toggle('done',!b.unassignedCount);bar.firstElementChild.style.width=pct+'%';
+}
+function renderDock(b){
+  $('dock-people').innerHTML=b.owed.map(p=>`<button class="dp ${paintPerson===p.id?'active':''}" data-paint="${p.id}" title="点击后，点商品即可分配给 ${esc(p.name)}"><span class="av" style="background:${color(p.id)}">${initial(p.name)}</span><span><small>${esc(p.name)} · ${p.count} 项</small><strong>${money(p.total)}</strong></span></button>`).join('');
+  $('see-results').disabled=!items.length||!people.length;
+}
+function renderExtras(b){
+  const bits=[];if(b.od)bits.push(`优惠 −${money(b.od)}`);if(b.tax)bits.push(`税费/服务费 ${money(b.tax)}`);if($('paid').value.trim())bits.push(`实付 ${money(cents($('paid').value))}`);
+  $('extras-meta').textContent=bits.join(' · ')||'选填';
+  const ex=[],sv=Number($('svc').value)||0,tv=Number($('tax').value)||0;
+  if(b.od){
+    if(b.ck==='percent')ex.push(`整单优惠 减 ${b.cp}%：${money(b.eligTotal)} × ${b.cp}% = <b>−${money(b.od)}</b>`+(b.cp>=50?`<br><span class="hint">提示：减 ${b.cp}% 相当于打 ${+((100-b.cp)/10).toFixed(2)} 折。如果是“打 ${+(b.cp/10).toFixed(2)} 折”，请把方式改成“打几折”。</span>`:''));
+    else if(b.ck==='zhe')ex.push(`整单优惠 打 ${+b.zhe.toFixed(2)} 折：${money(b.eligTotal)} × ${+(b.zhe*10).toFixed(1)}% = ${money(b.eligTotal-b.od)}，即 <b>−${money(b.od)}</b>`);
+    else ex.push(`整单优惠：<b>−${money(b.od)}</b>`);
+  }
+  if(b.svc)ex.push(`服务费${$('svc-kind').value==='percent'?` ${sv}%：${money(b.afterDisc)} × ${sv}% =`:'：'} <b>${money(b.svc)}</b>`);
+  if(b.taxOnly)ex.push(`税费${$('tax-kind').value==='percent'?` ${tv}%：(${money(b.afterDisc)}${b.svc?' + '+money(b.svc):''}) × ${tv}% =`:'：'} <b>${money(b.taxOnly)}</b>`);
+  if(ex.length)ex.push(`应付合计：${money(b.raw-b.disc)}${b.od?' − '+money(b.od):''}${b.tax?' + '+money(b.tax):''} = <b>${money(b.total)}</b>`);
+  $('explain').innerHTML=ex.join('<br>');
+  const el=$('eligible');
+  if($('coupon-scope').value==='selected'){el.classList.remove('hidden');el.innerHTML='<b>参与整单优惠的商品：</b>'+(items.map(it=>`<label><input type="checkbox" data-elig="${it.id}" ${it.eligible?'checked':''}> ${esc(it.name||'未命名')}</label>`).join('')||'<span class="note">暂无商品</span>')}else el.classList.add('hidden');
+  $('calc-warn').classList.toggle('hidden',!b.warnings.length);$('calc-warn').textContent=b.warnings.join('；');
+  const paidKnown=$('paid').value.trim()!=='',diff=paidKnown?cents($('paid').value)-b.total:0,gap=b.total-b.splitTotal;
+  const ok=b.complete&&gap===0&&paidKnown&&diff===0,c=$('check');c.className='check'+(ok?' ok':'');
+  if(ok)c.innerHTML='<b>✓ 金额一致</b>每人合计 = 账单金额 = 实付金额';
+  else{const n=[];if(!items.length)n.push('请先添加商品');if(b.unassignedCount)n.push(`${b.unassignedCount} 项商品未分配（${money(b.unassigned)}）`);if(b.taxUnallocated)n.push(`没有商品标记为应税，${money(b.taxUnallocated)} 税费无法分摊`);if(paidKnown&&diff)n.push(`与实付相差 ${money(Math.abs(diff))}（${diff>0?'实付更高，可能漏了商品或服务费':'计算更高，可能有重复商品或漏了优惠'}）`);if(!paidKnown&&items.length)n.push('填写小票实付金额可自动核对');c.innerHTML='<b>请核对</b>'+n.map(esc).join('<br>')}
+}
+function render(){const b=calc();renderItems(b);renderHero(b);renderDock(b);renderExtras(b);return b}
+function renderAll(){renderPhotos();renderPeople();render()}
+let pending=false;const soon=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;render()})};
+
+/* ---------------- Item / people edits ---------------- */
+const itemById=id=>items.find(x=>x.id===Number(id));
+function makeItem(o={}){return{id:++iseq,name:'',qty:1,price:0,disc:0,discType:'amount',taxable:false,eligible:true,shares:{},open:false,src:'',...o}}
+function togglePerson(it,pid){pid=Number(pid);it.custom=false;it.lock=[];const ids=people.filter(p=>it.shares[p.id]>0).map(p=>p.id);
+  if(ids.includes(pid)){it.shares[pid]=0;const rest=ids.filter(x=>x!==pid);rest.forEach(id=>it.shares[id]=1/rest.length)}
+  else{ids.push(pid);ids.forEach(id=>it.shares[id]=1/ids.length)}}
+const pctOf=v=>Math.round((v||0)*1000)/10;
+const evenAll=it=>{it.shares={};it.custom=false;it.lock=[];people.forEach(p=>it.shares[p.id]=1/people.length)};
+// 改某人的百分比：剩下的由“还没手动改过的人”平分；都改过了，就调整最早改的那个人，保证合计 100%
+function setPct(it,pid,v){pid=Number(pid);const sel=people.filter(p=>it.shares[p.id]>0).map(p=>p.id);
+  v=Math.max(0,Math.min(1,v));it.lock=(it.lock||[]).filter(id=>id!==pid&&sel.includes(id));
+  let free=sel.filter(id=>id!==pid&&!it.lock.includes(id));if(!free.length&&it.lock.length)free=[it.lock.shift()];
+  const lockedSum=it.lock.reduce((s,id)=>s+it.shares[id],0);v=Math.min(v,1-lockedSum);
+  it.shares[pid]=v;const rem=Math.max(0,1-lockedSum-v);free.forEach(id=>it.shares[id]=rem/free.length);it.lock.push(pid)}
+function setRatio(it,pid,t){pid=Number(pid);const sel=people.filter(p=>it.shares[p.id]>0).map(p=>p.id);if(sel.length<=1){it.shares[pid]=1;return}
+  const others=sel.filter(id=>id!==pid),rem=1-t,ow=others.reduce((s,id)=>s+it.shares[id],0);it.shares[pid]=t;others.forEach(id=>it.shares[id]=ow>0?rem*(it.shares[id]/ow):rem/others.length)}
+
+$('aa-all').addEventListener('click',()=>{if(!items.length){toast('还没有商品');return}if(!people.length){toast('先添加成员');return}
+  items.forEach(evenAll);paintPerson=null;render();toast(`已将 ${items.length} 项商品设为全员 AA`)});
+$('items').addEventListener('click',e=>{
+  const t=e.target;
+  if(paintPerson&&!t.closest('[data-toggle],[data-all],[data-ratio]')){const card=t.closest('.item');if(card){togglePerson(itemById(card.dataset.itemId),paintPerson);render()}return}
+  const tg=t.closest('[data-toggle]');if(tg){togglePerson(itemById(tg.dataset.item),tg.dataset.toggle);render();return}
+  const al=t.closest('[data-all]');if(al){const it=itemById(al.dataset.all);const full=people.every(p=>it.shares[p.id]>0);if(full){it.shares={};it.custom=false}else evenAll(it);render();return}
+  const cu=t.closest('[data-custom]');if(cu){const it=itemById(cu.dataset.custom);it.custom=true;it.lock=[];render();t.closest('.item')?.querySelector('.pct')?.focus();return}
+  const ev=t.closest('[data-even]');if(ev){const it=itemById(ev.dataset.even);const ids=people.filter(p=>it.shares[p.id]>0).map(p=>p.id);ids.forEach(id=>it.shares[id]=1/ids.length);it.custom=false;it.lock=[];render();return}
+  const dl=t.closest('[data-del]');if(dl){items=items.filter(x=>x.id!==Number(dl.dataset.del));render();toast('已删除');return}
+  const mo=t.closest('[data-more]');if(mo){const it=itemById(mo.dataset.more);it.open=!it.open;render();return}
+});
+$('items').addEventListener('change',e=>{
+  const x=e.target;if(x.dataset.ratio){setPct(itemById(x.dataset.item),x.dataset.ratio,(Number(x.value)||0)/100);render();return}
+  const it=itemById(x.dataset.item),f=x.dataset.field;if(!it||!f)return;
+  if(f==='name')it.name=x.value.trim();if(f==='qty')it.qty=Math.max(1,Math.min(999,Math.floor(Number(x.value)||1)));
+  if(f==='price')it.price=Math.max(0,Number(x.value)||0);if(f==='disc')it.disc=Math.max(0,Number(x.value)||0);
+  if(f==='discType')it.discType=x.value;if(f==='taxable')it.taxable=x.checked;soon();
+});
+$('add-item').addEventListener('click',()=>{const it=makeItem({taxable:false});items.push(it);render();const c=$('items').lastElementChild;c?.scrollIntoView({behavior:'smooth',block:'center'});c?.querySelector('.name')?.focus()});
+$('people').addEventListener('click',e=>{
+  if(e.target.closest('#add-person')){if(people.length>=12){toast('最多 12 人');return}const id=++pseq;people.push({id,name:`成员${people.length+1}`});renderPeople();render();const f=$('people').querySelector(`[data-pname="${id}"]`);f?.focus();f?.select();return}
+  const rm=e.target.closest('[data-rm-person]');if(rm){const id=Number(rm.dataset.rmPerson);people=people.filter(p=>p.id!==id);if(paintPerson===id)paintPerson=null;
+    for(const it of items){delete it.shares[id];const act=people.filter(p=>it.shares[p.id]>0),s=act.reduce((a,p)=>a+it.shares[p.id],0);act.forEach(p=>it.shares[p.id]/=s)}renderPeople();render()}
+});
+$('people').addEventListener('change',e=>{const id=e.target.dataset.pname;if(!id)return;const p=people.find(x=>x.id===Number(id));if(p)p.name=e.target.value.trim()||p.name;renderPeople();render()});
+$('dock-people').addEventListener('click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;const id=Number(b.dataset.paint);paintPerson=paintPerson===id?null:id;render();if(paintPerson&&!$('results').classList.contains('hidden'))showEditor();if(paintPerson)$('items-sec').scrollIntoView({behavior:'smooth',block:'start'})});
+$('paint-banner').addEventListener('click',e=>{if(e.target.closest('#paint-done')){paintPerson=null;render()}});
+['coupon-val','coupon-kind','coupon-scope','svc','svc-kind','tax','tax-kind','paid'].forEach(id=>{$(id).addEventListener('change',()=>render());$(id).addEventListener('input',()=>soon())});
+$('eligible').addEventListener('change',e=>{const it=itemById(e.target.dataset.elig);if(it){it.eligible=e.target.checked;render()}});
+$('set-paid').addEventListener('click',()=>{$('paid').value=(calc().total/100).toFixed(2);render()});
+$('reset').addEventListener('click',()=>{if(confirm('清空当前账单（商品、照片、优惠）？')){newBill();showEditor();toast('已清空')}});
+
+/* ---------------- Photos ---------------- */
+async function sha256(file){const buf=await file.arrayBuffer();const h=await crypto.subtle.digest('SHA-256',buf);return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function addPhotos(files){
+  let added=0,same=0,bad=0;
+  for(const f of files){
+    if(!f.type.startsWith('image/')){bad++;continue}
+    if(photos.length>=20){toast('最多 20 张');break}
+    const hash=await sha256(f);
+    if(photos.some(p=>p.hash===hash)){same++;continue}       // 完全相同的文件：直接跳过
+    photos.push({id:++phseq,file:f,hash,url:URL.createObjectURL(f),busy:false});added++;
+  }
+  renderPhotos();
+  const msg=[];if(added)msg.push(`已添加 ${added} 张`);if(same)msg.push(`${same} 张与已上传的完全相同，已跳过`);if(bad)msg.push(`${bad} 个非图片文件已跳过`);
+  if(msg.length)toast(msg.join(' · '));
+  if(added)setScanStatus(lastScan?'照片有变化，可重新识别（会对全部照片统一去重）':'');
+}
+$('file').addEventListener('change',e=>{if(e.target.files?.length)addPhotos([...e.target.files]);e.target.value=''});
+$('photo-zone').addEventListener('click',e=>{
+  if(e.target.closest('#drop,#ph-add')){$('file').click();return}
+  const rm=e.target.closest('[data-rm-photo]');if(rm){const i=photos.findIndex(p=>p.id===Number(rm.dataset.rmPhoto));if(i>=0){URL.revokeObjectURL(photos[i].url);photos.splice(i,1)}renderPhotos();return}
+  const v=e.target.closest('[data-view]');if(v){$('viewer-img').src=photos.find(p=>p.id===Number(v.dataset.view)).url;$('viewer').classList.remove('hidden')}
+});
+$('photo-zone').addEventListener('keydown',e=>{if(e.target.id==='drop'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('file').click()}});
+['dragover','dragenter'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();$('drop')?.classList.add('drag')}));
+document.addEventListener('dragleave',()=>$('drop')?.classList.remove('drag'));
+document.addEventListener('drop',e=>{e.preventDefault();$('drop')?.classList.remove('drag');if(e.dataTransfer?.files?.length)addPhotos([...e.dataTransfer.files])});
+document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(fs.length)addPhotos(fs)});
+$('viewer').addEventListener('click',e=>{if(e.target.id!=='viewer-img')$('viewer').classList.add('hidden')});
+
+/* ---------------- Settings ---------------- */
+const getModelKey=()=>localStorage.getItem('splitbill.ocrModel')||'small';
+const getUnwarp=()=>localStorage.getItem('splitbill.unwarp')!=='0';
+function openSettings(){$('ocr-model').value=getModelKey();$('ocr-unwarp').checked=getUnwarp();$('settings').classList.remove('hidden')}
+$('open-settings').addEventListener('click',openSettings);
+$('lang-save').addEventListener('click',()=>{localStorage.setItem('splitbill.ocrModel',$('ocr-model').value);localStorage.setItem('splitbill.unwarp',$('ocr-unwarp').checked?'1':'0');$('settings').classList.add('hidden');toast('已保存，下次识别生效')});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)$(c.dataset.close).classList.add('hidden');if(e.target.classList.contains('modal'))e.target.classList.add('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal,.viewer').forEach(m=>m.classList.add('hidden'))});
+
+/* ---------------- 本地 OCR：PaddleOCR PP-OCRv6（ppu-paddle-ocr + ONNX Runtime Web，浏览器内运行，不调用 API） ---------------- */
+function setScanStatus(t,err){const s=$('scan-status');s.textContent=t;s.classList.toggle('err',!!err)}
+const OCR_LIB='https://cdn.jsdelivr.net/npm/ppu-paddle-ocr@6.7.1/web/index.js';
+const OCR_SIZE={tiny:'约 6 MB',small:'约 31 MB',medium:'约 83 MB'};
+let ocrSvc=null,ocrKey='';
+async function getOcr(){
+  const key=getModelKey()+(getUnwarp()?'+u':'');
+  if(ocrSvc&&ocrKey===key)return ocrSvc;
+  const lib=await import(OCR_LIB).catch(()=>{throw new Error('识别引擎加载失败，请检查网络后重试')});
+  if(ocrSvc){await ocrSvc.destroy().catch(()=>{});ocrSvc=null}
+  const model={tiny:lib.V6_TINY_MODEL,small:lib.V6_SMALL_MODEL,medium:lib.V6_MEDIUM_MODEL}[key]||lib.V6_SMALL_MODEL;
+  let svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3},...(getUnwarp()?{unwarping:{enabled:true}}:{})});
+  try{await svc.initialize();svc.canUnwarp=getUnwarp()}
+  catch(e){if(!getUnwarp())throw e;svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3}});await svc.initialize();svc.canUnwarp=false}   // 展平模型下载失败就不展平
+  ocrSvc=svc;ocrKey=key;return svc;
+}
+// 图片转 canvas（过大的照片先缩到长边 2400px，PaddleOCR 自己做其余预处理）
+function toCanvas(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{
+  const k=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c)};
+  img.onerror=()=>rej(new Error('图片无法读取'));img.src=URL.createObjectURL(file)})}
+
+function photoBalanced(o){const net=o.items.reduce((s,i)=>s+i.line_total-i.discount,0);
+  return o.items.length>0&&((o.subtotal>0&&(Math.abs(net-o.subtotal)<.011||Math.abs(net-o.orderDisc-o.subtotal)<.011))||(!o.subtotal&&o.total>0&&Math.abs(net-o.orderDisc+o.tax+o.service-o.total)<.011))}
+// 倾斜程度：倾斜/卷曲时，长文字行的外接框会被“撑高”，(框高−字高)/框宽 ≈ sin(倾角)
+function tiltOf(res){const b=res.map(x=>x.box);if(b.length<5)return 0;const hs=b.map(x=>x.height).sort((a,c)=>a-c),hm=hs[Math.floor(hs.length*.3)];
+  const t=b.filter(x=>x.width>6*hm).map(x=>(x.height-hm)/x.width).sort((a,c)=>a-c);return t.length<6||t[Math.floor(t.length/2)]<.012?0:t[Math.floor(t.length*.75)]}   // 长行太少或多数行是平的：不算倾斜
+/* ---- 按坐标重建行：把同一高度的文字框（品名列、数量列、金额列）拼回一行 ---- */
+function rowsFromBoxes(results){
+  const ws=results.filter(r=>r.text&&r.text.trim()).map(r=>({t:r.text.trim(),c:r.confidence*100,x:r.box.x,w:r.box.width,xc:r.box.x+r.box.width/2,cy0:r.box.y+r.box.height/2,h:Math.max(1,r.box.height)}));
+  // 估计照片倾斜角：试 -6°~6°，选让“左右分开的文字框落在同一水平线上”最多的角度
+  let bestT=0,bestScore=-1;
+  for(let deg=-6;deg<=6.001;deg+=.25){const t=Math.tan(deg*Math.PI/180);let score=0;
+    for(const a of ws)for(const b of ws){if(a===b||Math.abs(a.xc-b.xc)<2*a.h)continue;if(Math.abs((a.cy0-t*a.xc)-(b.cy0-t*b.xc))<.25*Math.min(a.h,b.h)){score++;break}}
+    if(score>bestScore||(score===bestScore&&Math.abs(t)<Math.abs(bestT))){bestScore=score;bestT=t}}
+  ws.forEach(w=>w.cy=w.cy0-bestT*w.xc);
+  ws.sort((a,b)=>a.cy-b.cy);
+  const rows=[];
+  for(const w of ws){let best=null,bd=Infinity;
+    for(const r of rows.slice(-8)){const d=Math.abs(w.cy-r.cy);
+      if(r.ws.some(o=>Math.min(o.x+o.w,w.x+w.w)-Math.max(o.x,w.x)>.3*Math.min(o.w,w.w)))continue;   // 左右重叠的两个框是上下两行，不能拼在一起
+      if(d<.5*Math.max(w.h,r.h)&&d<bd){bd=d;best=r}}
+    if(best){best.ws.push(w);best.cy=best.ws.reduce((s,x)=>s+x.cy,0)/best.ws.length;best.h=best.ws.reduce((s,x)=>s+x.h,0)/best.ws.length}
+    else rows.push({cy:w.cy,h:w.h,ws:[w]})}
+  return rows.sort((a,b)=>a.cy-b.cy).map(r=>{r.ws.sort((a,b)=>a.x-b.x);return{text:r.ws.map(w=>w.t).join(' '),conf:Math.min(...r.ws.map(w=>w.c))}});
+}
+
+/* ---- 行解析 ---- */
+const RX={
+  sub:/小计|sub\s*-?\s*total|net\s*total/i,
+  total:/合计|总计|总额|应付|应收|实付|实收|付款金额|grand\s*total|\btotal\b|amount\s*due|balance\s*due/i,
+  svc:/服务费|service|\bsvc\b/i,
+  tax:/税|\b[g6c]st\b|\bvat\b|\btax\b/i,
+  disc:/优惠|折扣|折让|立减|满减|减免|抹零|让利|discount|coupon|promo|voucher|saving|\bdisc\b/i,
+  orderDisc:/整单|满减|全单|总优惠|抹零|order|bill/i,
+  skip:/\d+\s*ite[mn]s?\b|ite[mn]\(s\)|customer|dine\s*in|take\s*away|堂食|外带|打包|找零|现金|支付宝|微信|银联|刷卡|银行卡|积分|会员|电话|地址|日期|时间|单号|订单|流水|桌号|台号|收银|发票|谢谢|欢迎|人数|件数|tel\b|cash|change|visa|master|card|tender|payment|paid|rounding|\btip|item\(?s\)?|\bpax\b|table|cashier|waiter|invoice|receipt|thank|welcome|\bqty\b|price|amount|数量|单价|金额|品名|名称|\barticles?\b|\bsku\b|\bupc\b/i,
+};
+const CUR_TOK=/^(?:[¥$€£]|[S53]\$|RM|HK\$|NT\$|SGD|RMB|CNY|USD|HKD)$/i;   // OCR 常把 S$ 读成 5$/3$
+const NUM_TOK=/^-?(?:[¥$€£]|S\$|RM)?\d{1,6}(?:\.\d{1,2})?$/;
+const QTY_TOK=/^(?:[x×*X](\d{1,3})|(\d{1,3})[x×*X])$/;
+function normText(s){
+  s=s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').replace(/￥/g,'¥').replace(/[−–—]/g,'-');
+  s=s.replace(/([一-鿿])\s+(?=[一-鿿])/g,'$1');
+  s=s.replace(/(\d)\s*[)）>]/g,'$1 ').replace(/[~～]\s*(?=\d)/g,'').replace(/\btota[1l]\b/gi,'Total');   // "-1.20)"、"~0.99"、"Tota1"          // OCR 常把中文字拆开
+  s=s.replace(/(\d)\s*[.,·。]\s*(\d{2})(?!\d)/g,'$1.$2');                // "8 . 80" / "8,80" → 8.80
+  s=s.replace(/(20\d{2}[-/.]\d{1,2}[-/.]\d{2})(\d{1,2}:\d{2})/,'$1 $2');      // 日期时间粘连
+  s=s.replace(/(\d{1,3})\s*([x×*@])\s*(\d+\.\d{1,2})/gi,'$1$2$3').replace(/([A-Za-z一-鿿])(\d{1,3}[x×*@]\d+\.\d{1,2})/g,'$1 $2');            // "2 x 3.00" / "2 @ 3.49" 统一成一个记号
+  return s.trim();
+}
+function fixNum(t){return /\d/.test(t)&&/^[-¥$€S]*[\dOolI|.,]+$/.test(t)?t.replace(/[Oo]/g,'0').replace(/[lI|]/g,'1').replace(/,(?=\d{2}$)/,'.'):t}
+function parseLine(raw){
+  const text=normText(raw);
+  let toks=text.split(/\s+/).filter(Boolean).map(fixNum).filter(t=>!CUR_TOK.test(t)&&!/^\d{5,}$/.test(t));   // 5 位以上整数是商品编码，不是价格
+  while(toks.length>1&&/^[A-Z*#]$/.test(toks.at(-1)))toks.pop();          // 行尾税码，如 "A" "T"
+  const nums=[];let qty=null,m;
+  while(toks.length){const t=toks.at(-1);
+    if(NUM_TOK.test(t)){nums.unshift(t);toks.pop()}
+    else if((m=t.match(QTY_TOK))){qty=qty??Number(m[1]||m[2]);toks.pop()}
+    else if((m=t.match(/^(\d{1,3})[x×*@](\d+\.\d{1,2})$/i))){qty=qty??Number(m[1]);nums.unshift(m[2]);toks.pop()}   // 2x3.00 / 2@3.49 → 数量×单价
+    else{const g=!nums.length&&t.match(/^(.*?[^\d.\-¥$])(-?[¥$€]?\d{1,6}\.\d{2})$/);if(g){toks[toks.length-1]=g[1];nums.unshift(g[2]);continue}break}
+  }
+  let bareName=null;
+  let name=toks.join(' ').replace(/^\d{1,3}\s*[.,、)\]]\s*/,'').replace(/\s*[x×*]\s*(\d{1,3})$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s*(\d{1,3})\s*[x×*]$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s+\d{1,3}$/,m=>{qty=qty??Number(m);bareName=m.trim();return''}).replace(/([\u4e00-\u9fff])(\d{1,2})$/,(_,c,q)=>{qty=qty??Number(q);return c}).trim();
+  const vals=nums.map(t=>({neg:t.startsWith('-'),dec:t.includes('.'),v:Number(t.replace(/[^\d.]/g,''))}));
+  let bare=null;   // “ITEM 2 $10.00” 里的 2：可能是数量，也可能是名字的一部分，交给整张小票再判断
+  let bareText='';
+  if(vals.length>=2&&!vals.at(-2).dec&&!vals.at(-2).neg&&/^\d{1,3}$/.test(nums.at(-2))&&qty==null&&!(vals.length>=3&&Math.abs(vals.at(-3).v*vals.at(-2).v-vals.at(-1).v)<.011)){bare=vals.at(-2).v;bareText=nums.slice(0,-1).join(' ')}
+  if(bareName&&nums.length===1)bare=Number(bareName),qty=null,name=name+'\u0000'+bareName;
+  return{text,name,qty,vals,bare,bareText};
+}
+function resolveAmounts(p){
+  const v=p.vals;let qty=p.qty,unit=null;const total=v.at(-1).v;
+  if(v.length>=3){const A=v.at(-3),B=v.at(-2);if(Math.abs(A.v*B.v-total)<.011){if(!A.dec){qty=qty??A.v;unit=B.v}else if(!B.dec){qty=qty??B.v;unit=A.v}}}
+  if(unit==null&&v.length>=2){const A=v.at(-2);
+    if(!A.dec&&A.v>0&&A.v<=50)qty=qty??A.v;
+    else if(A.v>0){const r=total/A.v;if(r>=1&&r<=50&&Math.abs(r-Math.round(r))<.001){qty=qty??Math.round(r);unit=A.v}}}
+  qty=qty>0?qty:1;if(unit==null)unit=total/qty;
+  return{qty,unit:Math.round(unit*100)/100,total};
+}
+const cleanName=s=>s.replace(/^[^一-鿿A-Za-z0-9]+|[^一-鿿A-Za-z0-9)）】\]]+$/g,'').replace(/\s{2,}/g,' ').slice(0,30);
+function parsePhoto(lines){
+  const parsed=lines.map(l=>({...parseLine(l.text),conf:l.conf}));
+  const priced=parsed.filter(p=>p.vals.length);
+  const intStyle=priced.length>0&&priced.filter(p=>!p.vals.at(-1).dec).length/priced.length>=.6;
+  const o={items:[],subtotal:0,total:0,tax:0,service:0,orderDisc:0,date:'',time:'',order:'',store:'',cur:'',footer:[]};
+  const qtyCol=parsed.some(p=>/数量|\bq(?:uanti)?t?y\b/i.test(p.text));
+  // 名字后的裸数字：是英文名、没有数量列、或者 1,2,3… 连续编号时，当成名字的一部分（如 ITEM 1、ITEM 2）
+  const bares=parsed.filter(p=>p.bare!=null&&p.vals.length).map(p=>p.bare);
+  const seqLike=bares.length>=3&&bares.every((v,i)=>i===0||v>bares[i-1])&&bares.filter((v,i)=>i&&v===bares[i-1]+1).length>=bares.length/2;
+  for(const p of parsed){if(p.bare==null)continue;
+    const cjk=/[\u4e00-\u9fff]/.test(p.name),tot=p.vals.at(-1).v,exact=Math.abs(Math.round(tot*100/p.bare)-tot*100/p.bare)<1e-6;
+    const keepName=seqLike||(!qtyCol&&!cjk)||!exact;
+    if(p.name.includes('\u0000')){const[n,q]=p.name.split('\u0000');p.name=keepName?n+' '+q:n;if(!keepName)p.qty=Number(q)}
+    else if(keepName){p.name=p.name+' '+(p.bareText||p.bare);p.vals=p.vals.slice(-1)}}
+  let pending='',after=false,seenPrice=false;
+  if(!intStyle)for(const p of parsed)if(p.vals.length&&p.vals.every(v=>!v.dec&&!v.neg)&&/[A-Za-z一-鿿]{2}/.test(p.name)){p.name=p.name+' '+p.vals.map(v=>v.v).join(' ');p.vals=[]}   // 只有小整数的行是名字（如 "spout 7"），不是价格
+  for(const p of parsed){
+    const t=p.text;let mm;
+    if(!o.date&&(mm=t.match(/(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/)))o.date=`${mm[1]}-${mm[2].padStart(2,'0')}-${mm[3].padStart(2,'0')}`;
+    if(!o.date&&(mm=t.match(/(?:^|\D)(\d{1,2})([-/.])(\d{1,2})[-/.](20\d{2})(?!\d)/))){   // 13-08-2024（日-月）或 11/28/2026（美式 月/日）
+      let [a,b]=[+mm[1],+mm[3]];const us=b>12||(a<=12&&mm[2]==='/');if(us)[a,b]=[b,a];o.date=`${mm[4]}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}`}
+    if(!o.time&&(mm=t.match(/(?:^|\D)(\d{1,2}):(\d{2})(?::\d{2})?(?!\d)\s*([AaPp][Mm])?/))){let h=+mm[1];if(mm[3]){const pm=/p/i.test(mm[3]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}o.time=`${String(h).padStart(2,'0')}:${mm[2]}`}
+    if(!o.order&&(mm=t.match(/(?:单号|订单号|流水号|票号|No\.?|#)\s*[:：]?\s*([A-Za-z0-9-]{4,})/i)))o.order=mm[1];
+    if(!o.cur&&(mm=t.match(/S\$|HK\$|RM|¥|€|£|\$/)))o.cur=mm[0];
+    if((mm=t.match(/welcome\s+to\s+([A-Za-z][\w&' .-]{2,40})/i)))o.store=cleanName(mm[1]);
+    if(!p.vals.length){
+      const tr=t.match(/^[【\[(（]\s*([A-Za-z][A-Za-z '&\-]{2,})\s*[】\])）]?\W*$/);   // 菜名下方的英文翻译行，如【Sour Plum Juice】
+      if(tr&&o.items.length&&!o.items.at(-1).alt){o.items.at(-1).alt=tr[1].trim();continue}
+      const looksText=s=>/[一-鿿A-Za-z]{2,}/.test(s.replace(/[一二ー\-_=~·]/g,''));    // 排除被读成“一二ー”的分隔线
+      if(!RX.skip.test(t)&&looksText(p.name)){
+        const cand=cleanName(p.name.replace(/#?\d[\d-]*/g,' '));
+        if(!o.store&&!seenPrice&&!o.date&&!/[:/]|\d{5,}|\b(st|ave|rd|road|blvd)\b|路|街|号/i.test(t)&&looksText(cand))o.store=cand;
+        pending=p.name}
+      continue}
+    const det=!after&&t.match(/^[x×*]?\s*(\d{1,3})\s*[x×*@]\s*[¥$€£]?\s*(\d+(?:\.\d{1,2})?)\s*$/i);
+    if(det&&o.items.length){const q=+det[1],u=+det[2],prev=o.items.at(-1);   // 上一行商品的“数量×单价”明细
+      if(Math.abs(prev.line_total-q*u)<.011){prev.qty=q;prev.unit_price=u;continue}}
+    const at=t.match(/@\s*[¥$€£]?\s*(\d+(?:\.\d{1,2})?)/),pc=t.match(/(\d{1,3}(?:\.\d+)?)\s*%/);
+    if(at&&pc&&RX.disc.test(t)&&o.items.length&&!after){const base=+at[1],d=Math.round(base*pc[1])/100,prev=o.items.at(-1);
+      if(Math.abs(prev.line_total-(base-d))<.011){prev.orig=base;continue}            // 已是折后价，这行只是说明
+      if(Math.abs(prev.line_total-base)<.011){prev.discount+=d;continue}}
+    seenPrice=true;const val=p.vals.at(-1),amt=val.v;
+    if(RX.sub.test(t)){o.subtotal=o.subtotal||amt;after=true;continue}
+    if(RX.svc.test(t)){o.service=o.service||amt;continue}
+    if((RX.tax.test(t)||(/\d{1,2}\s*%/.test(t)&&!RX.disc.test(t)))&&!RX.total.test(t)){o.tax=o.tax||amt;continue}
+    if(RX.total.test(t)){o.total=o.total||amt;after=true;continue}
+    if(RX.disc.test(t)||val.neg){const prev=o.items.at(-1);
+      if(!after&&prev&&!RX.orderDisc.test(t)&&prev.discount+amt<=prev.line_total+.001)prev.discount+=amt;else o.orderDisc+=amt;continue}
+    const run=o.items.reduce((s,i)=>s+i.line_total-i.discount,0);
+    if(after)o.footer.push(amt);
+    if(o.items.length>=2&&Math.abs(run-amt)<.011&&(RX.skip.test(t)||!/[\u4e00-\u9fff]{2}|[A-Za-z]{4}/.test(p.name))){o.subtotal=o.subtotal||amt;after=true;continue}  // 金额=前面商品之和 → 是小计
+    if(RX.skip.test(t)){if(/微信|支付宝|银联|现金|刷卡|card|visa|master|cash|nets|paynow/i.test(t))o.paid=o.paid||amt;if(/找零|change/i.test(t))o.change=true;continue}
+    if(after)continue;
+    if((!val.dec&&!intStyle)||amt<=0||amt>99999)continue;
+    let name=p.name;if(name.replace(/[^一-鿿A-Za-z]/g,'').length<1){if(!pending)continue;name=pending}
+    const r=resolveAmounts(p);
+    o.items.push({alt:'',name:cleanName(name),qty:r.qty,unit_price:r.unit,line_total:r.total,discount:0,conf:p.conf});
+    pending='';
+  }
+  if(!o.total&&o.paid&&!o.change)o.total=o.paid;
+  const gross=o.items.reduce((s,i)=>s+i.line_total,0),dsum=o.items.reduce((s,i)=>s+i.discount,0);
+  if(o.orderDisc&&dsum&&Math.abs(o.orderDisc-dsum)<.011)o.orderDisc=0;     // 末尾的总优惠只是逐项优惠的汇总，不能再扣一次
+  // 小计+税=合计 对不上时（标签和金额错行很常见），用金额之间的加法关系重新认定
+  const F=[...new Set([...o.footer,o.subtotal,o.tax,o.total].filter(x=>x>0).map(x=>Math.round(x*100)))];
+  const ok=!o.total||(o.subtotal&&o.tax<o.subtotal&&[0,o.orderDisc].some(d=>Math.abs(o.subtotal-d+o.tax+o.service-o.total)<.011));
+  if(!ok&&F.length>=3){let best=null;const net=Math.round((gross-dsum-o.orderDisc)*100);
+    for(const a of F)for(const b of F)for(const c of F)if(b<a&&a+b===c&&b>0){const sc=(Math.abs(a-net)<=1?10:0)+(Math.abs(a-Math.round(gross*100))<=1?5:0)+c/1e9;if(!best||sc>best.sc)best={a,b,c,sc}}
+    if(best){o.subtotal=best.a/100;o.tax=best.b/100;o.total=best.c/100;o.service=0}}
+  if(o.subtotal&&dsum&&Math.abs(gross-o.subtotal)<.011&&Math.abs(gross-dsum-o.subtotal)>.011)o.items.forEach(i=>i.discount=0);   // 小计说明商品价已是折后价            // 合计没读出来时，用支付金额兜底
+  o.items.forEach(i=>{if(i.alt)i.name=`${i.name}（${i.alt}）`});
+  return o;
+}
+
+/* ---- 跨照片去重：先分组（同一张小票），再按行序列对齐拼接 ---- */
+const normKey=s=>String(s||'').toLowerCase().replace(/[^一-鿿a-z0-9]/g,'');
+function nameSim(a,b){a=normKey(a);b=normKey(b);if(!a||!b)return 0;if(a===b)return 1;
+  const grams=s=>{const m=new Map();if(s.length<2)m.set(s,1);else for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m};
+  const dice=(A,B)=>{let inter=0,tot=0;for(const[k,v]of A){inter+=Math.min(v,B.get(k)||0);tot+=v}for(const v of B.values())tot+=v;return tot?2*inter/tot:0};
+  const uni=s=>{const m=new Map();for(const ch of s)m.set(ch,(m.get(ch)||0)+1);return m};
+  return Math.max(dice(grams(a),grams(b)),Math.min(a.length,b.length)<=6?dice(uni(a),uni(b)):0)}  // 短中文名用单字相似度，容忍 OCR 错一个字
+const amtEq=(a,b)=>Math.abs(a-b)<.011||(Math.abs(a-b)<.1&&Math.floor(a*10+1e-6)===Math.floor(b*10+1e-6));   // 容忍末位没读出来：19.9 ≈ 19.99
+const sameLine=(x,y)=>amtEq(x.line_total,y.line_total)&&(nameSim(x.name,y.name)>=.5||Math.min(x.conf,y.conf)<80);
+// 在所有相对位移中找“重叠区内≥70% 行能对上”且对上行数最多的对齐方式
+function align(A,B){let best={o:0,k:0,m:0};
+  for(let o=-(B.length-1);o<A.length;o++){let k=0,m=0;for(let j=0;j<B.length;j++){const i=o+j;if(i<0||i>=A.length)continue;k++;if(sameLine(A[i],B[j]))m++}
+    if(k&&m>=Math.max(1,Math.ceil(k*.7))&&m>best.m)best={o,k,m}}
+  return best}
+const conflict=(a,b)=>(a.total&&b.total&&Math.abs(a.total-b.total)>.011)||(a.date&&b.date&&a.date!==b.date)||(a.time&&b.time&&a.time!==b.time)||(a.order&&b.order&&a.order!==b.order);
+const fpMatch=(a,b)=>(a.order&&a.order===b.order)||(a.date&&a.time&&a.date===b.date&&a.time===b.time)||(a.total>0&&Math.abs(a.total-b.total)<.011&&Math.abs(a.subtotal-b.subtotal)<.011);
+function mergeGroup(ps){
+  const rest=[...ps].sort((a,b)=>b.items.length-a.items.length||a.idx-b.idx);
+  const first=rest.shift();let seq=first.items.map(it=>({...it,photos:[first.idx]}));
+  while(rest.length){
+    let bi=0,bo=null;rest.forEach((p,i)=>{const a=align(seq,p.items);if(!bo||a.m>bo.m){bo=a;bi=i}});
+    const p=rest.splice(bi,1)[0],mk=it=>({...it,photos:[p.idx]});
+    if(!bo.m){const add=p.items.map(mk);seq=(p.subtotal||p.total)?seq.concat(add):(p.date||p.store)&&!(p.subtotal||p.total)?add.concat(seq):seq.concat(add);continue}
+    const o=bo.o,next=[];
+    for(let j=0;j<p.items.length&&o+j<0;j++)next.push(mk(p.items[j]));
+    seq.forEach((it,i)=>{next.push(it);const j=i-o;if(j<0||j>=p.items.length)return;const b=p.items[j];
+      if(!sameLine(it,b)){it.unclear=true;return}                         // 重叠区内读法不同：保留一份，标“不清晰”
+      if(bo.m===1){next.push(mk(b));return}                                  // 只对上 1 行，证据不足：保留为“疑似重复”交给对账判断
+      if(!it.photos.includes(p.idx))it.photos.push(p.idx);
+      if(Math.abs(it.line_total-b.line_total)>.005){const full=v=>Math.round(v*100)%10!==0;if(full(b.line_total)&&!full(it.line_total)){it.line_total=b.line_total;it.unit_price=b.unit_price;it.qty=b.qty}}   // 两张照片读数不同：取末位完整的那个
+      else if(b.conf>it.conf)Object.assign(it,{name:b.name,conf:b.conf,qty:b.qty,unit_price:b.unit_price,line_total:b.line_total,discount:b.discount||it.discount})});
+    for(let j=Math.max(0,seq.length-o);j<p.items.length;j++)next.push(mk(p.items[j]));
+    seq=next;
+  }
+  return seq;
+}
+function buildReceipts(photoResults){
+  const n=photoResults.length,parent=[...Array(n).keys()],find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
+  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const A=photoResults[a],B=photoResults[b];
+    if(conflict(A,B))continue;
+    const head=x=>(x.store||x.date)&&!(x.total||x.subtotal),tail=x=>!(x.store||x.date)&&(x.total||x.subtotal);   // 长小票分段拍：一张只有抬头、一张只有结尾
+    if(fpMatch(A,B)||align(A.items,B.items).m>=2||(head(A)&&tail(B))||(head(B)&&tail(A)))parent[find(b)]=find(a)}
+  const groups=new Map();photoResults.forEach((p,i)=>{const r=find(i);groups.set(r,[...(groups.get(r)||[]),p])});
+  const pick=(ps,k)=>ps.map(p=>p[k]).find(v=>v)||0;
+  return[...groups.values()].map((ps,gi)=>{const items=mergeGroup(ps);
+    let od=pick(ps,'orderDisc');const dsum=items.reduce((s,i)=>s+(i.discount||0),0);if(od&&Math.abs(od-dsum)<.011)od=0;
+    return{
+    label:pick(ps,'store')||`小票 ${String.fromCharCode(65+gi)}`,datetime:[pick(ps,'date')||'',pick(ps,'time')||''].join(' ').trim(),
+    photos:ps.map(p=>p.idx).sort((a,b)=>a-b),subtotal:pick(ps,'subtotal'),tax:pick(ps,'tax'),service_charge:pick(ps,'service'),order_discount:od,total:pick(ps,'total'),
+    items:items.map((it,i)=>({line:i+1,name:it.name,qty:it.qty,unit_price:it.unit_price,line_total:it.line_total,discount:Math.round(it.discount*100)/100,photos:it.photos.sort((a,b)=>a-b),unclear:!!it.unclear||it.conf<65}))}});
+}
+
+async function scan(){
+  if(!photos.length){toast('请先上传小票');return}
+  const btn=$('scan');btn.disabled=true;const n=photos.length;let cur=0;
+  try{
+    if(!ocrSvc||ocrKey!==getModelKey()+(getUnwarp()?'+u':''))setScanStatus(`正在加载本地识别模型 PP-OCRv6 ${getModelKey()}（首次需下载${OCR_SIZE[getModelKey()]}，之后会缓存）…`);
+    const svc=await getOcr(),results=[];
+    for(let i=0;i<n;i++){cur=i+1;photos[i].busy=true;renderPhotos();
+      setScanStatus(`正在识别第 ${cur}/${n} 张…`);
+      if(!photos[i].ocr||photos[i].ocrKey!==ocrKey){const img=await toCanvas(photos[i].file),opt={flatten:true,...(svc.canUnwarp?{unwarp:false}:{})};
+        const res=(await svc.recognize(img,opt)).results||[];let rows=rowsFromBoxes(res);
+        if(svc.canUnwarp&&tiltOf(res)>=.03&&!photoBalanced(parsePhoto(rows))){          // 照片卷曲/倾斜且金额对不上：展平后再读一遍
+          try{const u=await svc.unwarp(img);if(u.status==='unwarped'){setScanStatus(`第 ${cur}/${n} 张小票卷曲，正在展平后重新识别…`);
+            const rows2=rowsFromBoxes((await svc.recognize(u.canvas,opt)).results||[]);if(photoBalanced(parsePhoto(rows2))||!photoBalanced(parsePhoto(rows)))rows=rows2}}catch(e){}}
+        photos[i].ocr=rows;photos[i].ocrKey=ocrKey}
+      photos[i].busy=false;renderPhotos();
+      results.push({idx:i+1,raw:photos[i].ocr,...parsePhoto(photos[i].ocr)});
+    }
+    const warnings=results.filter(r=>!r.items.length).map(r=>`照片 #${r.idx} 没有识别到商品行（可能模糊、倾斜或反光），可在下方查看识别原文`);
+    const currency=results.map(r=>r.cur).find(Boolean)||(results.some(r=>r.items.some(i=>/[\u4e00-\u9fff]/.test(i.name)))?'¥':'');   // 没印货币符号：商品名是中文才默认 ¥
+    lastScan=postProcess({currency,warnings,receipts:buildReceipts(results.filter(r=>r.items.length||r.total))});
+    lastScan.raw=results.map(r=>({idx:r.idx,lines:r.raw}));
+    const cnt=lastScan.receipts.reduce((s,r)=>s+r.items.length,0);
+    setScanStatus(`识别完成：${lastScan.receipts.length} 张小票，${cnt} 个商品`);
+    openReview();
+  }catch(err){console.error(err);setScanStatus(`识别失败：${err.message||err}`,true)}
+  finally{btn.disabled=false;photos.forEach(p=>p.busy=false);renderPhotos()}
+}
+$('scan').addEventListener('click',scan);
+
+/* 客户端兜底去重 + 对账
+   1) 合并“日期时间 + 合计”都相同的小票（模型把同一张拆成了两张时）
+   2) 同一小票内：名称+金额相同、但出现在“不相交”照片里的两行 → 疑似重叠重复，默认不勾选
+   3) 用小票印的小计核对：若“全部计入”刚好对上小计，说明是真实的两行，恢复勾选 */
+const norm=s=>String(s||'').toLowerCase().replace(/[\s·.,，。:：*×x\-_/()（）【】\[\]]/g,'');
+function postProcess(data){
+  const receipts=[];
+  for(const r of data.receipts||[]){
+    const twin=receipts.find(o=>r.total>0&&o.total===r.total&&r.datetime&&o.datetime===r.datetime);
+    if(twin){twin.photos=[...new Set([...twin.photos,...r.photos])];twin.items.push(...r.items.map(i=>({...i,line:i.line+1000})));continue}
+    receipts.push({...r,items:[...r.items]});
+  }
+  for(const r of receipts){
+    r.items.sort((a,b)=>a.line-b.line);
+    r.items.forEach(i=>{i.checked=true;i.dup=false;i.net=Math.max(0,(i.line_total||0)-(i.discount||0))});
+    for(let a=0;a<r.items.length;a++)for(let b=a+1;b<r.items.length;b++){
+      const A=r.items[a],B=r.items[b];if(B.dup)continue;
+      if(norm(A.name)&&norm(A.name)===norm(B.name)&&Math.abs(A.line_total-B.line_total)<.005&&!A.photos.some(p=>B.photos.includes(p))){B.dup=true;B.checked=false;B.dupOf=A.name}
+    }
+    const expected=r.subtotal>0?r.subtotal:(r.total>0?r.total-r.tax-r.service_charge+r.order_discount:0);
+    const sum=f=>r.items.filter(f).reduce((s,i)=>s+i.net,0);
+    if(expected>0&&r.items.some(i=>i.dup)&&Math.abs(sum(()=>true)-expected)<.015){r.items.forEach(i=>{if(i.dup){i.dup=false;i.checked=true}})}
+    r.expected=expected;
+  }
+  return{currency:(data.currency||'').trim(),warnings:data.warnings||[],receipts};
+}
+function openReview(){
+  const d=lastScan;let tax=0,svc=0,od=0,total=0;
+  $('review-body').innerHTML=(d.warnings.length?`<div class="check" style="margin-top:0">${d.warnings.map(esc).join('<br>')}</div>`:'')+d.receipts.map((r,ri)=>{
+    tax+=r.tax||0;svc+=r.service_charge||0;od+=r.order_discount||0;total+=r.total||0;
+    const lines=r.items.map((i,ii)=>{
+      const multi=i.photos.length>1,qtyTxt=i.qty>1?`${i.qty} × ${CURsym(d)}${fmt(i.unit_price)}`:'';
+      return`<label class="rline ${i.checked?'':'off'}"><input type="checkbox" data-r="${ri}" data-i="${ii}" ${i.checked?'checked':''}><span class="nm">${esc(i.name)}${multi?`<span class="badge merge">已合并 #${i.photos.join(' #')}</span>`:''}${i.dup?`<span class="badge dup">疑似重复</span>`:''}${i.unclear?`<span class="badge blur">不清晰</span>`:''}<small>${[qtyTxt,i.discount?`优惠 −${fmt(i.discount)}`:'',!multi?`照片 #${i.photos.join(' #')}`:''].filter(Boolean).join(' · ')}</small></span><span class="p">${CURsym(d)}${fmt(i.net)}</span></label>`}).join('');
+    return`<div class="rc"><div class="rc-head"><span><b>${esc(r.label||'小票 '+(ri+1))}</b> ${esc(r.datetime||'')}</span><span>照片 #${r.photos.join(' #')}</span></div>${lines||'<div class="recon">没有识别到商品</div>'}<div class="recon" id="recon-${ri}"></div></div>`}).join('');
+  if(d.raw)$('review-body').insertAdjacentHTML('beforeend',`<details class="raw"><summary>查看识别原文（${d.raw.length} 张）</summary>${d.raw.map(r=>`<div class="raw-h">照片 #${r.idx}</div><pre>${esc(r.lines.map(l=>l.text).join('\n')||'（无文字）')}</pre>`).join('')}</details>`);
+  const parts=[];if(svc)parts.push(`服务费 ${fmt(svc)}`);if(tax)parts.push(`税费 ${fmt(tax)}`);if(od)parts.push(`整单优惠 −${fmt(od)}`);if(total)parts.push(`实付 ${fmt(total)}`);
+  $('review-body').insertAdjacentHTML('beforeend',parts.length?`<label class="opt"><input type="checkbox" id="review-extras" checked> 同时填入：${parts.join('，')}</label>`:'');
+  $('review-sub').textContent=`${d.receipts.length} 张小票 · 已自动合并跨照片的重复行 · OCR 可能有错字，导入后可直接修改`;
+  $('review').dataset.tax=tax;$('review').dataset.svc=svc;$('review').dataset.od=od;$('review').dataset.total=total;
+  $('review-replace').checked=!items.length||items.every(i=>i.src);
+  updateRecon();$('review').classList.remove('hidden');
+}
+const fmt=n=>(Number(n)||0).toFixed(2);
+const CURsym=d=>d.currency||CUR;
+function updateRecon(){
+  lastScan.receipts.forEach((r,ri)=>{const el=$('recon-'+ri);if(!el)return;const s=r.items.filter(i=>i.checked).reduce((a,i)=>a+i.net,0);
+    if(!r.expected){el.className='recon';el.textContent=`已选合计 ${fmt(s)}（小票未印小计，无法自动核对）`;return}
+    const diff=s-r.expected,ok=Math.abs(diff)<.015;el.className='recon '+(ok?'ok':'bad');
+    el.textContent=ok?`✓ 已选合计 ${fmt(s)} 与小票小计一致`:`已选合计 ${fmt(s)}，小票小计 ${fmt(r.expected)}，相差 ${fmt(Math.abs(diff))}${diff>0?'（可能有重复）':'（可能漏识别）'}`});
+  const n=lastScan.receipts.reduce((s,r)=>s+r.items.filter(i=>i.checked).length,0);$('review-import').textContent=`导入 ${n} 项`;
+}
+$('review-body').addEventListener('change',e=>{const x=e.target;if(x.dataset.r==null)return;const i=lastScan.receipts[x.dataset.r].items[x.dataset.i];i.checked=x.checked;x.closest('.rline').classList.toggle('off',!x.checked);updateRecon()});
+$('review-import').addEventListener('click',()=>{
+  const d=lastScan,fill=$('review-extras')?.checked,rv=$('review').dataset;
+  if(d.currency)CUR=d.currency;
+  if($('review-replace').checked)items=items.filter(i=>!i.src);
+  const hasTax=false;
+  for(const r of d.receipts)for(const i of r.items.filter(x=>x.checked)){
+    const qty=Math.max(1,Math.round(i.qty||1)),unit=i.qty>0?(i.line_total/qty):i.line_total;
+    items.push(makeItem({name:i.name,qty,price:Math.round(unit*100)/100,disc:i.discount||0,taxable:hasTax,src:'#'+i.photos.join(' #')}));
+  }
+  if(fill){$('tax').value=fmt(rv.tax);$('tax-kind').value='amount';$('svc').value=fmt(rv.svc);$('svc-kind').value='amount';$('coupon-val').value=fmt(rv.od);$('coupon-kind').value='amount';if(Number(rv.total)>0)$('paid').value=fmt(rv.total)}
+  $('review').classList.add('hidden');render();toast('已导入，点下方成员头像可快速分配');
+  $('items-sec').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ---------------- Results ---------------- */
+function showEditor(){$('results').classList.add('hidden');$('editor').classList.remove('hidden');$('dock').classList.remove('hidden')}
+function showResults(){
+  paintPerson=null;const b=render();
+  $('editor').classList.add('hidden');$('dock').classList.add('hidden');$('results').classList.remove('hidden');window.scrollTo({top:0});
+  const paidKnown=$('paid').value.trim()!=='',diff=paidKnown?cents($('paid').value)-b.total:0,good=b.complete&&b.total===b.splitTotal&&diff===0;
+  $('res-ico').textContent=good?'✓':'!';$('res-ico').classList.toggle('bad',!good);
+  $('res-title').textContent=good?'分账完成':'还有需要核对的地方';
+  $('res-desc').textContent=good?(paidKnown?'已与小票实付金额核对一致':'每个人应付多少，一目了然'):'见下方提示';
+  $('rm-raw').textContent=money(b.raw);$('rm-disc').textContent='−'+money(b.disc+b.od);$('rm-tax').textContent=money(b.tax);$('rm-total').textContent=money(b.total);
+  const n=[];if(b.unassignedCount)n.push(`${b.unassignedCount} 项商品未分配（${money(b.unassigned)}）`);if(b.taxUnallocated)n.push(`${money(b.taxUnallocated)} 税费未分摊：请勾选应税商品`);if(diff)n.push(`与实付金额相差 ${money(Math.abs(diff))}`);
+  $('res-warn').classList.toggle('hidden',!n.length);$('res-warn').innerHTML=n.map(esc).join('<br>');
+  $('res-people').innerHTML=b.owed.map(p=>{
+    const lines=[];
+    for(const r of b.per){if(!(r.shares[p.id]>0))continue;const it=itemById(r.id);const sh=people.filter(q=>r.shares[q.id]>0).map(q=>[q.id,r.shares[q.id]]);const v=proportion(r.net,sh)[p.id]||0;
+      lines.push(`<div class="pl"><span>${esc(it.name||'未命名')}${sh.length>1?`<small>${it.custom?pctOf(r.shares[p.id])+'%':frac(r.shares[p.id])}</small>`:''}</span><span>${money(v)}</span></div>`)}
+    return`<div class="pcard"><div class="pcard-head"><span class="av" style="background:${color(p.id)}">${initial(p.name)}</span><span class="nm">${esc(p.name)}</span><span class="tot">${money(p.total)}</span></div><div class="pcard-lines">${lines.join('')||'<div class="pl"><span>未分配商品</span><span></span></div>'}${p.tax?`<div class="pl sum"><span>分摊税费</span><span>${money(p.tax)}</span></div>`:''}</div></div>`}).join('');
+}
+$('see-results').addEventListener('click',showResults);
+$('back').addEventListener('click',showEditor);
+$('print').addEventListener('click',()=>window.print());
+$('copy').addEventListener('click',async()=>{const b=calc();const lines=[`🦊 小狐狸分账 · 总额 ${money(b.total)}`];for(const p of b.owed)lines.push(`${p.name}：${money(p.total)}`);if(b.unassigned)lines.push(`未分配：${money(b.unassigned)}`);
+  try{await navigator.clipboard.writeText(lines.join('\n'));toast('已复制，可直接粘贴到群聊')}catch{toast('复制失败，请手动选择文字')}});
+
+newBill();
+</script>
+</body>
+</html>
