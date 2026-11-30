@@ -39,5 +39,22 @@ else {
       fail(`优惠去重「${c.name}」：应得 整单优惠 ${c.want.od}、小票总优惠 ${c.want.savings}，实际 ${JSON.stringify(got)}。总优惠若已包含逐项优惠，不能再扣，也不能用差额凑平`);
   }
 }
+
+// 跨照片合并：重叠区里同一件商品，只要有一张照片读到了优惠就要保留（宜家小票 TREBENT −0.44 曾因此丢失）
+const mg = html.match(/\/\/ <test:mergeGroup>([\s\S]*?)\/\/ <\/test>/);
+if (!mg) fail('找不到 mergeGroup（跨照片合并）代码，请保留它和前后的 test 标记');
+else {
+  const mergeGroup = new Function(mg[1] + '\nreturn mergeGroup;')();
+  const it = (name, total, discount, conf = 90) => ({ alt: '', name, qty: 1, unit_price: total, line_total: total, discount, conf });
+  const p1 = { idx: 1, items: [it('FARGKLAR dinnerware', 59.99, 9), it('BERGTUNGA cut brd s2', 5.99, 0.9), it('UPPFYLLD peelr brigh', 1.99, 0.3), it('TREBENT chopstck,4pr', 2.99, 0, 97)] };
+  const p2 = { idx: 2, items: [it('BERGTUNGA cut brd s2', 5.99, 0.9), it('UPPFYLLD peelr brigh', 1.99, 0.3), it('TREBENT chopstck,4pr', 2.99, 0.44, 80), it('MIDDAGSMAT fry pan 1', 14.99, 2.25)] };
+  for (const order of [[p1, p2], [p2, p1]]) {
+    const seq = mergeGroup(order.map(p => ({ ...p, items: p.items.map(x => ({ ...x })) })));
+    const tre = seq.filter(x => /TREBENT/.test(x.name));
+    const dsum = Math.round(seq.reduce((s, x) => s + x.discount, 0) * 100) / 100;
+    if (seq.length !== 5 || tre.length !== 1 || tre[0].discount !== 0.44 || dsum !== 12.89)
+      fail(`跨照片合并：重叠的商品应合并成 5 行、TREBENT 保留 −0.44、优惠合计 12.89，实际 ${seq.length} 行、TREBENT ${tre.map(x => x.discount)}、合计 ${dsum}。某张照片切掉了优惠行时要用另一张读到的优惠`);
+  }
+}
 if (failed) process.exit(1);
 console.log('✓ index.html 检查通过');

@@ -759,6 +759,7 @@ function parsePhoto(lines){
   return o;
 }
 
+// <test:mergeGroup>
 /* ---- 跨照片去重：先分组（同一张小票），再按行序列对齐拼接 ---- */
 const normKey=s=>String(s||'').toLowerCase().replace(/[^一-鿿a-z0-9]/g,'');
 function nameSim(a,b){a=normKey(a);b=normKey(b);if(!a||!b)return 0;if(a===b)return 1;
@@ -788,13 +789,16 @@ function mergeGroup(ps){
       if(!sameLine(it,b)){it.unclear=true;return}                         // 重叠区内读法不同：保留一份，标“不清晰”
       if(bo.m===1){next.push(mk(b));return}                                  // 只对上 1 行，证据不足：保留为“疑似重复”交给对账判断
       if(!it.photos.includes(p.idx))it.photos.push(p.idx);
+      const dmax=Math.max(it.discount||0,b.discount||0);   // 商品在照片边缘时，下一行的优惠常被切掉：两张照片里任一张读到优惠就保留
       if(Math.abs(it.line_total-b.line_total)>.005){const full=v=>Math.round(v*100)%10!==0;if(full(b.line_total)&&!full(it.line_total)){it.line_total=b.line_total;it.unit_price=b.unit_price;it.qty=b.qty}}   // 两张照片读数不同：取末位完整的那个
-      else if(b.conf>it.conf)Object.assign(it,{name:b.name,conf:b.conf,qty:b.qty,unit_price:b.unit_price,line_total:b.line_total,discount:b.discount||it.discount})});
+      else if(b.conf>it.conf)Object.assign(it,{name:b.name,conf:b.conf,qty:b.qty,unit_price:b.unit_price,line_total:b.line_total,discount:b.discount||it.discount});
+      it.discount=dmax});
     for(let j=Math.max(0,seq.length-o);j<p.items.length;j++)next.push(mk(p.items[j]));
     seq=next;
   }
   return seq;
 }
+// </test>
 function buildReceipts(photoResults){
   const n=photoResults.length,parent=[...Array(n).keys()],find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
   for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const A=photoResults[a],B=photoResults[b];
