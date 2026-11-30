@@ -1,0 +1,14 @@
+{
+  "note": "2026-11 宜家实拍小票（两张照片拼接），逐行按原图录入：原价合计 357.21，学生优惠合计 53.58，税 31.88，实付 335.51",
+  "savings": 53.58, "tax": 31.88, "total": 335.51,
+  "items": [
+    ["MOPSIG flatware set", 7.99, 1.20], ["CITRONHAJ s&p shakrs", 3.99, 0.60], ["BLANDA serv bowl 8\"", 5.99, 0.89],
+    ["HALVTOM bttl/spout 7", 9.98, 1.49], ["BAKGLAD pastry brsh", 1.99, 0.30], ["SVAMPIG sponge gray", 1.49, 0.22],
+    ["UPPFYLLD gratr/hndl", 2.99, 0.45], ["FARGKLAR dinnerware", 59.99, 9.00], ["ANNONS pot/lid 3.0 q", 9.99, 1.50],
+    ["RINNIG clean glvs M", 3.99, 0.60], ["BERGTUNGA cut brd s2", 5.99, 0.90], ["UPPFYLLD peelr brigh", 1.99, 0.30],
+    ["TREBENT chopstck,4pr", 2.99, 0.44], ["MIDDAGSMAT fry pan 1", 14.99, 2.25], ["MIDDAGSMAT wok 11\"", 19.99, 3.00],
+    ["FJALLBRACKA duvet in", 79.99, 12.00], ["SANDGRASMAL pillow S", 6.98, 1.05], ["FRAKTA N shop baglg", 1.98, 0.30],
+    ["POKAL gls 12 oz ligh", 4.98, 0.75], ["FARGRIK mug 8.5 oz s", 3.98, 0.60], ["SALVIKEN bath twl 28", 9.99, 1.50],
+    ["LASBRAKEN comforter", 19.99, 3.00], ["BROKGLIM bath sht 39", 24.99, 3.75], ["HAMPFLOCKEL dc/pc TW", 49.99, 7.49]
+  ]
+}
