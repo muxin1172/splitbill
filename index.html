@@ -92,17 +92,18 @@ input,select{outline:none}:focus-visible{outline:2px solid #eaa98f;outline-offse
 .paint .item .r1 *,.paint .item .r2 *,.paint .item .extra{pointer-events:none}.paint .item .r1 .name{color:var(--ink)}
 .r1{display:flex;align-items:center;gap:8px}
 .r1 .name{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;padding:2px 0;font-size:15px;font-weight:600;background:transparent}
+.r1 .name::placeholder{color:#b9b4ac;font-weight:500}
 .r1 .name:hover{border-bottom-color:var(--line)}.r1 .name:focus{border-bottom-color:var(--accent)}
 .amt{text-align:right;white-space:nowrap;font-weight:650;font-size:16px}
 .amt s{display:block;font-size:11px;color:var(--muted);font-weight:400;line-height:1}
-.del{width:26px;height:26px;border-radius:7px;color:#bdb8b0;font-size:18px}.del:hover{color:var(--accent);background:var(--soft)}
+.del{width:34px;height:34px;margin:-4px -6px -4px 0;border-radius:9px;color:#a39d94;font-size:20px;flex-shrink:0}.del:hover{color:var(--accent);background:var(--soft)}
 .r2{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .num{width:58px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--soft);padding:0 7px;font-size:13px;color:var(--ink)}
 .num.qty{width:44px}.num[data-field="price"]{width:76px}
 .tag{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
 .tag.disc{background:var(--accent-soft);border-color:#f3d3c5;color:#b4522f}
 .tag.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn);white-space:normal}
-.more{font-size:12px;color:var(--ink2);padding:3px 7px;border-radius:6px}.more:hover{background:var(--soft)}
+.more{height:28px;font-size:12px;font-weight:600;color:var(--ink2);padding:0 10px;border-radius:99px;border:1px solid var(--line);background:#fff}.more:hover{border-color:#d6d2ca}.more.on{background:var(--soft)}
 .extra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:9px;font-size:13px;color:var(--ink2)}
 .extra select{height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 4px}
 .extra label{display:flex;align-items:center;gap:5px}
@@ -211,7 +212,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#222;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .update-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}
-@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 14px}.dock .arr{display:none}.dock-in{gap:8px;padding:8px}.dock{padding-left:8px;padding-right:8px}.dock-people{gap:5px}.dp{flex:1 0 auto;padding:6px 8px 6px 7px;gap:5px}.dp .av{width:8px;height:8px;font-size:0}.dp strong{white-space:nowrap;font-size:13.5px}.dp small{width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dp .cnt{display:none}}
+@media(max-width:520px){input:not([type=checkbox]),select{font-size:16px!important}.num{width:64px}.num.qty{width:48px}.num[data-field="price"]{width:84px}.chip .pct{width:52px}.pchip input{width:4.2em}.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 14px}.dock .arr{display:none}.dock-in{gap:8px;padding:8px}.dock{padding-left:8px;padding-right:8px}.dock-people{gap:5px}.dp{flex:1 0 auto;padding:6px 8px 6px 7px;gap:5px}.dp .av{width:8px;height:8px;font-size:0}.dp strong{white-space:nowrap;font-size:13.5px}.dp small{width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dp .cnt{display:none}}
 @media print{.top,.dock,.res-actions,.toast{display:none!important}body{background:#fff}.pcard,.res-meta div{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
@@ -260,7 +261,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
       <summary><span class="ttl">优惠 · 税费 · 实付</span><span class="meta" id="extras-meta"></span></summary>
       <div class="grid3">
         <div class="field"><label for="coupon-val">整单优惠</label><div class="pair"><input id="coupon-val" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="coupon-kind" aria-label="优惠方式"><option value="amount">减金额</option><option value="percent">减 %</option><option value="zhe">打几折</option></select></div></div>
-        <div class="field"><label for="svc">服务费</label><div class="pair"><input id="svc" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="svc-kind" aria-label="服务费单位"><option value="percent">%</option><option value="amount">金额</option></select></div></div>
+        <div class="field"><label for="svc">服务费 / 小费</label><div class="pair"><input id="svc" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="svc-kind" aria-label="服务费单位"><option value="percent">%</option><option value="amount">金额</option></select></div></div>
         <div class="field"><label for="tax">税费</label><div class="pair"><input id="tax" type="number" min="0" step="0.01" value="0" inputmode="decimal"><select id="tax-kind" aria-label="税费单位"><option value="percent">%</option><option value="amount">金额</option></select></div></div>
       </div>
       <div class="grid3" style="grid-template-columns:1fr">
@@ -272,7 +273,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
         <div class="field"><label>&nbsp;</label><button class="btn" id="set-paid">用计算金额</button></div>
       </div>
       <div id="explain" class="explain"></div>
-      <p class="help">整单优惠按适用商品金额比例分摊；服务费按折后金额计算，税费按（折后金额＋服务费）计算，两者都按各人消费比例分摊。</p>
+      <p class="help">整单优惠按适用商品金额比例分摊；服务费/小费按折后金额计算，税费按（折后金额＋服务费）计算，两者都按各人消费比例分摊。</p>
       <div id="calc-warn" class="warn-text hidden"></div>
       <div id="check" class="check"></div>
     </details>
@@ -322,7 +323,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
       <select id="ocr-model">
         <option value="small">高精度 · small（约 31 MB，推荐）</option>
         <option value="tiny">轻量 · tiny（约 6 MB，更快，适合手机流量）</option>
-        <option value="medium">最高精度 · medium（约 83 MB，适合模糊、低对比的照片）</option>
+        <option value="medium">大模型 · medium（约 140 MB，慢约 4 倍，手机不建议）</option>
       </select></div>
     <label class="set-field" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="ocr-unwarp" style="margin-top:3px"><span>自动展平卷曲 / 倾斜的小票（推荐，多下载约 30 MB，每张多约 1 秒）</span></label>
     <p class="note">识别使用百度开源的 PaddleOCR 视觉模型（PP-OCRv6），通过 ONNX Runtime 在你的浏览器里运行，不调用任何 API，照片不上传。首次使用会下载模型，之后由浏览器缓存。<br>拍照建议：小票铺平、正对拍摄、光线均匀；长小票可以分段拍，相邻两张留 2–3 行重叠，方便自动拼接去重。</p>
@@ -435,17 +436,27 @@ function renderItems(b){
     const split=sel.length>1?(it.custom?`<button class="all" data-even="${it.id}">改回均分</button>`:`<button class="all" data-custom="${it.id}" title="不是平均分时，可以设置每人负责百分之几">按比例</button>`):'';
     const hasDisc=r.itemDisc>0;
     return`<article class="item ${sel.length?'':'unassigned'}" data-item-id="${it.id}">
-      <div class="r1"><input class="name" data-field="name" data-item="${it.id}" value="${esc(it.name)}" placeholder="商品名称"><div class="amt">${hasDisc?`<s>${money(r.raw)}</s>`:''}${money(r.base)}</div><button class="del" data-del="${it.id}" aria-label="删除商品">×</button></div>
-      <div class="r2"><input class="num qty" type="number" min="1" step="1" inputmode="numeric" data-field="qty" data-item="${it.id}" value="${it.qty}" aria-label="数量"> × <input class="num" type="number" min="0" step="0.01" inputmode="decimal" data-field="price" data-item="${it.id}" value="${it.price}" aria-label="单价">
-        ${hasDisc?`<span class="tag disc">优惠 −${money(r.itemDisc)}</span>`:''}${it.flag?`<span class="tag warn">${esc(it.flag)}</span>`:''}${it.src?`<span class="tag" title="来自照片">${esc(it.src)}</span>`:''}
-        <button class="more" data-more="${it.id}">${it.open?'收起':'优惠/税'}</button></div>
-      ${it.open?`<div class="extra"><label>单品优惠 <input class="num" type="number" min="0" step="0.01" data-field="disc" data-item="${it.id}" value="${it.disc}"></label><select data-field="discType" data-item="${it.id}"><option value="amount" ${it.discType==='amount'?'selected':''}>金额</option><option value="percent" ${it.discType==='percent'?'selected':''}>%</option></select><label><input type="checkbox" data-field="taxable" data-item="${it.id}" ${it.taxable?'checked':''}> 应税</label></div>`:''}
+      <div class="r1"><input class="name" data-field="name" data-item="${it.id}" value="${esc(it.name)}" placeholder="商品名称"><div class="amt">${amtHtml(r)}</div><button class="del" data-del="${it.id}" aria-label="删除商品">×</button></div>
+      <div class="r2"><input class="num qty" type="number" min="1" step="1" inputmode="numeric" data-field="qty" data-item="${it.id}" value="${it.qty}" aria-label="数量"> × <input class="num" type="number" min="0" step="0.01" inputmode="decimal" data-field="price" data-item="${it.id}" value="${it.price||''}" placeholder="单价" aria-label="单价">
+        <span class="tag disc ${hasDisc?'':'hidden'}">优惠 −${money(r.itemDisc)}</span>${it.flag?`<span class="tag warn">${esc(it.flag)}</span>`:''}${it.src?`<span class="tag" title="来自照片">${esc(it.src)}</span>`:''}
+        <button class="more ${it.open?'on':''}" data-more="${it.id}">${it.open?'收起':'优惠 / 税'}</button></div>
+      ${it.open?`<div class="extra"><label>单品优惠 <input class="num" type="number" min="0" step="0.01" data-field="disc" data-item="${it.id}" value="${it.disc||''}" placeholder="0"></label><select data-field="discType" data-item="${it.id}"><option value="amount" ${it.discType==='amount'?'selected':''}>金额</option><option value="percent" ${it.discType==='percent'?'selected':''}>%</option></select><label><input type="checkbox" data-field="taxable" data-item="${it.id}" ${it.taxable?'checked':''}> 应税</label></div>`:''}
       <div class="assign">${people.length?chips:'<span class="note">先添加成员</span>'}${people.length>1?`<button class="all" data-all="${it.id}">${sel.length===people.length?'清空':'全员'}</button>`:''}${split}</div>
-      ${it.custom&&sel.length>1?`<div class="split-note">${sel.map(p=>`${esc(p.name)} ${pctOf(it.shares[p.id])}% = ${money(r.alloc?.[p.id]||0)}`).join(' · ')}</div>`:''}
+      ${it.custom&&sel.length>1?`<div class="split-note">${splitNote(it,r)}</div>`:''}
     </article>`}).join('');
   $('item-count').textContent=items.length?`· ${items.length} 项`:'';
   const done=items.filter(it=>people.some(p=>it.shares[p.id]>0)).length;
   $('assign-meta').textContent=items.length?`已分配 ${done}/${items.length}`:'';
+}
+const splitNote=(it,r)=>people.filter(p=>it.shares[p.id]>0).map(p=>`${esc(p.name)} ${pctOf(it.shares[p.id])}% = ${money(r.alloc?.[p.id]||0)}`).join(' · ');
+const amtHtml=r=>`${r.itemDisc>0?`<s>${money(r.raw)}</s>`:''}${money(r.base)}`;
+/* 改名字、数量、单价、优惠时只更新金额，不重画整个商品列表：重画会把用户刚点中的输入框或按钮换掉，手机上表现为点了没反应 */
+function patchItems(b){
+  for(const card of $('items').querySelectorAll('.item')){const it=itemById(card.dataset.itemId),r=b.per.find(x=>x.id===it?.id);if(!r)continue;
+    card.querySelector('.amt').innerHTML=amtHtml(r);
+    const d=card.querySelector('.tag.disc');d.textContent=`优惠 −${money(r.itemDisc)}`;d.classList.toggle('hidden',!(r.itemDisc>0));
+    if(!it.flag)card.querySelector('.tag.warn')?.remove();
+    const sn=card.querySelector('.split-note');if(sn)sn.innerHTML=splitNote(it,r)}
 }
 function renderHero(b){
   const amt=$('hero-amt'),bar=$('progress');
@@ -462,7 +473,7 @@ function renderDock(b){
   $('see-results').disabled=!items.length||!people.length;
 }
 function renderExtras(b){
-  const bits=[];if(b.disc+b.od)bits.push(`优惠 −${money(b.disc+b.od)}`);if(b.tax)bits.push(`税费/服务费 ${money(b.tax)}`);if($('paid').value.trim())bits.push(`实付 ${money(cents($('paid').value))}`);
+  const bits=[];if(b.disc+b.od)bits.push(`优惠 −${money(b.disc+b.od)}`);if(b.tax)bits.push(`税费/服务费/小费 ${money(b.tax)}`);if($('paid').value.trim())bits.push(`实付 ${money(cents($('paid').value))}`);
   $('extras-meta').textContent=bits.join(' · ')||'选填';
   const ex=[],sv=Number($('svc').value)||0,tv=Number($('tax').value)||0;
   if(b.disc)ex.push(`商品优惠（${b.per.filter(x=>x.itemDisc).length} 件，见各商品）：<b>−${money(b.disc)}</b>`);
@@ -471,7 +482,7 @@ function renderExtras(b){
     else if(b.ck==='zhe')ex.push(`整单优惠 打 ${+b.zhe.toFixed(2)} 折：${money(b.eligTotal)} × ${+(b.zhe*10).toFixed(1)}% = ${money(b.eligTotal-b.od)}，即 <b>−${money(b.od)}</b>`);
     else ex.push(`整单优惠：<b>−${money(b.od)}</b>`);
   }
-  if(b.svc)ex.push(`服务费${$('svc-kind').value==='percent'?` ${sv}%：${money(b.afterDisc)} × ${sv}% =`:'：'} <b>${money(b.svc)}</b>`);
+  if(b.svc)ex.push(`服务费/小费${$('svc-kind').value==='percent'?` ${sv}%：${money(b.afterDisc)} × ${sv}% =`:'：'} <b>${money(b.svc)}</b>`);
   if(b.taxOnly)ex.push(`税费${$('tax-kind').value==='percent'?` ${tv}%：(${money(b.afterDisc)}${b.svc?' + '+money(b.svc):''}) × ${tv}% =`:'：'} <b>${money(b.taxOnly)}</b>`);
   if(b.disc&&b.od)ex.push(`共优惠：<b>−${money(b.disc+b.od)}</b>`);
   if(ex.length)ex.push(`应付合计：${money(b.raw)}${b.disc?' − '+money(b.disc):''}${b.od?' − '+money(b.od):''}${b.tax?' + '+money(b.tax):''} = <b>${money(b.total)}</b>`);
@@ -486,8 +497,12 @@ function renderExtras(b){
   else{const n=[];if(!items.length)n.push('请先添加商品');if(b.unassignedCount)n.push(`${b.unassignedCount} 项商品未分配（${money(b.unassigned)}）`);if(b.taxUnallocated)n.push(`没有商品标记为应税，${money(b.taxUnallocated)} 税费无法分摊`);if(paidKnown&&diff&&!(savGap&&diff===-savGap))n.push(`与实付相差 ${money(Math.abs(diff))}（${diff>0?'实付更高，可能漏了商品或服务费':'计算更高，可能有重复商品或漏了优惠'}）`);if(savGap)n.push(`小票印的总优惠是 ${money(cents(receiptSavings))}，这里${b.od?`商品优惠 ${money(b.disc)} + 整单优惠 ${money(b.od)} = ${money(b.disc+b.od)}`:`各商品优惠加起来是 ${money(b.disc)}`}，${savGap>0?`还差 ${money(savGap)}：可能有一件商品的优惠没识别到`:`多了 ${money(-savGap)}：可能有一行优惠读错了`}，${(()=>{const sus=items.filter(i=>i.flag&&i.flag.startsWith('优惠可疑'));return sus.length?`最可疑的是：${sus.map(i=>i.name||'未命名').join('、')}（商品里已标出），`:''})()}请对照小票在那件商品的「优惠/税」里改正`);if(!paidKnown&&items.length)n.push('填写小票实付金额可自动核对');c.innerHTML='<b>请核对</b>'+n.map(esc).join('<br>')}
 }
 function render(){const b=calc();renderItems(b);renderHero(b);renderDock(b);renderExtras(b);return b}
+function renderLight(){const b=calc();patchItems(b);renderHero(b);renderDock(b);renderExtras(b)}
 function renderAll(){renderPhotos();renderPeople();render()}
-let pending=false;const soon=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;render()})};
+/* 输入框失去焦点时会触发重画；如果这时用户正点着别的按钮，等这次点击处理完再重画，不然按钮被换掉，点击就丢了 */
+let lastPointer=0;document.addEventListener('pointerdown',()=>lastPointer=Date.now(),true);
+function afterTap(fn){if(Date.now()-lastPointer>600){fn();return}let done=false;const go=()=>{if(done)return;done=true;document.removeEventListener('click',go,true);setTimeout(fn,0)};document.addEventListener('click',go,true);setTimeout(go,700)}
+let pending=false;const soon=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;renderLight()})};
 
 /* ---------------- Item / people edits ---------------- */
 const itemById=id=>items.find(x=>x.id===Number(id));
@@ -518,20 +533,27 @@ $('items').addEventListener('click',e=>{
   const dl=t.closest('[data-del]');if(dl){items=items.filter(x=>x.id!==Number(dl.dataset.del));render();toast('已删除');return}
   const mo=t.closest('[data-more]');if(mo){const it=itemById(mo.dataset.more);it.open=!it.open;render();return}
 });
-$('items').addEventListener('change',e=>{
-  const x=e.target;if(x.dataset.ratio){setPct(itemById(x.dataset.item),x.dataset.ratio,(Number(x.value)||0)/100);render();return}
+function setField(x,done){
   const it=itemById(x.dataset.item),f=x.dataset.field;if(!it||!f)return;
-  if(f==='name')it.name=x.value.trim();if(f==='qty')it.qty=Math.max(1,Math.min(999,Math.floor(Number(x.value)||1)));
-  if(f==='price'||f==='disc')it.flag='';if(f==='price')it.price=Math.max(0,Number(x.value)||0);if(f==='disc')it.disc=Math.max(0,Number(x.value)||0);
+  if(f==='name')it.name=x.value.trim();
+  if(f==='qty'){it.qty=Math.max(1,Math.min(999,Math.floor(Number(x.value)||1)));if(done)x.value=it.qty}
+  if((f==='price'||f==='disc')&&it.flag&&done)it.flag='';
+  if(f==='price')it.price=Math.max(0,Number(x.value)||0);if(f==='disc')it.disc=Math.max(0,Number(x.value)||0);
   if(f==='discType')it.discType=x.value;if(f==='taxable')it.taxable=x.checked;soon();
+}
+$('items').addEventListener('focusin',e=>{const x=e.target;if(x.type==='number'&&x.value)setTimeout(()=>{try{x.select()}catch{}},0)});
+$('items').addEventListener('input',e=>{if(e.target.dataset.field)setField(e.target,false)});
+$('items').addEventListener('change',e=>{
+  const x=e.target;if(x.dataset.ratio){setPct(itemById(x.dataset.item),x.dataset.ratio,(Number(x.value)||0)/100);afterTap(render);return}
+  setField(x,true);
 });
-$('add-item').addEventListener('click',()=>{const it=makeItem({taxable:false});items.push(it);render();const c=$('items').lastElementChild;c?.scrollIntoView({behavior:'smooth',block:'center'});c?.querySelector('.name')?.focus()});
+$('add-item').addEventListener('click',()=>{const it=makeItem({taxable:false});items.push(it);paintPerson=null;render();const c=$('items').lastElementChild;c?.scrollIntoView({behavior:'smooth',block:'center'});c?.querySelector('.name')?.focus()});
 $('people').addEventListener('click',e=>{
   if(e.target.closest('#add-person')){if(people.length>=12){toast('最多 12 人');return}const id=++pseq;people.push({id,name:`成员${people.length+1}`});renderPeople();render();const f=$('people').querySelector(`[data-pname="${id}"]`);f?.focus();f?.select();return}
   const rm=e.target.closest('[data-rm-person]');if(rm){const id=Number(rm.dataset.rmPerson);people=people.filter(p=>p.id!==id);if(paintPerson===id)paintPerson=null;
     for(const it of items){delete it.shares[id];const act=people.filter(p=>it.shares[p.id]>0),s=act.reduce((a,p)=>a+it.shares[p.id],0);act.forEach(p=>it.shares[p.id]/=s)}renderPeople();render()}
 });
-$('people').addEventListener('change',e=>{const id=e.target.dataset.pname;if(!id)return;const p=people.find(x=>x.id===Number(id));if(p)p.name=e.target.value.trim()||p.name;renderPeople();render()});
+$('people').addEventListener('change',e=>{const id=e.target.dataset.pname;if(!id)return;const p=people.find(x=>x.id===Number(id));if(p)p.name=e.target.value.trim()||p.name;afterTap(()=>{renderPeople();render()})});
 $('dock-people').addEventListener('click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;const id=Number(b.dataset.paint);paintPerson=paintPerson===id?null:id;render();if(paintPerson&&!$('results').classList.contains('hidden'))showEditor();if(paintPerson)$('items-sec').scrollIntoView({behavior:'smooth',block:'start'})});
 $('paint-banner').addEventListener('click',e=>{if(e.target.closest('#paint-done')){paintPerson=null;render()}});
 ['coupon-val','coupon-kind','coupon-scope','svc','svc-kind','tax','tax-kind','paid'].forEach(id=>{$(id).addEventListener('change',()=>render());$(id).addEventListener('input',()=>soon())});
@@ -580,14 +602,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 /* ---------------- 本地 OCR：PaddleOCR PP-OCRv6（ppu-paddle-ocr + ONNX Runtime Web，浏览器内运行，不调用 API） ---------------- */
 function setScanStatus(t,err){const s=$('scan-status');s.textContent=t;s.classList.toggle('err',!!err)}
 const OCR_LIB='https://cdn.jsdelivr.net/npm/ppu-paddle-ocr@6.7.1/web/index.js';
-const OCR_SIZE={tiny:'约 6 MB',small:'约 31 MB',medium:'约 83 MB'};
+// <test:pickModel>
+/* 按设置里选的模型名取模型。注意传入的是模型名（tiny/small/medium），不能带“+u”之类的后缀，否则会一律退回 small */
+const pickModel=(lib,name)=>({tiny:lib.V6_TINY_MODEL,small:lib.V6_SMALL_MODEL,medium:lib.V6_MEDIUM_MODEL})[name]||lib.V6_SMALL_MODEL;
+// </test>
+const OCR_SIZE={tiny:'约 6 MB',small:'约 31 MB',medium:'约 140 MB'};
 let ocrSvc=null,ocrKey='';
 async function getOcr(){
   const key=getModelKey()+(getUnwarp()?'+u':'');
   if(ocrSvc&&ocrKey===key)return ocrSvc;
   const lib=await import(OCR_LIB).catch(()=>{throw new Error('识别引擎加载失败，请检查网络后重试')});
   if(ocrSvc){await ocrSvc.destroy().catch(()=>{});ocrSvc=null}
-  const model={tiny:lib.V6_TINY_MODEL,small:lib.V6_SMALL_MODEL,medium:lib.V6_MEDIUM_MODEL}[key]||lib.V6_SMALL_MODEL;
+  const model=pickModel(lib,getModelKey());
   let svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3},...(getUnwarp()?{unwarping:{enabled:true}}:{})});
   try{await svc.initialize();svc.canUnwarp=getUnwarp()}
   catch(e){if(!getUnwarp())throw e;svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3}});await svc.initialize();svc.canUnwarp=false}   // 展平模型下载失败就不展平
@@ -638,23 +664,34 @@ function rowsFromBoxes(results){
   return rows.sort((a,b)=>a.cy-b.cy).map(r=>{r.ws.sort((a,b)=>a.x-b.x);return{text:r.ws.map(w=>w.t).join(' '),conf:Math.min(...r.ws.map(w=>w.c))}});
 }
 
+// <test:parsePhoto>
 /* ---- 行解析 ---- */
 const RX={
-  sub:/小计|sub\s*-?\s*total|net\s*total/i,
-  total:/合计|总计|总额|应付|应收|实付|实收|付款金额|grand\s*total|\btotal\b|amount\s*due|balance\s*due/i,
-  svc:/服务费|service|\bsvc\b/i,
-  tax:/税|\b[g6c]st\b|\bvat\b|\btax\b/i,
-  disc:/优惠|折扣|折让|立减|满减|减免|抹零|让利|discount|coupon|promo|voucher|saving|\bdisc\b/i,
+  sub:/小计|小計|sub\s*-?\s*total|net\s*total/i,
+  total:/合计|合計|总计|總計|总额|總額|应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|\btotal\b|amount\s*due|balance\s*due/i,
+  due:/应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|amount\s*due|balance\s*due|\*+\s*total/i,   // 最终应付金额（比普通“合计”更可信）
+  svc:/服务费|服務費|小费|小費|加一|service|\bsvc\b|\btips?\b|gratuity/i,
+  tax:/税|稅|\b[g6chp]st\b|\bvat\b|\btax\b/i,
+  disc:/优惠|優惠|折扣|折让|立减|满减|减免|抹零|让利|割引|値引|discount|coupon|promo|voucher|saving|\bdisc\b|\boff\b/i,
   orderDisc:/整单|满减|全单|总优惠|抹零|order|bill/i,
-  skip:/\d+\s*ite[mn]s?\b|ite[mn]\(s\)|customer|dine\s*in|take\s*away|堂食|外带|打包|找零|现金|支付宝|微信|银联|刷卡|银行卡|积分|会员|电话|地址|日期|时间|单号|订单|流水|桌号|台号|收银|发票|谢谢|欢迎|人数|件数|tel\b|cash|change|visa|master|card|tender|payment|paid|rounding|\btip|item\(?s\)?|\bpax\b|table|cashier|waiter|invoice|receipt|thank|welcome|\bqty\b|price|amount|数量|单价|金额|品名|名称|\barticles?\b|\bsku\b|\bupc\b/i,
+  skip:/\d+\s*ite[mn]s?\b|ite[mn]\(s\)|\bcustomer\b|dine\s*in|take\s*away|堂食|外带|打包|找零|现金|支付宝|微信|银联|刷卡|银行卡|积分|会员|电话|地址|日期|时间|单号|订单|流水|桌号|台号|收银|发票|谢谢|欢迎|人数|件数|tel\b|\bcash\b|\bchange\b|\bvisa\b|\bmaster\s*card\b|\bcard\b|\btender(?:ed)?\b|\bpayment\b|\bpaid\b|\brounding\b|\btips?\b|\bitem\(?s\)?|\bpax\b|\btable\b|\bcashier\b|\bwaiter\b|\binvoice\b|\breceipt\b|\bthank|\bwelcome\b|\bqty\b|\bprice\b|\bamount\b|数量|单价|金额|品名|名称|\barticles?\b|\bsku\b|\bupc\b/i,
 };
+// 行首就是这些词时，这一行是桌号、单号、支付等信息，不是商品（只看行首，菜名中间出现 table、cash 不算）
+const META=/^(?:table|tbl|guests?|pax|server|cashier|check|chk|order|invoice|receipt|tel|phone|date|time|customer|member|card|visa|master|amex|cash|change|tender|payment|paid|rounding|qty|price|amount|items?\b|total\s+number|桌号|台号|枱號|人数|人數|单号|單號|订单|流水|收银|收銀|日期|时间|時間|电话|電話|地址|会员卡|會員卡|积分|積分|现金|現金|找零|支付宝|微信|银联|刷卡|件数|数量|单价|金额|品名|名称|谢谢|欢迎|お預|お釣|釣り|八達通)(?![A-Za-z])/i;
+const PAY=/微信|支付宝|银联|现金|現金|刷卡|八達通|\bcard\b|\bvisa\b|\bmaster\s*card\b|\bamex\b|\bcash\b|\bnets\b|paynow|\bchip\b|\bamount:|お預|預り|tender/i;
 const CUR_TOK=/^(?:[¥$€£]|[S53]\$|RM|HK\$|NT\$|SGD|RMB|CNY|USD|HKD)$/i;   // OCR 常把 S$ 读成 5$/3$
 const NUM_TOK=/^-?(?:[¥$€£]|S\$|RM)?\d{1,6}(?:\.\d{1,2})?$/;
 const QTY_TOK=/^(?:[x×*X](\d{1,3})|(\d{1,3})[x×*X])$/;
 function normText(s){
   s=s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').replace(/￥/g,'¥').replace(/[−–—]/g,'-');
   s=s.replace(/([一-鿿])\s+(?=[一-鿿])/g,'$1');
+  s=s.replace(/[〉》」]/g,')').replace(/[〈《「]/g,'(');                     // 识别常把括号读成书名号
+  s=s.replace(/[-~]?\s*(\d+\.\d{2})\s*[)）>](?=\s*$)/,'-$1 ');   // 行尾括号里的金额是负数（会计写法，宜家优惠行就是这样），负号常被读成 ~ 或丢失
   s=s.replace(/(\d)\s*[)）>]/g,'$1 ').replace(/[~～]\s*(?=\d)/g,'').replace(/\btota[1l]\b/gi,'Total');   // "-1.20)"、"~0.99"、"Tota1"          // OCR 常把中文字拆开
+  s=s.replace(/(?:\b(?:HK|NT|US|S|A|C)\$|\bRM(?=\s*\d)|\b(?:RMB|CNY|USD|HKD|SGD)\b|[$¥€£])\s*(?=-?\d)/gi,'');   // 去掉贴在数字前的货币符号（HK$22.00、S$7.20、¥1,100）
+  s=s.replace(/(\d),(\d{3})(?=\D|$)/g,'$1$2');                         // 千位逗号：1,100 → 1100
+  s=s.replace(/(\d+\.\d{2})-(?=\s|$)/g,'-$1');                          // 负号在后：4.00- → -4.00
+  s=s.replace(/^(\d{1,2})\s*[x×]\s+(?=[^\d\s])/i,'$1 ');                  // “2 x 菜名” → 行首数量
   s=s.replace(/(\d)\s*[.,·。]\s*(\d{2})(?!\d)/g,'$1.$2');                // "8 . 80" / "8,80" → 8.80
   s=s.replace(/(20\d{2}[-/.]\d{1,2}[-/.]\d{2})(\d{1,2}:\d{2})/,'$1 $2');      // 日期时间粘连
   s=s.replace(/(\d{1,3})\s*([x×*@])\s*(\d+\.\d{1,2})/gi,'$1$2$3').replace(/([A-Za-z一-鿿])(\d{1,3}[x×*@]\d+\.\d{1,2})/g,'$1 $2');            // "2 x 3.00" / "2 @ 3.49" 统一成一个记号
@@ -672,14 +709,15 @@ function parseLine(raw){
     else if((m=t.match(/^(\d{1,3})[x×*@](\d+\.\d{1,2})$/i))){qty=qty??Number(m[1]);nums.unshift(m[2]);toks.pop()}   // 2x3.00 / 2@3.49 → 数量×单价
     else{const g=!nums.length&&t.match(/^(.*?[^\d.\-¥$])(-?[¥$€]?\d{1,6}\.\d{2})$/);if(g){toks[toks.length-1]=g[1];nums.unshift(g[2]);continue}break}
   }
-  let bareName=null;
+  let bareName=null,lead=null;
+  if(toks.length>1&&/^\d{1,2}$/.test(toks[0])&&/[A-Za-z一-鿿]/.test(toks[1]))lead=Number(toks.shift());   // 行首的数量列，如“3 Beer $26.94”
   let name=toks.join(' ').replace(/^\d{1,3}\s*[.,、)\]]\s*/,'').replace(/\s*[x×*]\s*(\d{1,3})$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s*(\d{1,3})\s*[x×*]$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s+\d{1,3}$/,m=>{qty=qty??Number(m);bareName=m.trim();return''}).replace(/([\u4e00-\u9fff])(\d{1,2})$/,(_,c,q)=>{qty=qty??Number(q);return c}).trim();
   const vals=nums.map(t=>({neg:t.startsWith('-'),dec:t.includes('.'),v:Number(t.replace(/[^\d.]/g,''))}));
   let bare=null;   // “ITEM 2 $10.00” 里的 2：可能是数量，也可能是名字的一部分，交给整张小票再判断
   let bareText='';
   if(vals.length>=2&&!vals.at(-2).dec&&!vals.at(-2).neg&&/^\d{1,3}$/.test(nums.at(-2))&&qty==null&&!(vals.length>=3&&Math.abs(vals.at(-3).v*vals.at(-2).v-vals.at(-1).v)<.011)){bare=vals.at(-2).v;bareText=nums.slice(0,-1).join(' ')}
   if(bareName&&nums.length===1)bare=Number(bareName),qty=null,name=name+'\u0000'+bareName;
-  return{text,name,qty,vals,bare,bareText};
+  return{text,name,qty,vals,bare,bareText,lead};
 }
 function resolveAmounts(p){
   const v=p.vals;let qty=p.qty,unit=null;const total=v.at(-1).v;
@@ -690,79 +728,104 @@ function resolveAmounts(p){
   qty=qty>0?qty:1;if(unit==null)unit=total/qty;
   return{qty,unit:Math.round(unit*100)/100,total};
 }
-const cleanName=s=>s.replace(/^[^一-鿿A-Za-z0-9]+|[^一-鿿A-Za-z0-9)）】\]]+$/g,'').replace(/\s{2,}/g,' ').slice(0,30);
+const cleanName=s=>s.replace(/^[^一-鿿ぁ-ヿA-Za-z0-9]+|[^一-鿿ぁ-ヿA-Za-z0-9)）】\]]+$/g,'').replace(/\s{2,}/g,' ').slice(0,30);
 function parsePhoto(lines){
-  const parsed=lines.map(l=>({...parseLine(l.text),conf:l.conf}));
+  const parsed=lines.map(l=>({...parseLine(l.text),raw:l.text,conf:l.conf}));
   const priced=parsed.filter(p=>p.vals.length);
   const intStyle=priced.length>0&&priced.filter(p=>!p.vals.at(-1).dec).length/priced.length>=.6;
-  const o={items:[],subtotal:0,total:0,tax:0,service:0,orderDisc:0,date:'',time:'',order:'',store:'',cur:'',footer:[]};
+  const o={items:[],maybe:[],subtotal:0,total:0,tax:0,service:0,orderDisc:0,date:'',time:'',order:'',store:'',cur:'',footer:[]};
   const qtyCol=parsed.some(p=>/数量|\bq(?:uanti)?t?y\b/i.test(p.text));
   // 名字后的裸数字：是英文名、没有数量列、或者 1,2,3… 连续编号时，当成名字的一部分（如 ITEM 1、ITEM 2）
   const bares=parsed.filter(p=>p.bare!=null&&p.vals.length).map(p=>p.bare);
   const seqLike=bares.length>=3&&bares.every((v,i)=>i===0||v>bares[i-1])&&bares.filter((v,i)=>i&&v===bares[i-1]+1).length>=bares.length/2;
   for(const p of parsed){if(p.bare==null)continue;
-    const cjk=/[\u4e00-\u9fff]/.test(p.name),tot=p.vals.at(-1).v,exact=Math.abs(Math.round(tot*100/p.bare)-tot*100/p.bare)<1e-6;
+    const cjk=/[\u4e00-\u9fff\u3040-\u30ff]/.test(p.name),tot=p.vals.at(-1).v,exact=Math.abs(Math.round(tot*100/p.bare)-tot*100/p.bare)<1e-6;
     const keepName=seqLike||(!qtyCol&&!cjk)||!exact;
     if(p.name.includes('\u0000')){const[n,q]=p.name.split('\u0000');p.name=keepName?n+' '+q:n;if(!keepName)p.qty=Number(q)}
     else if(keepName){p.name=p.name+' '+(p.bareText||p.bare);p.vals=p.vals.slice(-1)}}
-  let pending='',after=false,seenPrice=false;
-  if(!intStyle)for(const p of parsed)if(p.vals.length&&p.vals.every(v=>!v.dec&&!v.neg)&&/[A-Za-z一-鿿]{2}/.test(p.name)){p.name=p.name+' '+p.vals.map(v=>v.v).join(' ');p.vals=[]}   // 只有小整数的行是名字（如 "spout 7"），不是价格
-  for(const p of parsed){
-    const t=p.text;let mm;
+  let pending='',after=false,closed=false,seenPrice=false;
+  if(!intStyle)for(const p of parsed)if(p.vals.length&&p.vals.every(v=>!v.dec&&!v.neg)&&/[A-Za-z一-鿿ぁ-ヿ]{2}/.test(p.name)){p.name=p.name+' '+p.vals.map(v=>v.v).join(' ');p.vals=[]}   // 只有小整数的行是名字（如 "spout 7"），不是价格
+  /* 按小票结构分区，而不是靠关键词黑名单：
+     · 商品区（第一个小计/合计/税/服务费之前）：有价格的行默认就是商品；只有“行首”就是桌号、单号、支付方式这类标签时才不算，且不直接丢掉，记进 maybe 交给对账和用户确认
+     · 结算区：按标签认小计、税、服务费/小费、整单优惠、合计；“合计”之后（建议小费、支付、找零）只看支付金额 */
+  const isMeta=s=>META.test(s.replace(/^[^A-Za-z一-鿿ぁ-ヿ]+/,''));
+  const footer=[];   // 结算区里带标签的金额：{kind,amt,rank}
+  let openItem=false;   // 上一个价格行是商品：紧跟的无价格文字行可能是它的第二行名字或中文名
+  for(const [pi,p] of parsed.entries()){
+    const t=p.text,raw=p.raw;let mm;
     if(!o.date&&(mm=t.match(/(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/)))o.date=`${mm[1]}-${mm[2].padStart(2,'0')}-${mm[3].padStart(2,'0')}`;
-    if(!o.date&&(mm=t.match(/(?:^|\D)(\d{1,2})([-/.])(\d{1,2})[-/.](20\d{2})(?!\d)/))){   // 13-08-2024（日-月）或 11/28/2026（美式 月/日）
-      let [a,b]=[+mm[1],+mm[3]];const us=b>12||(a<=12&&mm[2]==='/');if(us)[a,b]=[b,a];o.date=`${mm[4]}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}`}
+    if(!o.date&&(mm=t.match(/(?:^|\D)(\d{1,2})([-/.])(\d{1,2})[-/.](20\d{2}|\d{2})(?!\d)/))){   // 13-08-2024（日-月）、11/28/2026 或 12/04/26（美式 月/日）
+      let [a,b]=[+mm[1],+mm[3]];const y=mm[4].length===2?'20'+mm[4]:mm[4],us=b>12||(a<=12&&mm[2]==='/');if(us)[a,b]=[b,a];if(a<=31&&b<=12)o.date=`${y}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}`}
     if(!o.time&&(mm=t.match(/(?:^|\D)(\d{1,2}):(\d{2})(?::\d{2})?(?!\d)\s*([AaPp][Mm])?/))){let h=+mm[1];if(mm[3]){const pm=/p/i.test(mm[3]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}o.time=`${String(h).padStart(2,'0')}:${mm[2]}`}
     if(!o.order&&(mm=t.match(/(?:单号|订单号|流水号|票号|No\.?|#)\s*[:：]?\s*([A-Za-z0-9-]{4,})/i)))o.order=mm[1];
-    if(!o.cur&&(mm=t.match(/S\$|HK\$|RM|¥|€|£|\$/)))o.cur=mm[0];
+    if(!o.cur&&(mm=raw.match(/S\$|HK\$|NT\$|RM(?=\s*\d)|¥|￥|€|£|\$/)))o.cur=mm[0]==='￥'?'¥':mm[0];
     if((mm=t.match(/welcome\s+to\s+([A-Za-z][\w&' .-]{2,40})/i)))o.store=cleanName(mm[1]);
+    const looksText=s=>/[一-鿿ぁ-ヿA-Za-z]{2,}/.test(s.replace(/[一二ー\-_=~·]/g,''));    // 排除被读成“一二ー”的分隔线
     if(!p.vals.length){
+      if(after)continue;
       const tr=t.match(/^[【\[(（]\s*([A-Za-z][A-Za-z '&\-]{2,})\s*[】\])）]?\W*$/);   // 菜名下方的英文翻译行，如【Sour Plum Juice】
       if(tr&&o.items.length&&!o.items.at(-1).alt){o.items.at(-1).alt=tr[1].trim();continue}
-      const looksText=s=>/[一-鿿A-Za-z]{2,}/.test(s.replace(/[一二ー\-_=~·]/g,''));    // 排除被读成“一二ー”的分隔线
-      if(!RX.skip.test(t)&&looksText(p.name)){
-        const cand=cleanName(p.name.replace(/#?\d[\d-]*/g,' '));
-        if(!o.store&&!seenPrice&&!o.date&&!/[:/]|\d{5,}|\b(st|ave|rd|road|blvd)\b|路|街|号/i.test(t)&&looksText(cand))o.store=cand;
-        pending=p.name}
-      continue}
-    const det=!after&&t.match(/^[x×*]?\s*(\d{1,3})\s*[x×*@]\s*[¥$€£]?\s*(\d+(?:\.\d{1,2})?)\s*$/i);
+      if(!looksText(p.name)||isMeta(p.name)||RX.sub.test(t)||RX.total.test(t))continue;
+      if(openItem){
+        const nx=parsed.slice(pi+1).find(q=>q.vals.length),ownName=!nx||nx.name.replace(/[^一-鿿ぁ-ヿA-Za-z]/g,'').length>0;
+        const it=o.items.at(-1),cjk=/[一-鿿ぁ-ヿ]/.test(p.name);
+        if(ownName&&cjk&&!/[一-鿿ぁ-ヿ]/.test(it.name)&&!it.alt){it.alt=cleanName(p.name);continue}               // 英文菜名下面的中文名
+        if(ownName&&!cjk&&!it.alt&&p.name.split(/\s+/).length<=3&&!/\b(with|and|of|in|w\/)$|[,&\-]$/i.test(p.name)){it.name=cleanName(it.name+' '+p.name);continue}   // 菜名折到第二行
+      }
+      const cand=cleanName(p.name.replace(/#?\d[\d-]*/g,' '));
+      if(!o.store&&!seenPrice&&!o.date&&!/[:/]|\d{5,}|\b(st|ave|rd|road|blvd)\b|路|街|号/i.test(t)&&looksText(cand))o.store=cand;
+      pending=p.name;openItem=false;continue}
+    const det=!after&&t.match(/^[x×*]?\s*(\d{1,3})\s*[x×*@]\s*(\d+(?:\.\d{1,2})?)\s*$/i);
     if(det&&o.items.length){const q=+det[1],u=+det[2],prev=o.items.at(-1);   // 上一行商品的“数量×单价”明细
       if(Math.abs(prev.line_total-q*u)<.011){prev.qty=q;prev.unit_price=u;continue}}
-    const at=t.match(/@\s*[¥$€£]?\s*(\d+(?:\.\d{1,2})?)/),pc=t.match(/(\d{1,3}(?:\.\d+)?)\s*%/);
+    const at=t.match(/@\s*(\d+(?:\.\d{1,2})?)/),pc=t.match(/(\d{1,3}(?:\.\d+)?)\s*%/);
     if(at&&pc&&RX.disc.test(t)&&o.items.length&&!after){const base=+at[1],d=Math.round(base*pc[1])/100,prev=o.items.at(-1);
       if(Math.abs(prev.line_total-(base-d))<.011){prev.orig=base;continue}            // 已是折后价，这行只是说明
       if(Math.abs(prev.line_total-base)<.011){prev.discount+=d;continue}}
+    if(/^\d{1,2}$/.test(t.trim()))continue;   // 单独读出来的数量列数字（如“1”），不是价格
     seenPrice=true;const val=p.vals.at(-1),amt=val.v;
-    if(RX.sub.test(t)){o.subtotal=o.subtotal||amt;after=true;continue}
-    if(RX.svc.test(t)){o.service=o.service||amt;continue}
-    if((RX.tax.test(t)||(/\d{1,2}\s*%/.test(t)&&!RX.disc.test(t)))&&!RX.total.test(t)){o.tax=o.tax||amt;continue}
-    if(RX.total.test(t)){o.total=o.total||amt;after=true;continue}
-    if(RX.disc.test(t)||val.neg){const prev=o.items.at(-1);
+    if(closed){   // 合计之后：只认支付和找零
+      if(PAY.test(t)&&!/找零|\bchange\b|お釣|釣り/i.test(t))o.paid=o.paid||amt;if(/找零|\bchange\b|お釣|釣り/i.test(t))o.change=true;footer.push({kind:'num',amt});continue}
+    const label=p.name;
+    // 负数或优惠标签：先认优惠，避免“10% Off”被当成税
+    if((val.neg||RX.disc.test(label))&&!RX.sub.test(label)&&!RX.total.test(label)){const prev=o.items.at(-1);openItem=false;
+      if(!after&&!prev&&!RX.orderDisc.test(t))continue;   // 照片最上面、前面还没有商品的优惠行：属于上一张照片里被切掉的那件商品，那张照片会读到
       if(!after&&prev&&!RX.orderDisc.test(t)&&prev.discount+amt<=prev.line_total+.001)prev.discount+=amt;else o.orderDisc+=amt;continue}
+    if(RX.sub.test(label)){o.subtotal=o.subtotal||amt;after=true;openItem=false;continue}
+    if(RX.svc.test(label)){o.service=o.service||amt;after=true;openItem=false;continue}
+    if(RX.tax.test(label)&&!RX.total.test(label)){o.tax=o.tax||amt;after=true;openItem=false;continue}
+    if(RX.total.test(label)){footer.push({kind:'total',amt,rank:RX.due.test(label)?2:1});after=true;openItem=false;if(RX.due.test(label))closed=true;continue}
+    if(after){if(PAY.test(t)){o.paid=o.paid||amt;closed=true}else if(/\d{1,2}\s*%/.test(t)&&!o.tax)o.tax=amt;else footer.push({kind:'num',amt});continue}
     const run=o.items.reduce((s,i)=>s+i.line_total-i.discount,0);
-    if(after)o.footer.push(amt);
-    if(o.items.length>=2&&Math.abs(run-amt)<.011&&(RX.skip.test(t)||!/[\u4e00-\u9fff]{2}|[A-Za-z]{4}/.test(p.name))){o.subtotal=o.subtotal||amt;after=true;continue}  // 金额=前面商品之和 → 是小计
-    if(RX.skip.test(t)){if(/微信|支付宝|银联|现金|刷卡|card|visa|master|cash|nets|paynow/i.test(t))o.paid=o.paid||amt;if(/找零|change/i.test(t))o.change=true;continue}
-    if(after)continue;
-    if((!val.dec&&!intStyle)||amt<=0||amt>99999)continue;
-    let name=p.name;if(name.replace(/[^一-鿿A-Za-z]/g,'').length<1){if(!pending)continue;name=pending}
+    if(o.items.length>=2&&Math.abs(run-amt)<.011&&!looksText(label)){o.subtotal=o.subtotal||amt;after=true;openItem=false;continue}  // 没有标签、金额=前面商品之和 → 是小计
+    let name=label;if(name.replace(/[^一-鿿ぁ-ヿA-Za-z]/g,'').length<1){if(!pending){openItem=false;continue}name=pending}
+    else if(pending&&(/\b(with|and|of|in|w\/)$|[,&\-]$/i.test(pending)||/^[a-z]/.test(name)&&/[A-Z]/.test(pending[0]))&&!openItem)name=pending+' '+name;   // 菜名第一行以 with/and 结尾：和这行拼起来
+    if(p.lead!=null){const c=Math.round(amt*100);if(p.qty==null&&p.lead>0&&c%p.lead===0)p.qty=p.lead;else name=p.lead+' '+name}   // 总价能被它整除才当数量，否则是名字的一部分（如 7 Up）
     const r=resolveAmounts(p);
-    o.items.push({alt:'',name:cleanName(name),qty:r.qty,unit_price:r.unit,line_total:r.total,discount:0,conf:p.conf});
-    pending='';
+    const it={alt:'',name:cleanName(name),qty:r.qty,unit_price:r.unit,line_total:r.total,discount:0,conf:p.conf};
+    if(isMeta(label)||(!val.dec&&!intStyle)||amt<=0||amt>99999){if(amt>0&&amt<=99999)o.maybe.push({...it,why:isMeta(label)?'像是桌号、单号或支付信息':'金额没有小数'});openItem=false;pending='';continue}   // 不确定的行不丢，留给对账和用户确认
+    o.items.push(it);pending='';openItem=true;
   }
+  // 合计：优先“应收/应付/实付/Amount due”这类最终应付；如果还印了普通“合计”且更大，把它当作原价小计
+  const tots=footer.filter(f=>f.kind==='total');
+  if(tots.length){const best=tots.reduce((a,b)=>b.rank>a.rank||(b.rank===a.rank&&false)?b:a);o.total=best.amt;
+    const other=tots.find(f=>f!==best&&f.amt>best.amt);if(other&&!o.subtotal)o.subtotal=other.amt}
+  o.footer=footer.map(f=>f.amt);
   if(!o.total&&o.paid&&!o.change)o.total=o.paid;
   const gross=o.items.reduce((s,i)=>s+i.line_total,0),dsum=o.items.reduce((s,i)=>s+i.discount,0);
   if(o.orderDisc&&dsum&&Math.abs(o.orderDisc-dsum)<.011){o.savings=o.orderDisc;o.orderDisc=0}
   // 小计+税=合计 对不上时（标签和金额错行很常见），用金额之间的加法关系重新认定
   const F=[...new Set([...o.footer,o.subtotal,o.tax,o.total].filter(x=>x>0).map(x=>Math.round(x*100)))];
-  const ok=!o.total||(o.subtotal&&o.tax<o.subtotal&&[0,o.orderDisc].some(d=>Math.abs(o.subtotal-d+o.tax+o.service-o.total)<.011));
+  const ok=!o.total||(o.subtotal&&o.tax<o.subtotal&&[0,o.orderDisc,dsum].some(d=>Math.abs(o.subtotal-d+o.tax+o.service-o.total)<.011));
   if(!ok&&F.length>=3){let best=null;const net=Math.round((gross-dsum-o.orderDisc)*100);
     for(const a of F)for(const b of F)for(const c of F)if(b<a&&a+b===c&&b>0){const sc=(Math.abs(a-net)<=1?10:0)+(Math.abs(a-Math.round(gross*100))<=1?5:0)+c/1e9;if(!best||sc>best.sc)best={a,b,c,sc}}
     if(best){o.subtotal=best.a/100;o.tax=best.b/100;o.total=best.c/100;o.service=0}}
-  if(o.subtotal&&dsum&&Math.abs(gross-o.subtotal)<.011&&Math.abs(gross-dsum-o.subtotal)>.011)o.items.forEach(i=>i.discount=0);   // 小计说明商品价已是折后价            // 合计没读出来时，用支付金额兜底
-  o.items.forEach(i=>{if(i.alt)i.name=`${i.name}（${i.alt}）`});
+  const netOk=o.total&&Math.abs(gross-dsum-o.orderDisc+o.tax+o.service-o.total)<.011;
+  if(o.subtotal&&dsum&&!netOk&&Math.abs(gross-o.subtotal)<.011&&Math.abs(gross-dsum-o.subtotal)>.011)o.items.forEach(i=>i.discount=0);   // 小计说明商品价已是折后价
+  for(const i of [...o.items,...o.maybe])if(i.alt)i.name=`${i.name}（${i.alt}）`;
   return o;
 }
+// </test>
 
 // <test:mergeGroup>
 /* ---- 跨照片去重：先分组（同一张小票），再按行序列对齐拼接 ---- */
@@ -773,11 +836,12 @@ function nameSim(a,b){a=normKey(a);b=normKey(b);if(!a||!b)return 0;if(a===b)retu
   const uni=s=>{const m=new Map();for(const ch of s)m.set(ch,(m.get(ch)||0)+1);return m};
   return Math.max(dice(grams(a),grams(b)),Math.min(a.length,b.length)<=6?dice(uni(a),uni(b)):0)}  // 短中文名用单字相似度，容忍 OCR 错一个字
 const amtEq=(a,b)=>Math.abs(a-b)<.011||(Math.abs(a-b)<.1&&Math.floor(a*10+1e-6)===Math.floor(b*10+1e-6));   // 容忍末位没读出来：19.9 ≈ 19.99
-const sameLine=(x,y)=>amtEq(x.line_total,y.line_total)&&(nameSim(x.name,y.name)>=.5||Math.min(x.conf,y.conf)<80);
+// 同一行：金额相同，且名字相近、或识别把握低、或连优惠都一样（照片边缘的行名字常读成乱码，金额和优惠更可靠）
+const sameLine=(x,y)=>amtEq(x.line_total,y.line_total)&&(nameSim(x.name,y.name)>=.5||Math.min(x.conf,y.conf)<80||((x.discount||0)>0&&Math.abs((x.discount||0)-(y.discount||0))<.005));
 // 在所有相对位移中找“重叠区内≥70% 行能对上”且对上行数最多的对齐方式
 function align(A,B){let best={o:0,k:0,m:0};
   for(let o=-(B.length-1);o<A.length;o++){let k=0,m=0;for(let j=0;j<B.length;j++){const i=o+j;if(i<0||i>=A.length)continue;k++;if(sameLine(A[i],B[j]))m++}
-    if(k&&m>=Math.max(1,Math.ceil(k*.7))&&m>best.m)best={o,k,m}}
+    if(k&&m>=Math.max(1,Math.ceil(k*.7))&&m>best.m)best={o,k,m}}   // 对上行数最多的位移
   return best}
 const conflict=(a,b)=>(a.total&&b.total&&Math.abs(a.total-b.total)>.011)||(a.date&&b.date&&a.date!==b.date)||(a.time&&b.time&&a.time!==b.time)||(a.order&&b.order&&a.order!==b.order);
 const fpMatch=(a,b)=>(a.order&&a.order===b.order)||(a.date&&a.time&&a.date===b.date&&a.time===b.time)||(a.total>0&&Math.abs(a.total-b.total)<.011&&Math.abs(a.subtotal-b.subtotal)<.011);
@@ -804,6 +868,10 @@ function mergeGroup(ps){
   return seq;
 }
 // </test>
+// <pipe:build>
+// 各照片里“不确定是不是商品”的行：去掉和已识别商品金额相同的（多半是同一行的另一种读法），其余留给对账和用户确认
+function maybeOf(ps,items){const out=[];for(const p of ps)for(const m of p.maybe||[]){
+  if(items.some(i=>Math.abs(i.line_total-m.line_total)<.005&&nameSim(i.name,m.name)>=.5)||out.some(o=>Math.abs(o.line_total-m.line_total)<.005&&nameSim(o.name,m.name)>=.5))continue;out.push({...m,photo:p.idx})}return out}
 function buildReceipts(photoResults){
   const n=photoResults.length,parent=[...Array(n).keys()],find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
   for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const A=photoResults[a],B=photoResults[b];
@@ -817,9 +885,9 @@ function buildReceipts(photoResults){
     return{
     label:pick(ps,'store')||`小票 ${String.fromCharCode(65+gi)}`,datetime:[pick(ps,'date')||'',pick(ps,'time')||''].join(' ').trim(),
     photos:ps.map(p=>p.idx).sort((a,b)=>a-b),subtotal:pick(ps,'subtotal'),tax:pick(ps,'tax'),service_charge:pick(ps,'service'),order_discount:od,savings,total:pick(ps,'total'),
-    items:items.map((it,i)=>({line:i+1,name:it.name,qty:it.qty,unit_price:it.unit_price,line_total:it.line_total,discount:Math.round(it.discount*100)/100,photos:it.photos.sort((a,b)=>a-b),unclear:!!it.unclear||it.conf<65}))}});
+    items:items.map((it,i)=>({line:i+1,name:it.name,qty:it.qty,unit_price:it.unit_price,line_total:it.line_total,discount:Math.round(it.discount*100)/100,photos:it.photos.sort((a,b)=>a-b),unclear:!!it.unclear||it.conf<65})).concat(maybeOf(ps,items).map((it,i)=>({line:900+i,name:it.name,qty:it.qty,unit_price:it.unit_price,line_total:it.line_total,discount:0,photos:[it.photo],maybe:it.why})))}});
 }
-
+// </pipe>
 async function scan(){
   if(!photos.length){toast('请先上传小票');return}
   const btn=$('scan');btn.disabled=true;const n=photos.length;let cur=0;
@@ -842,7 +910,7 @@ async function scan(){
     lastScan=postProcess({currency,warnings,receipts:buildReceipts(results.filter(r=>r.items.length||r.total))});
     lastScan.raw=results.map(r=>({idx:r.idx,lines:r.raw}));
     const cnt=lastScan.receipts.reduce((s,r)=>s+r.items.length,0);
-    const nPh=results.length,nR=lastScan.receipts.length;setScanStatus(`识别完成：${nPh>nR?`${nPh} 张照片合并为 `:''}${nR} 张小票，${cnt} 个商品`);
+    const nPh=results.length,nR=lastScan.receipts.length;setScanStatus(`识别完成（${getModelKey()} 模型）：${nPh>nR?`${nPh} 张照片合并为 `:''}${nR} 张小票，${cnt} 个商品`);
     openReview();
   }catch(err){console.error(err);setScanStatus(`识别失败：${err.message||err}`,true)}
   finally{btn.disabled=false;photos.forEach(p=>p.busy=false);renderPhotos()}
@@ -853,7 +921,9 @@ $('scan').addEventListener('click',()=>{track('scan','识别小票');scan()});
    1) 合并“日期时间 + 合计”都相同的小票（模型把同一张拆成了两张时）
    2) 同一小票内：名称+金额相同、但出现在“不相交”照片里的两行 → 疑似重叠重复，默认不勾选
    3) 用小票印的小计核对：若“全部计入”刚好对上小计，说明是真实的两行，恢复勾选 */
+// <pipe:norm>
 const norm=s=>String(s||'').toLowerCase().replace(/[\s·.,，。:：*×x\-_/()（）【】\[\]]/g,'');
+// </pipe>
 // <test:checkDiscounts>
 /* 单品优惠核对：同一张小票的单品优惠通常是同一个比例（例如学生优惠约 15%）。
    - 和多数商品比例明显不同的那一行，标“优惠看起来不对”；
@@ -883,6 +953,33 @@ function checkDiscounts(items,savings){
   return res;
 }
 // </test>
+// <pipe:post>
+/* 用小票自己印的金额来裁决：小计可能是原价合计或折后合计，合计 − 税 − 服务费 + 整单优惠 = 折后商品合计。
+   已选商品对不上时，在三类可能的错误里找“唯一的最小改动”：疑似重复行要不要算、没计入的行要不要算、某个金额是不是读错了一位数字。
+   找到唯一解才改，并在那一行写明改了什么；找不到或不唯一就不动，只提示差额。 */
+const C=x=>Math.round((Number(x)||0)*100);
+function targetsOf(r){const t=[];if(C(r.total))t.push([C(r.total)-C(r.tax)-C(r.service_charge)+C(r.order_discount),1]);
+  if(C(r.subtotal))t.push([C(r.subtotal),1],[C(r.subtotal),0],[C(r.subtotal)-C(r.order_discount),1]);return t}   // [金额, 1=折后/0=原价]
+function sumsOf(items){let n=0,g=0;for(const i of items)if(i.checked){n+=C(i.line_total)-C(i.discount);g+=C(i.line_total)}return[n,g]}
+function receiptFits(r){const T=targetsOf(r);if(!T.length)return null;const[n,g]=sumsOf(r.items);return T.some(([v,net])=>v===(net?n:g))}
+const LOOKS={0:'689',1:'74',2:'7',3:'85',4:'19',5:'638',6:'580',7:'12',8:'3609',9:'840'};   // 识别时容易互相看错的数字
+function solveReceipt(r){
+  const T=targetsOf(r);if(!T.length||receiptFits(r))return;
+  const[n0,g0]=sumsOf(r.items),moves=[];
+  if(C(r.savings)){const ds=r.items.filter(i=>i.checked).reduce((s,i)=>s+C(i.discount),0);if(T.some(([v,net])=>net&&v-n0===ds-C(r.savings)))return}   // 差额正好是小票总优惠没对上的部分：是优惠读漏了，交给优惠核对，不改金额
+  r.items.forEach((i,k)=>{if(i.dup||i.maybe){const s=i.checked?-1:1;moves.push({k,kind:'toggle',dn:s*(C(i.line_total)-C(i.discount)),dg:s*C(i.line_total)})}});
+  r.items.forEach((i,k)=>{if(!i.checked||i.maybe)return;const v=String(C(i.line_total));const seen=new Set();
+    for(let p=0;p<v.length;p++){const alts=(LOOKS[v[p]]||'')+(p===v.length-1&&v[p]==='0'?'123456789':'');   // 末位是 0 时也可能是没读出来
+      for(const d of alts){const nv=Number(v.slice(0,p)+d+v.slice(p+1));if(nv<=0||seen.has(nv))continue;seen.add(nv);moves.push({k,kind:'digit',to:nv,dn:nv-C(i.line_total),dg:nv-C(i.line_total)})}}});
+  const hit=(dn,dg)=>T.some(([v,net])=>v===(net?n0+dn:g0+dg));
+  let sols=moves.filter(m=>hit(m.dn,m.dg)).map(m=>[m]);
+  if(!sols.length){for(let a=0;a<moves.length;a++)for(let b=a+1;b<moves.length;b++){const A=moves[a],B=moves[b];if(A.k===B.k)continue;if(A.kind==='digit'&&B.kind==='digit')continue;if(hit(A.dn+B.dn,A.dg+B.dg))sols.push([A,B])}}
+  if(sols.length>1){if(sols.length<=4&&sols.every(x=>x.length===1&&x[0].kind==='digit'))for(const[m]of sols){const i=r.items[m.k];i.flag=`金额可能读错：和小票合计差 ${(Math.abs(n0-T[0][0])/100).toFixed(2)}，如果这一行其实是 ${(m.to/100).toFixed(2)} 就正好对上（也可能是另外标出的那行），请对照小票`}return}   // 不唯一：不改数，只把可能的行都标出来
+  if(!sols.length)return;
+  for(const m of sols[0]){const i=r.items[m.k];
+    if(m.kind==='toggle'){i.checked=!i.checked;if(i.dup)i.dup=i.checked?false:i.dup;if(i.maybe&&i.checked){i.flag=`这一行原本没计入（${i.maybe}），按小票金额核对后补回`;i.maybe=''}}
+    else{const from=(C(i.line_total)/100).toFixed(2);i.line_total=m.to/100;i.unit_price=Math.round(i.line_total/(i.qty||1)*100)/100;i.net=Math.max(0,i.line_total-(i.discount||0));i.flag=`金额按小票合计更正：识别为 ${from}，应为 ${i.line_total.toFixed(2)}，请对照小票确认`}}
+}
 function postProcess(data){
   const receipts=[];
   for(const r of data.receipts||[]){
@@ -893,28 +990,26 @@ function postProcess(data){
   for(const r of receipts){
     r.items.sort((a,b)=>a.line-b.line);
     checkDiscounts(r.items,r.savings);
-    r.items.forEach(i=>{i.checked=true;i.dup=false;i.net=Math.max(0,(i.line_total||0)-(i.discount||0))});
+    r.items.forEach(i=>{i.checked=!i.maybe;i.dup=false;i.net=Math.max(0,(i.line_total||0)-(i.discount||0))});
     for(let a=0;a<r.items.length;a++)for(let b=a+1;b<r.items.length;b++){
       const A=r.items[a],B=r.items[b];if(B.dup)continue;
       if(norm(A.name)&&norm(A.name)===norm(B.name)&&Math.abs(A.line_total-B.line_total)<.005&&!A.photos.some(p=>B.photos.includes(p))){B.dup=true;B.checked=false;B.dupOf=A.name}
     }
-    const expected=r.subtotal>0?r.subtotal:(r.total>0?r.total-r.tax-r.service_charge+r.order_discount:0);
-    const sum=f=>r.items.filter(f).reduce((s,i)=>s+i.net,0);
-    if(expected>0&&r.items.some(i=>i.dup)&&Math.abs(sum(()=>true)-expected)<.015){r.items.forEach(i=>{if(i.dup){i.dup=false;i.checked=true}})}
-    r.expected=expected;
+    solveReceipt(r);
   }
   return{currency:(data.currency||'').trim(),warnings:data.warnings||[],receipts};
 }
+// </pipe>
 function openReview(){
   const d=lastScan;let tax=0,svc=0,od=0,total=0,sav=0;
   $('review-body').innerHTML=(d.warnings.length?`<div class="check" style="margin-top:0">${d.warnings.map(esc).join('<br>')}</div>`:'')+d.receipts.map((r,ri)=>{
     tax+=r.tax||0;svc+=r.service_charge||0;od+=r.order_discount||0;total+=r.total||0;sav+=r.savings||0;
     const lines=r.items.map((i,ii)=>{
       const multi=i.photos.length>1,qtyTxt=i.qty>1?`${i.qty} × ${CURsym(d)}${fmt(i.unit_price)}`:'';
-      return`<label class="rline ${i.checked?'':'off'}"><input type="checkbox" data-r="${ri}" data-i="${ii}" ${i.checked?'checked':''}><span class="nm">${esc(i.name)}${multi?`<span class="badge merge">已合并 #${i.photos.join(' #')}</span>`:''}${i.dup?`<span class="badge dup">疑似重复</span>`:''}${i.unclear?`<span class="badge blur">不清晰</span>`:''}${i.flag?`<span class="badge dup" title="${esc(i.flag)}">${i.flag.startsWith('优惠已')?'优惠已更正':'优惠可疑'}</span>`:''}<small>${[qtyTxt,i.discount?`优惠 −${fmt(i.discount)}`:'',!multi?`照片 #${i.photos.join(' #')}`:''].filter(Boolean).join(' · ')}</small></span><span class="p">${CURsym(d)}${fmt(i.net)}</span></label>`}).join('');
+      return`<label class="rline ${i.checked?'':'off'}"><input type="checkbox" data-r="${ri}" data-i="${ii}" ${i.checked?'checked':''}><span class="nm">${esc(i.name)}${multi?`<span class="badge merge">已合并 #${i.photos.join(' #')}</span>`:''}${i.dup?`<span class="badge dup">疑似重复</span>`:''}${i.unclear?`<span class="badge blur">不清晰</span>`:''}${i.maybe?`<span class="badge blur" title="${esc(i.maybe)}">未计入</span>`:''}${i.flag?`<span class="badge dup" title="${esc(i.flag)}">${i.flag.startsWith('优惠已')?'优惠已更正':i.flag.startsWith('金额')?'金额已更正':i.flag.startsWith('这一行')?'已补回':'优惠可疑'}</span>`:''}<small>${[qtyTxt,i.discount?`优惠 −${fmt(i.discount)}`:'',!multi?`照片 #${i.photos.join(' #')}`:''].filter(Boolean).join(' · ')}</small></span><span class="p">${CURsym(d)}${fmt(i.net)}</span></label>`}).join('');
     return`<div class="rc"><div class="rc-head"><span><b>${esc(r.label||'小票 '+(ri+1))}</b> ${esc(r.datetime||'')}</span><span>照片 #${r.photos.join(' #')}</span></div>${lines||'<div class="recon">没有识别到商品</div>'}<div class="recon" id="recon-${ri}"></div></div>`}).join('');
   if(d.raw)$('review-body').insertAdjacentHTML('beforeend',`<details class="raw"><summary>查看识别原文（${d.raw.length} 张）</summary>${d.raw.map(r=>`<div class="raw-h">照片 #${r.idx}</div><pre>${esc(r.lines.map(l=>l.text).join('\n')||'（无文字）')}</pre>`).join('')}</details>`);
-  const parts=[];if(svc)parts.push(`服务费 ${fmt(svc)}`);if(tax)parts.push(`税费 ${fmt(tax)}`);if(od)parts.push(`整单优惠 −${fmt(od)}`);if(total)parts.push(`实付 ${fmt(total)}`);
+  const parts=[];if(svc)parts.push(`服务费/小费 ${fmt(svc)}`);if(tax)parts.push(`税费 ${fmt(tax)}`);if(od)parts.push(`整单优惠 −${fmt(od)}`);if(total)parts.push(`实付 ${fmt(total)}`);
   $('review-body').insertAdjacentHTML('beforeend',parts.length?`<label class="opt"><input type="checkbox" id="review-extras" checked> 同时填入：${parts.join('，')}</label>`:'');
   $('review-sub').textContent=`${d.receipts.length} 张小票 · 已自动合并跨照片的重复行 · OCR 可能有错字，导入后可直接修改`;
   $('review').dataset.savings=sav;$('review').dataset.tax=tax;$('review').dataset.svc=svc;$('review').dataset.od=od;$('review').dataset.total=total;
@@ -927,9 +1022,11 @@ function updateRecon(){
   lastScan.receipts.forEach((r,ri)=>{const el=$('recon-'+ri);if(!el)return;const s=r.items.filter(i=>i.checked).reduce((a,i)=>a+i.net,0);
     const ds=r.items.filter(i=>i.checked).reduce((a,i)=>a+(i.discount||0),0),sg=r.savings?Math.round((r.savings-ds)*100)/100:0;
     if(sg){el.className='recon bad';el.textContent=`小票总优惠 ${fmt(r.savings)}，逐项只对上 ${fmt(ds)}，还有 ${fmt(Math.abs(sg))} ${sg>0?'没找到对应的商品（可能有一行优惠没识别到）':'多出来（可能多读了一行优惠）'}。导入后请对照小票，在那件商品的「优惠/税」里改正`;return}
-    if(!r.expected){el.className='recon';el.textContent=`已选合计 ${fmt(s)}（小票未印小计，无法自动核对）`;return}
-    const diff=s-r.expected,ok=Math.abs(diff)<.015;el.className='recon '+(ok?'ok':'bad');
-    el.textContent=ok?`✓ 已选合计 ${fmt(s)} 与小票小计一致`:`已选合计 ${fmt(s)}，小票小计 ${fmt(r.expected)}，相差 ${fmt(Math.abs(diff))}${diff>0?'（可能有重复）':'（可能漏识别）'}`});
+    const fit=receiptFits(r);
+    if(fit==null){el.className='recon';el.textContent=`已选合计 ${fmt(s)}（小票上没读到小计或合计，无法自动核对）`;return}
+    if(fit){el.className='recon ok';el.textContent=`✓ 已选商品与小票印的金额一致（商品合计 ${fmt(s)}）`;return}
+    const exp=targetsOf(r).find(t=>t[1])[0]/100,diff=s-exp;el.className='recon bad';
+    el.textContent=`已选商品合计 ${fmt(s)}，按小票应为 ${fmt(exp)}，相差 ${fmt(Math.abs(diff))}${diff>0?'（可能有重复或多读）':'（可能漏了一行，看看下面标“未计入”的行）'}`});
   const n=lastScan.receipts.reduce((s,r)=>s+r.items.filter(i=>i.checked).length,0);$('review-import').textContent=`导入 ${n} 项`;
 }
 $('review-body').addEventListener('change',e=>{const x=e.target;if(x.dataset.r==null)return;const i=lastScan.receipts[x.dataset.r].items[x.dataset.i];i.checked=x.checked;x.closest('.rline').classList.toggle('off',!x.checked);updateRecon()});

@@ -1,0 +1,49 @@
+{
+ "source": "synthetic",
+ "about": "菜名折行、价格单独一行、加料行、0 元的水、Gratuity",
+ "photos": [
+  [
+   "THE FARMHOUSE KITCHEN",
+   "Server: Anna Check #2231",
+   "Grilled Salmon with",
+   "Lemon Butter Sauce 28.00",
+   "Caesar Salad 12.50",
+   "add grilled chicken 6.00",
+   "Truffle Fries",
+   "9.50",
+   "Sparkling Water 0.00",
+   "Subtotal 56.00",
+   "Sales Tax 5.04",
+   "Gratuity 18% 10.08",
+   "Total 71.12"
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    "Grilled Salmon",
+    1,
+    28.0
+   ],
+   [
+    "Caesar",
+    1,
+    12.5
+   ],
+   [
+    "add grilled",
+    1,
+    6.0
+   ],
+   [
+    "Truffle",
+    1,
+    9.5
+   ]
+  ],
+  "subtotal": 56.0,
+  "tax": 5.04,
+  "service": 10.08,
+  "total": 71.12
+ }
+}

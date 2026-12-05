@@ -1,0 +1,48 @@
+{
+ "source": "synthetic",
+ "about": "新加坡餐厅：S$、Svc Chg 10%、GST 9%、“2 x 菜名”、名字里带 1.2kg",
+ "photos": [
+  [
+   "JUMBO SEAFOOD",
+   "Riverside Point",
+   "Tbl 15 Pax 4",
+   "Chilli Crab (1.2kg) S$118.80",
+   "Cereal Prawns S$32.00",
+   "2 x Fried Mantou S$7.20",
+   "Kang Kong Belachan S$16.00",
+   "Sub-Total S$174.00",
+   "Svc Chg 10% S$17.40",
+   "GST 9% S$17.23",
+   "Total S$208.63",
+   "VISA S$208.63"
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    "Chilli Crab",
+    1,
+    118.8
+   ],
+   [
+    "Cereal Prawns",
+    1,
+    32.0
+   ],
+   [
+    "Fried Mantou",
+    2,
+    7.2
+   ],
+   [
+    "Kang Kong",
+    1,
+    16.0
+   ]
+  ],
+  "subtotal": 174.0,
+  "tax": 17.23,
+  "service": 17.4,
+  "total": 208.63
+ }
+}

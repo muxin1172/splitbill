@@ -1,0 +1,267 @@
+{
+ "source": "real",
+ "about": "同一张宜家小票用大模型（medium）识别的原文：两张照片重叠处的几行名字读成乱码、负号读成 ~",
+ "photos": [
+  [
+   "IKEA",
+   "Welcome to IKEA Emeryville",
+   "Monday-Saturday 10a-9pm Sunday 10a-8p",
+   "-888-888-4532",
+   "INAL SALE: AS-IS,PLANTS & CUT FABRIC",
+   "IKEA Fam11y 6275980xxxxxxxx7061",
+   "Article 20578217 22586",
+   "MOPSIG flatware set 7.99",
+   "(Student SheerID -1.20)",
+   "Article 10578345 15234",
+   "CITRONHAJ s&p shakrs 3.99",
+   "(Student SheerID -0.60)",
+   "Article 90057252 15234",
+   "BLANDA serv bow1 8\" 5.99",
+   "(Student SheerID -0.89)",
+   "Article 30578165",
+   "HALVTOM btt1/spout 7 15234",
+   "2 * 4.99 9.98",
+   "(Student SheerID -1.49)",
+   "Article 60578084 22195",
+   "BAKGLAD pastry brsh 1.99",
+   "(Student SheerID -0.30)",
+   "Article 10595439 22990",
+   "SVAMPIG sponge gray- 1.49",
+   "(Student SheerID -0.22)",
+   "Article 50578254 50146",
+   "UPPFYLLD gratr/hnd1 2.99",
+   "(Student SheerID -0.45)",
+   "Article 20564705 12011",
+   "FARGKLAR dinnerware 59.99",
+   "(Student SheerID -9.00)",
+   "Article 00577855 20708",
+   "ANNONS pot/lid 3.0 q 9.99",
+   "(Student SheerID -1.50)",
+   "Article 10565852 22195",
+   "RINNIG clean glvs M 3.99",
+   "(Student SheerID -0.60)",
+   "Article 20613008 22092",
+   "BERGTUNGA cut brd s2 5.99",
+   "(Student SheerID -0.90)",
+   "Article 40578259 20615",
+   "UPPFYLLD peelr brigh 1.99",
+   "(Student SheerID -0.30〉",
+   "Article 90342971 22516",
+   "TREBENT chopstck,4pr 2.99",
+   "(Student SheerID -0.44)",
+   "Article 40580592 23089",
+   "MIDDAGSMAT fry pan 1 14.99",
+   "(Student SheerID -2.25",
+   "Article 10580598 23089",
+   "MIDDAGSMAT wok 11 19.9",
+   "(Student SheerID -3.0",
+   "00015"
+  ],
+  [
+   "-0.60)",
+   "22092",
+   "ApELe40S U 20615 5.99",
+   "PELD peE ~0.90)",
+   "(SUudun S rID 1.99",
+   "Article 90342911 -0.30>",
+   "22516",
+   "TREBENT chopstck,4pr 2.99",
+   "(Student SheerID -0.44)",
+   "Article 40580592 23089",
+   "MIDDAGSMAT fry pan 1 14.99",
+   "(Student SheerID -2.25)",
+   "Article 10580598 23089",
+   "MIDDAGSMAT WOK 11 19.99",
+   "(Student SheerID -3.00)",
+   "Article 40456856 22315",
+   "FJALLBRACKA duVet in 79.99",
+   "(Student SheerID -12.00)",
+   "Article 10572635",
+   "SANDGRASMAL pillow S 23229",
+   "2 * 3.49 6.98",
+   "(Student SheerID -1.05)",
+   "Article 20611108",
+   "FRAKTA N shop baglg 23019",
+   "2 * 0.99 1.98",
+   "(Student SheerID -0.30)",
+   "Article 20574016",
+   "POKALg1s12 oz 1igh 22648",
+   "2 * 2.49 4.98",
+   "(Student SheerID -0.75)",
+   "Article 60143992",
+   "FÄRGRIK mug 8.5 oz s 21533",
+   "2 * 1.99 3.98",
+   "(Student SheerID -0.60)",
+   "Article 50313225 22518",
+   "SALVIKEN bath tw1 28 9.99",
+   "(Student SheerID -1.50)",
+   "Article 00577723 19578",
+   "LASBRAKEN comforter 19.99",
+   "(Student SheerID -3.00)",
+   "Article 60612035 50215",
+   "BROKGLIM bath sht 39 24.99",
+   "(Student SheerID -3.75)",
+   "Article 40606422 22518",
+   "HAMPFLOCKEL dc/pc TW 49.99",
+   "(Student SheerID -7.49)",
+   "Coupon",
+   "5632QKJY43CIKEQ3",
+   "Student SheerID -53.58",
+   "Net total 303.63",
+   "31,88",
+   "TAX 335.51",
+   "Total 29 2",
+   "Total Art1cles: usD$335.51"
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    null,
+    1,
+    7.99,
+    1.2
+   ],
+   [
+    null,
+    1,
+    3.99,
+    0.6
+   ],
+   [
+    null,
+    1,
+    5.99,
+    0.89
+   ],
+   [
+    null,
+    2,
+    9.98,
+    1.49
+   ],
+   [
+    null,
+    1,
+    1.99,
+    0.3
+   ],
+   [
+    null,
+    1,
+    1.49,
+    0.22
+   ],
+   [
+    null,
+    1,
+    2.99,
+    0.45
+   ],
+   [
+    null,
+    1,
+    59.99,
+    9.0
+   ],
+   [
+    null,
+    1,
+    9.99,
+    1.5
+   ],
+   [
+    null,
+    1,
+    3.99,
+    0.6
+   ],
+   [
+    null,
+    1,
+    5.99,
+    0.9
+   ],
+   [
+    null,
+    1,
+    1.99,
+    0.3
+   ],
+   [
+    null,
+    1,
+    2.99,
+    0.44
+   ],
+   [
+    null,
+    1,
+    14.99,
+    2.25
+   ],
+   [
+    null,
+    1,
+    19.99,
+    3.0
+   ],
+   [
+    null,
+    1,
+    79.99,
+    12.0
+   ],
+   [
+    null,
+    2,
+    6.98,
+    1.05
+   ],
+   [
+    null,
+    2,
+    1.98,
+    0.3
+   ],
+   [
+    null,
+    2,
+    4.98,
+    0.75
+   ],
+   [
+    null,
+    2,
+    3.98,
+    0.6
+   ],
+   [
+    null,
+    1,
+    9.99,
+    1.5
+   ],
+   [
+    null,
+    1,
+    19.99,
+    3.0
+   ],
+   [
+    null,
+    1,
+    24.99,
+    3.75
+   ],
+   [
+    null,
+    1,
+    49.99,
+    7.49
+   ]
+  ],
+  "tax": 31.88,
+  "total": 335.51
+ }
+}

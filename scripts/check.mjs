@@ -88,5 +88,17 @@ else {
     if (all !== 33551 || Math.max(...v) - Math.min(...v) > 1) fail(`均分：${n} 人全部均分时每人最多差 1 分、合计 335.51，实际 ${v.map(x => (x / 100).toFixed(2)).join(' / ')}。零头要轮流分，不能总给同一个人`);
   }
 }
+// 识别模型：设置里选哪个就用哪个（以前把“+u”后缀带进去查模型，导致选大模型实际一直用 small）
+const pm = html.match(/\/\/ <test:pickModel>([\s\S]*?)\/\/ <\/test>/);
+if (!pm) fail('找不到 pickModel（选识别模型），请保留它和前后的 test 标记');
+else {
+  const pickModel = new Function(pm[1] + '\nreturn pickModel;')();
+  const lib = { V6_TINY_MODEL: 't', V6_SMALL_MODEL: 's', V6_MEDIUM_MODEL: 'm' };
+  for (const [k, v] of [['tiny', 't'], ['small', 's'], ['medium', 'm']]) if (pickModel(lib, k) !== v) fail(`选识别模型：${k} 应取 V6_${k.toUpperCase()}_MODEL，实际 ${pickModel(lib, k)}`);
+  if (!/pickModel\(lib,\s*getModelKey\(\)\)/.test(html)) fail('getOcr 里要用 pickModel(lib,getModelKey()) 取模型：别把带“+u”后缀的缓存键拿去查模型，否则选什么都会退回 small');
+}
+// 小票测试集：scripts/fixtures/receipts/ 下每张小票都要整理对（真实识别原文 + 各种格式），新小票出问题时先加进来
+import { runCorpus } from './receipts.mjs';
+for (const m of runCorpus(html)) fail(m);
 if (failed) process.exit(1);
 console.log('✓ index.html 检查通过');
