@@ -8,3 +8,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/check.mjs
+      - run: npm i --no-save --no-package-lock playwright-core && node scripts/ui-check.mjs

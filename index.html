@@ -92,17 +92,18 @@ input,select{outline:none}:focus-visible{outline:2px solid #eaa98f;outline-offse
 .paint .item .r1 *,.paint .item .r2 *,.paint .item .extra{pointer-events:none}.paint .item .r1 .name{color:var(--ink)}
 .r1{display:flex;align-items:center;gap:8px}
 .r1 .name{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;padding:2px 0;font-size:15px;font-weight:600;background:transparent}
+.r1 .name::placeholder{color:#b9b4ac;font-weight:500}
 .r1 .name:hover{border-bottom-color:var(--line)}.r1 .name:focus{border-bottom-color:var(--accent)}
 .amt{text-align:right;white-space:nowrap;font-weight:650;font-size:16px}
 .amt s{display:block;font-size:11px;color:var(--muted);font-weight:400;line-height:1}
-.del{width:26px;height:26px;border-radius:7px;color:#bdb8b0;font-size:18px}.del:hover{color:var(--accent);background:var(--soft)}
+.del{width:34px;height:34px;margin:-4px -6px -4px 0;border-radius:9px;color:#a39d94;font-size:20px;flex-shrink:0}.del:hover{color:var(--accent);background:var(--soft)}
 .r2{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .num{width:58px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--soft);padding:0 7px;font-size:13px;color:var(--ink)}
 .num.qty{width:44px}.num[data-field="price"]{width:76px}
 .tag{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
 .tag.disc{background:var(--accent-soft);border-color:#f3d3c5;color:#b4522f}
 .tag.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn);white-space:normal}
-.more{font-size:12px;color:var(--ink2);padding:3px 7px;border-radius:6px}.more:hover{background:var(--soft)}
+.more{height:28px;font-size:12px;font-weight:600;color:var(--ink2);padding:0 10px;border-radius:99px;border:1px solid var(--line);background:#fff}.more:hover{border-color:#d6d2ca}.more.on{background:var(--soft)}
 .extra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:9px;font-size:13px;color:var(--ink2)}
 .extra select{height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 4px}
 .extra label{display:flex;align-items:center;gap:5px}
@@ -211,7 +212,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#222;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .update-bar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}
-@media(max-width:520px){.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 14px}.dock .arr{display:none}.dock-in{gap:8px;padding:8px}.dock{padding-left:8px;padding-right:8px}.dock-people{gap:5px}.dp{flex:1 0 auto;padding:6px 8px 6px 7px;gap:5px}.dp .av{width:8px;height:8px;font-size:0}.dp strong{white-space:nowrap;font-size:13.5px}.dp small{width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dp .cnt{display:none}}
+@media(max-width:520px){input:not([type=checkbox]),select{font-size:16px!important}.num{width:64px}.num.qty{width:48px}.num[data-field="price"]{width:84px}.chip .pct{width:52px}.pchip input{width:4.2em}.hero-amt{font-size:40px}.grid3{grid-template-columns:1fr}.res-meta{grid-template-columns:1fr 1fr}.dock .btn{padding:0 14px}.dock .arr{display:none}.dock-in{gap:8px;padding:8px}.dock{padding-left:8px;padding-right:8px}.dock-people{gap:5px}.dp{flex:1 0 auto;padding:6px 8px 6px 7px;gap:5px}.dp .av{width:8px;height:8px;font-size:0}.dp strong{white-space:nowrap;font-size:13.5px}.dp small{width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dp .cnt{display:none}}
 @media print{.top,.dock,.res-actions,.toast{display:none!important}body{background:#fff}.pcard,.res-meta div{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
@@ -322,7 +323,7 @@ details[open].sec>summary:after{transform:rotate(-90deg)}
       <select id="ocr-model">
         <option value="small">高精度 · small（约 31 MB，推荐）</option>
         <option value="tiny">轻量 · tiny（约 6 MB，更快，适合手机流量）</option>
-        <option value="medium">最高精度 · medium（约 83 MB，适合模糊、低对比的照片）</option>
+        <option value="medium">大模型 · medium（约 140 MB，慢约 4 倍，手机不建议）</option>
       </select></div>
     <label class="set-field" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="ocr-unwarp" style="margin-top:3px"><span>自动展平卷曲 / 倾斜的小票（推荐，多下载约 30 MB，每张多约 1 秒）</span></label>
     <p class="note">识别使用百度开源的 PaddleOCR 视觉模型（PP-OCRv6），通过 ONNX Runtime 在你的浏览器里运行，不调用任何 API，照片不上传。首次使用会下载模型，之后由浏览器缓存。<br>拍照建议：小票铺平、正对拍摄、光线均匀；长小票可以分段拍，相邻两张留 2–3 行重叠，方便自动拼接去重。</p>
@@ -435,17 +436,27 @@ function renderItems(b){
     const split=sel.length>1?(it.custom?`<button class="all" data-even="${it.id}">改回均分</button>`:`<button class="all" data-custom="${it.id}" title="不是平均分时，可以设置每人负责百分之几">按比例</button>`):'';
     const hasDisc=r.itemDisc>0;
     return`<article class="item ${sel.length?'':'unassigned'}" data-item-id="${it.id}">
-      <div class="r1"><input class="name" data-field="name" data-item="${it.id}" value="${esc(it.name)}" placeholder="商品名称"><div class="amt">${hasDisc?`<s>${money(r.raw)}</s>`:''}${money(r.base)}</div><button class="del" data-del="${it.id}" aria-label="删除商品">×</button></div>
-      <div class="r2"><input class="num qty" type="number" min="1" step="1" inputmode="numeric" data-field="qty" data-item="${it.id}" value="${it.qty}" aria-label="数量"> × <input class="num" type="number" min="0" step="0.01" inputmode="decimal" data-field="price" data-item="${it.id}" value="${it.price}" aria-label="单价">
-        ${hasDisc?`<span class="tag disc">优惠 −${money(r.itemDisc)}</span>`:''}${it.flag?`<span class="tag warn">${esc(it.flag)}</span>`:''}${it.src?`<span class="tag" title="来自照片">${esc(it.src)}</span>`:''}
-        <button class="more" data-more="${it.id}">${it.open?'收起':'优惠/税'}</button></div>
-      ${it.open?`<div class="extra"><label>单品优惠 <input class="num" type="number" min="0" step="0.01" data-field="disc" data-item="${it.id}" value="${it.disc}"></label><select data-field="discType" data-item="${it.id}"><option value="amount" ${it.discType==='amount'?'selected':''}>金额</option><option value="percent" ${it.discType==='percent'?'selected':''}>%</option></select><label><input type="checkbox" data-field="taxable" data-item="${it.id}" ${it.taxable?'checked':''}> 应税</label></div>`:''}
+      <div class="r1"><input class="name" data-field="name" data-item="${it.id}" value="${esc(it.name)}" placeholder="商品名称"><div class="amt">${amtHtml(r)}</div><button class="del" data-del="${it.id}" aria-label="删除商品">×</button></div>
+      <div class="r2"><input class="num qty" type="number" min="1" step="1" inputmode="numeric" data-field="qty" data-item="${it.id}" value="${it.qty}" aria-label="数量"> × <input class="num" type="number" min="0" step="0.01" inputmode="decimal" data-field="price" data-item="${it.id}" value="${it.price||''}" placeholder="单价" aria-label="单价">
+        <span class="tag disc ${hasDisc?'':'hidden'}">优惠 −${money(r.itemDisc)}</span>${it.flag?`<span class="tag warn">${esc(it.flag)}</span>`:''}${it.src?`<span class="tag" title="来自照片">${esc(it.src)}</span>`:''}
+        <button class="more ${it.open?'on':''}" data-more="${it.id}">${it.open?'收起':'优惠 / 税'}</button></div>
+      ${it.open?`<div class="extra"><label>单品优惠 <input class="num" type="number" min="0" step="0.01" data-field="disc" data-item="${it.id}" value="${it.disc||''}" placeholder="0"></label><select data-field="discType" data-item="${it.id}"><option value="amount" ${it.discType==='amount'?'selected':''}>金额</option><option value="percent" ${it.discType==='percent'?'selected':''}>%</option></select><label><input type="checkbox" data-field="taxable" data-item="${it.id}" ${it.taxable?'checked':''}> 应税</label></div>`:''}
       <div class="assign">${people.length?chips:'<span class="note">先添加成员</span>'}${people.length>1?`<button class="all" data-all="${it.id}">${sel.length===people.length?'清空':'全员'}</button>`:''}${split}</div>
-      ${it.custom&&sel.length>1?`<div class="split-note">${sel.map(p=>`${esc(p.name)} ${pctOf(it.shares[p.id])}% = ${money(r.alloc?.[p.id]||0)}`).join(' · ')}</div>`:''}
+      ${it.custom&&sel.length>1?`<div class="split-note">${splitNote(it,r)}</div>`:''}
     </article>`}).join('');
   $('item-count').textContent=items.length?`· ${items.length} 项`:'';
   const done=items.filter(it=>people.some(p=>it.shares[p.id]>0)).length;
   $('assign-meta').textContent=items.length?`已分配 ${done}/${items.length}`:'';
+}
+const splitNote=(it,r)=>people.filter(p=>it.shares[p.id]>0).map(p=>`${esc(p.name)} ${pctOf(it.shares[p.id])}% = ${money(r.alloc?.[p.id]||0)}`).join(' · ');
+const amtHtml=r=>`${r.itemDisc>0?`<s>${money(r.raw)}</s>`:''}${money(r.base)}`;
+/* 改名字、数量、单价、优惠时只更新金额，不重画整个商品列表：重画会把用户刚点中的输入框或按钮换掉，手机上表现为点了没反应 */
+function patchItems(b){
+  for(const card of $('items').querySelectorAll('.item')){const it=itemById(card.dataset.itemId),r=b.per.find(x=>x.id===it?.id);if(!r)continue;
+    card.querySelector('.amt').innerHTML=amtHtml(r);
+    const d=card.querySelector('.tag.disc');d.textContent=`优惠 −${money(r.itemDisc)}`;d.classList.toggle('hidden',!(r.itemDisc>0));
+    if(!it.flag)card.querySelector('.tag.warn')?.remove();
+    const sn=card.querySelector('.split-note');if(sn)sn.innerHTML=splitNote(it,r)}
 }
 function renderHero(b){
   const amt=$('hero-amt'),bar=$('progress');
@@ -486,8 +497,12 @@ function renderExtras(b){
   else{const n=[];if(!items.length)n.push('请先添加商品');if(b.unassignedCount)n.push(`${b.unassignedCount} 项商品未分配（${money(b.unassigned)}）`);if(b.taxUnallocated)n.push(`没有商品标记为应税，${money(b.taxUnallocated)} 税费无法分摊`);if(paidKnown&&diff&&!(savGap&&diff===-savGap))n.push(`与实付相差 ${money(Math.abs(diff))}（${diff>0?'实付更高，可能漏了商品或服务费':'计算更高，可能有重复商品或漏了优惠'}）`);if(savGap)n.push(`小票印的总优惠是 ${money(cents(receiptSavings))}，这里${b.od?`商品优惠 ${money(b.disc)} + 整单优惠 ${money(b.od)} = ${money(b.disc+b.od)}`:`各商品优惠加起来是 ${money(b.disc)}`}，${savGap>0?`还差 ${money(savGap)}：可能有一件商品的优惠没识别到`:`多了 ${money(-savGap)}：可能有一行优惠读错了`}，${(()=>{const sus=items.filter(i=>i.flag&&i.flag.startsWith('优惠可疑'));return sus.length?`最可疑的是：${sus.map(i=>i.name||'未命名').join('、')}（商品里已标出），`:''})()}请对照小票在那件商品的「优惠/税」里改正`);if(!paidKnown&&items.length)n.push('填写小票实付金额可自动核对');c.innerHTML='<b>请核对</b>'+n.map(esc).join('<br>')}
 }
 function render(){const b=calc();renderItems(b);renderHero(b);renderDock(b);renderExtras(b);return b}
+function renderLight(){const b=calc();patchItems(b);renderHero(b);renderDock(b);renderExtras(b)}
 function renderAll(){renderPhotos();renderPeople();render()}
-let pending=false;const soon=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;render()})};
+/* 输入框失去焦点时会触发重画；如果这时用户正点着别的按钮，等这次点击处理完再重画，不然按钮被换掉，点击就丢了 */
+let lastPointer=0;document.addEventListener('pointerdown',()=>lastPointer=Date.now(),true);
+function afterTap(fn){if(Date.now()-lastPointer>600){fn();return}let done=false;const go=()=>{if(done)return;done=true;document.removeEventListener('click',go,true);setTimeout(fn,0)};document.addEventListener('click',go,true);setTimeout(go,700)}
+let pending=false;const soon=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;renderLight()})};
 
 /* ---------------- Item / people edits ---------------- */
 const itemById=id=>items.find(x=>x.id===Number(id));
@@ -518,20 +533,27 @@ $('items').addEventListener('click',e=>{
   const dl=t.closest('[data-del]');if(dl){items=items.filter(x=>x.id!==Number(dl.dataset.del));render();toast('已删除');return}
   const mo=t.closest('[data-more]');if(mo){const it=itemById(mo.dataset.more);it.open=!it.open;render();return}
 });
-$('items').addEventListener('change',e=>{
-  const x=e.target;if(x.dataset.ratio){setPct(itemById(x.dataset.item),x.dataset.ratio,(Number(x.value)||0)/100);render();return}
+function setField(x,done){
   const it=itemById(x.dataset.item),f=x.dataset.field;if(!it||!f)return;
-  if(f==='name')it.name=x.value.trim();if(f==='qty')it.qty=Math.max(1,Math.min(999,Math.floor(Number(x.value)||1)));
-  if(f==='price'||f==='disc')it.flag='';if(f==='price')it.price=Math.max(0,Number(x.value)||0);if(f==='disc')it.disc=Math.max(0,Number(x.value)||0);
+  if(f==='name')it.name=x.value.trim();
+  if(f==='qty'){it.qty=Math.max(1,Math.min(999,Math.floor(Number(x.value)||1)));if(done)x.value=it.qty}
+  if((f==='price'||f==='disc')&&it.flag&&done)it.flag='';
+  if(f==='price')it.price=Math.max(0,Number(x.value)||0);if(f==='disc')it.disc=Math.max(0,Number(x.value)||0);
   if(f==='discType')it.discType=x.value;if(f==='taxable')it.taxable=x.checked;soon();
+}
+$('items').addEventListener('focusin',e=>{const x=e.target;if(x.type==='number'&&x.value)setTimeout(()=>{try{x.select()}catch{}},0)});
+$('items').addEventListener('input',e=>{if(e.target.dataset.field)setField(e.target,false)});
+$('items').addEventListener('change',e=>{
+  const x=e.target;if(x.dataset.ratio){setPct(itemById(x.dataset.item),x.dataset.ratio,(Number(x.value)||0)/100);afterTap(render);return}
+  setField(x,true);
 });
-$('add-item').addEventListener('click',()=>{const it=makeItem({taxable:false});items.push(it);render();const c=$('items').lastElementChild;c?.scrollIntoView({behavior:'smooth',block:'center'});c?.querySelector('.name')?.focus()});
+$('add-item').addEventListener('click',()=>{const it=makeItem({taxable:false});items.push(it);paintPerson=null;render();const c=$('items').lastElementChild;c?.scrollIntoView({behavior:'smooth',block:'center'});c?.querySelector('.name')?.focus()});
 $('people').addEventListener('click',e=>{
   if(e.target.closest('#add-person')){if(people.length>=12){toast('最多 12 人');return}const id=++pseq;people.push({id,name:`成员${people.length+1}`});renderPeople();render();const f=$('people').querySelector(`[data-pname="${id}"]`);f?.focus();f?.select();return}
   const rm=e.target.closest('[data-rm-person]');if(rm){const id=Number(rm.dataset.rmPerson);people=people.filter(p=>p.id!==id);if(paintPerson===id)paintPerson=null;
     for(const it of items){delete it.shares[id];const act=people.filter(p=>it.shares[p.id]>0),s=act.reduce((a,p)=>a+it.shares[p.id],0);act.forEach(p=>it.shares[p.id]/=s)}renderPeople();render()}
 });
-$('people').addEventListener('change',e=>{const id=e.target.dataset.pname;if(!id)return;const p=people.find(x=>x.id===Number(id));if(p)p.name=e.target.value.trim()||p.name;renderPeople();render()});
+$('people').addEventListener('change',e=>{const id=e.target.dataset.pname;if(!id)return;const p=people.find(x=>x.id===Number(id));if(p)p.name=e.target.value.trim()||p.name;afterTap(()=>{renderPeople();render()})});
 $('dock-people').addEventListener('click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;const id=Number(b.dataset.paint);paintPerson=paintPerson===id?null:id;render();if(paintPerson&&!$('results').classList.contains('hidden'))showEditor();if(paintPerson)$('items-sec').scrollIntoView({behavior:'smooth',block:'start'})});
 $('paint-banner').addEventListener('click',e=>{if(e.target.closest('#paint-done')){paintPerson=null;render()}});
 ['coupon-val','coupon-kind','coupon-scope','svc','svc-kind','tax','tax-kind','paid'].forEach(id=>{$(id).addEventListener('change',()=>render());$(id).addEventListener('input',()=>soon())});
@@ -580,14 +602,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 /* ---------------- 本地 OCR：PaddleOCR PP-OCRv6（ppu-paddle-ocr + ONNX Runtime Web，浏览器内运行，不调用 API） ---------------- */
 function setScanStatus(t,err){const s=$('scan-status');s.textContent=t;s.classList.toggle('err',!!err)}
 const OCR_LIB='https://cdn.jsdelivr.net/npm/ppu-paddle-ocr@6.7.1/web/index.js';
-const OCR_SIZE={tiny:'约 6 MB',small:'约 31 MB',medium:'约 83 MB'};
+// <test:pickModel>
+/* 按设置里选的模型名取模型。注意传入的是模型名（tiny/small/medium），不能带“+u”之类的后缀，否则会一律退回 small */
+const pickModel=(lib,name)=>({tiny:lib.V6_TINY_MODEL,small:lib.V6_SMALL_MODEL,medium:lib.V6_MEDIUM_MODEL})[name]||lib.V6_SMALL_MODEL;
+// </test>
+const OCR_SIZE={tiny:'约 6 MB',small:'约 31 MB',medium:'约 140 MB'};
 let ocrSvc=null,ocrKey='';
 async function getOcr(){
   const key=getModelKey()+(getUnwarp()?'+u':'');
   if(ocrSvc&&ocrKey===key)return ocrSvc;
   const lib=await import(OCR_LIB).catch(()=>{throw new Error('识别引擎加载失败，请检查网络后重试')});
   if(ocrSvc){await ocrSvc.destroy().catch(()=>{});ocrSvc=null}
-  const model={tiny:lib.V6_TINY_MODEL,small:lib.V6_SMALL_MODEL,medium:lib.V6_MEDIUM_MODEL}[key]||lib.V6_SMALL_MODEL;
+  const model=pickModel(lib,getModelKey());
   let svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3},...(getUnwarp()?{unwarping:{enabled:true}}:{})});
   try{await svc.initialize();svc.canUnwarp=getUnwarp()}
   catch(e){if(!getUnwarp())throw e;svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3}});await svc.initialize();svc.canUnwarp=false}   // 展平模型下载失败就不展平
@@ -842,7 +868,7 @@ async function scan(){
     lastScan=postProcess({currency,warnings,receipts:buildReceipts(results.filter(r=>r.items.length||r.total))});
     lastScan.raw=results.map(r=>({idx:r.idx,lines:r.raw}));
     const cnt=lastScan.receipts.reduce((s,r)=>s+r.items.length,0);
-    const nPh=results.length,nR=lastScan.receipts.length;setScanStatus(`识别完成：${nPh>nR?`${nPh} 张照片合并为 `:''}${nR} 张小票，${cnt} 个商品`);
+    const nPh=results.length,nR=lastScan.receipts.length;setScanStatus(`识别完成（${getModelKey()} 模型）：${nPh>nR?`${nPh} 张照片合并为 `:''}${nR} 张小票，${cnt} 个商品`);
     openReview();
   }catch(err){console.error(err);setScanStatus(`识别失败：${err.message||err}`,true)}
   finally{btn.disabled=false;photos.forEach(p=>p.busy=false);renderPhotos()}
