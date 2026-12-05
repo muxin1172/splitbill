@@ -1,0 +1,73 @@
+{
+ "note": "2026-12-04 Frank 实拍中餐小票（small 模型识别原文）。曾漏掉 Vegetables Fried Rice（名字里含 table 被当成桌号行跳过），Beer 前的 3 是数量",
+ "lines": [
+  "415-925-8055",
+  "12/04/26 19:57:53 GST:6 Iris",
+  "DINE IN(堂吃) 25",
+  "1 Shanghai Xian Lung $7.98",
+  "Bao",
+  "上海小笼包",
+  "1 Steamed Veg Elun $7.98",
+  "素菜包",
+  "1 Steamed Shrimo $7.98",
+  "Dumpling",
+  "水晶虾饺皇",
+  "1. Salmon Fried Rice $16.98",
+  "三文魚炒飯",
+  "Vegetables Fried Rice $16.98",
+  "1",
+  "和風什菜炒飯",
+  "1 ChickenTeriyaki $15.98",
+  "鸡肉照烧汁饭",
+  "3 Beer $26.94",
+  "啤酒",
+  "Subtotal $100.82",
+  "Tax: $8.70",
+  "Tips: $19.71",
+  "Total: $129.23",
+  "*** Unpaid ***",
+  "Tips Suggestions",
+  "516.43"
+ ],
+ "items": [
+  [
+   "Shanghai Xian Lung Bao",
+   1,
+   7.98
+  ],
+  [
+   "Steamed Veg",
+   1,
+   7.98
+  ],
+  [
+   "Steamed Shrimo Dumpling",
+   1,
+   7.98
+  ],
+  [
+   "Salmon Fried Rice",
+   1,
+   16.98
+  ],
+  [
+   "Vegetables Fried Rice",
+   1,
+   16.98
+  ],
+  [
+   "ChickenTeriyaki",
+   1,
+   15.98
+  ],
+  [
+   "Beer",
+   3,
+   26.94
+  ]
+ ],
+ "subtotal": 100.82,
+ "tax": 8.7,
+ "service": 19.71,
+ "total": 129.23
+}
