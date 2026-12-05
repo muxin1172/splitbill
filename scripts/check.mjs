@@ -97,19 +97,8 @@ else {
   for (const [k, v] of [['tiny', 't'], ['small', 's'], ['medium', 'm']]) if (pickModel(lib, k) !== v) fail(`选识别模型：${k} 应取 V6_${k.toUpperCase()}_MODEL，实际 ${pickModel(lib, k)}`);
   if (!/pickModel\(lib,\s*getModelKey\(\)\)/.test(html)) fail('getOcr 里要用 pickModel(lib,getModelKey()) 取模型：别把带“+u”后缀的缓存键拿去查模型，否则选什么都会退回 small');
 }
-// 小票逐行解析：用实拍中餐小票的识别原文检查（以前名字里带 table 的菜被当成桌号行漏掉，行首数量被当成名字）
-const pp = html.match(/\/\/ <test:parsePhoto>([\s\S]*?)\/\/ <\/test>/);
-if (!pp) fail('找不到 parsePhoto（小票逐行解析），请保留它和前后的 test 标记');
-else {
-  const parsePhoto = new Function(pp[1] + '\nreturn parsePhoto;')();
-  const dx = JSON.parse(readFileSync(new URL('./fixtures/dimsum-receipt.json', import.meta.url), 'utf8'));
-  const o = parsePhoto(dx.lines.map(text => ({ text, conf: 95 })));
-  const got = o.items.map(i => `${i.name} ×${i.qty} ${i.line_total}`);
-  const ok = o.items.length === dx.items.length && dx.items.every(([n, q, t], k) => o.items[k].name.startsWith(n) && o.items[k].qty === q && Math.abs(o.items[k].line_total - t) < .005);
-  if (!ok) fail(`中餐小票解析：应得 ${dx.items.length} 道菜 ${JSON.stringify(dx.items)}，实际 ${JSON.stringify(got)}。英文跳过词要加 \\b 词边界（Vegetables 不是 table），行首数字能整除总价才是数量`);
-  if (Math.abs(o.subtotal - dx.subtotal) > .005 || Math.abs(o.tax - dx.tax) > .005 || Math.abs(o.service - dx.service) > .005 || Math.abs(o.total - dx.total) > .005)
-    fail(`中餐小票解析：小计/税/小费/合计应为 ${dx.subtotal}/${dx.tax}/${dx.service}/${dx.total}，实际 ${o.subtotal}/${o.tax}/${o.service}/${o.total}。Tips 要算作服务费`);
-  if (!/上海小笼包/.test(o.items[0].name)) fail('中餐小票解析：英文菜名下一行的中文名要接到菜名后面');
-}
+// 小票测试集：scripts/fixtures/receipts/ 下每张小票都要整理对（真实识别原文 + 各种格式），新小票出问题时先加进来
+import { runCorpus } from './receipts.mjs';
+for (const m of runCorpus(html)) fail(m);
 if (failed) process.exit(1);
 console.log('✓ index.html 检查通过');

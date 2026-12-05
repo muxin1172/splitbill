@@ -1,0 +1,40 @@
+{
+ "source": "synthetic",
+ "about": "小计后的整单折扣行（负数、带 % 但不是税）",
+ "photos": [
+  [
+   "Sunrise Noodle House",
+   "1 Beef Noodle Soup 13.95",
+   "1 Dan Dan Noodles 12.50",
+   "2 Pork Buns 9.00",
+   "Subtotal 35.45",
+   "10% Off Lunch Special -3.55",
+   "Tax 2.81",
+   "Total 34.71"
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    "Beef Noodle",
+    1,
+    13.95
+   ],
+   [
+    "Dan Dan",
+    1,
+    12.5
+   ],
+   [
+    "Pork Buns",
+    2,
+    9.0
+   ]
+  ],
+  "subtotal": 35.45,
+  "order_discount": 3.55,
+  "tax": 2.81,
+  "service": 0,
+  "total": 34.71
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "source": "synthetic",
+ "about": "美式中餐馆：桌号/服务员行、行首数量、名字里有 Cashew/Tenders/79，合计后有建议小费",
+ "photos": [
+  [
+   "GOLDEN DRAGON BISTRO",
+   "1288 Market St San Francisco CA",
+   "Tel: (415) 555-0199",
+   "Table: 12 Guests: 2",
+   "Server: Mike Order #10482",
+   "11/28/2026 7:42 PM",
+   "1 Cashew Chicken $15.95",
+   "1 Chicken Tenders $11.50",
+   "2 Coke $5.00",
+   "1 Vegetable Spring Roll $6.95",
+   "1 Pho 79 Special $14.25",
+   "Subtotal $53.65",
+   "Tax 8.625% $4.63",
+   "Total $58.28",
+   "Suggested Tip:",
+   "15% $8.05",
+   "18% $9.66",
+   "20% $10.73",
+   "Thank you!"
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    "Cashew",
+    1,
+    15.95
+   ],
+   [
+    "Chicken Tenders",
+    1,
+    11.5
+   ],
+   [
+    "Coke",
+    2,
+    5.0
+   ],
+   [
+    "Vegetable",
+    1,
+    6.95
+   ],
+   [
+    "Pho 79",
+    1,
+    14.25
+   ]
+  ],
+  "subtotal": 53.65,
+  "tax": 4.63,
+  "service": 0,
+  "total": 58.28
+ }
+}

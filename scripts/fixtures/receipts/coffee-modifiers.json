@@ -1,0 +1,46 @@
+{
+ "source": "synthetic",
+ "about": "咖啡店：加料行单独计价、卡号行、合计后支付",
+ "photos": [
+  [
+   "BLUE BOTTLE COFFEE",
+   "Order 4471 Register 2",
+   "Grande Latte 5.45",
+   "Oat Milk 0.70",
+   "Add Shot 0.90",
+   "Almond Croissant 4.25",
+   "Subtotal $11.30",
+   "Tax $0.99",
+   "Total $12.29",
+   "Visa ****1234 $12.29",
+   "Thank you, Frank!"
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    "Latte",
+    1,
+    5.45
+   ],
+   [
+    "Oat Milk",
+    1,
+    0.7
+   ],
+   [
+    "Add Shot",
+    1,
+    0.9
+   ],
+   [
+    "Almond",
+    1,
+    4.25
+   ]
+  ],
+  "subtotal": 11.3,
+  "tax": 0.99,
+  "total": 12.29
+ }
+}
