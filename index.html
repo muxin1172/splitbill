@@ -669,7 +669,7 @@ function rowsFromBoxes(results){
 const RX={
   sub:/小计|小計|sub\s*-?\s*total|net\s*total/i,
   total:/合计|合計|总计|總計|总额|總額|应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|\btotal\b|amount\s*due|balance\s*due/i,
-  due:/应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|amount\s*due|balance\s*due|\*+\s*total/i,   // 最终应付金额（比普通“合计”更可信）
+  due:/应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|amount\s*due|balance\s*(?:due|to\s*pay)|(?:amount\s*)?to\s*pay|total\s*(?:due|purchase)|\*+\s*total/i,   // 最终应付金额（比普通“合计”更可信）
   svc:/服务费|服務費|小费|小費|加一|service|\bsvc\b|\btips?\b|gratuity/i,
   tax:/税|稅|\b[g6chp]st\b|\bvat\b|\btax\b/i,
   disc:/优惠|優惠|折扣|折让|立减|满减|减免|抹零|让利|割引|値引|discount|coupon|promo|voucher|saving|\bdisc\b|\boff\b/i,
@@ -710,6 +710,7 @@ function parseLine(raw){
     else{const g=!nums.length&&t.match(/^(.*?[^\d.\-¥$])(-?[¥$€]?\d{1,6}\.\d{2})$/);if(g){toks[toks.length-1]=g[1];nums.unshift(g[2]);continue}break}
   }
   let bareName=null,lead=null;
+  if(toks.length>2&&/^[B-HJ-Z]$/.test(toks[0])&&/[A-Za-z]{2}/.test(toks[1]))toks.shift();   // 行首单个字母是税码或部门码（Trader Joe's 的 T、Costco 的 E），不是名字
   if(toks.length>1&&/^\d{1,2}$/.test(toks[0])&&/[A-Za-z一-鿿]/.test(toks[1]))lead=Number(toks.shift());   // 行首的数量列，如“3 Beer $26.94”
   let name=toks.join(' ').replace(/^\d{1,3}\s*[.,、)\]]\s*/,'').replace(/\s*[x×*]\s*(\d{1,3})$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s*(\d{1,3})\s*[x×*]$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s+\d{1,3}$/,m=>{qty=qty??Number(m);bareName=m.trim();return''}).replace(/([\u4e00-\u9fff])(\d{1,2})$/,(_,c,q)=>{qty=qty??Number(q);return c}).trim();
   const vals=nums.map(t=>({neg:t.startsWith('-'),dec:t.includes('.'),v:Number(t.replace(/[^\d.]/g,''))}));
@@ -807,9 +808,15 @@ function parsePhoto(lines){
     o.items.push(it);pending='';openItem=true;
   }
   // 合计：优先“应收/应付/实付/Amount due”这类最终应付；如果还印了普通“合计”且更大，把它当作原价小计
-  const tots=footer.filter(f=>f.kind==='total');
-  if(tots.length){const best=tots.reduce((a,b)=>b.rank>a.rank||(b.rank===a.rank&&false)?b:a);o.total=best.amt;
+  /* 合计：先用算术认——等于 商品 − 优惠 + 税 + 服务费 的那个金额就是合计（“Total Bottle Deposit”这类小项合计自然被排除）；
+     算不上时，取“应付/Balance to pay”这类最终应付，再取金额最大的“合计” */
+  const tots=footer.filter(f=>f.kind==='total'),G=o.items.reduce((s,i)=>s+i.line_total-i.discount,0)-o.orderDisc+o.tax+o.service;
+  const cands=[...tots,...(o.paid?[{kind:'total',amt:o.paid,rank:0}]:[])];
+  const exact=cands.find(f=>Math.abs(f.amt-G)<.011);
+  if(exact)o.total=exact.amt;
+  else if(tots.length){const best=tots.reduce((a,b)=>b.rank>a.rank||(b.rank===a.rank&&b.amt>a.amt)?b:a);o.total=best.amt;
     const other=tots.find(f=>f!==best&&f.amt>best.amt);if(other&&!o.subtotal)o.subtotal=other.amt}
+  if(o.total&&tots.length>1){const other=tots.find(f=>f.amt>o.total&&f.rank<=1);if(other&&!o.subtotal&&Math.abs(other.amt-(G-o.tax-o.service+o.orderDisc+o.items.reduce((s,i)=>s+i.discount,0)))<.011)o.subtotal=other.amt}   // 普通“合计”比应付大、且等于原价合计：它是原价小计
   o.footer=footer.map(f=>f.amt);
   if(!o.total&&o.paid&&!o.change)o.total=o.paid;
   const gross=o.items.reduce((s,i)=>s+i.line_total,0),dsum=o.items.reduce((s,i)=>s+i.discount,0);
