@@ -1,0 +1,614 @@
+{
+ "source": "real",
+ "about": "Frank 2026-12-08 实拍 Target（Berkeley）小票，medium 模型逐框识别的原始文字框：小票微微卷曲，右边价格要和左边品名拼对行；GROCERY / NON RETAIL 是分区标题；“2 @ $2.69 ea”是上一行的数量；税只按 T 标记的商品（可乐+瓶子押金 = $8.09）算",
+ "boxes": [
+  [
+   {
+    "text": "Berkeley Central - 510-982-3726",
+    "confidence": 0.99,
+    "box": {
+     "x": 526,
+     "y": 142,
+     "width": 605,
+     "height": 54
+    }
+   },
+   {
+    "text": "2187 Shattuck Ave",
+    "confidence": 1.0,
+    "box": {
+     "x": 656,
+     "y": 181,
+     "width": 342,
+     "height": 38
+    }
+   },
+   {
+    "text": "Berkeley, California 94704-1308",
+    "confidence": 0.994,
+    "box": {
+     "x": 526,
+     "y": 212,
+     "width": 604,
+     "height": 47
+    }
+   },
+   {
+    "text": "12/08/2026 12:31 PM",
+    "confidence": 1.0,
+    "box": {
+     "x": 636,
+     "y": 246,
+     "width": 382,
+     "height": 43
+    }
+   },
+   {
+    "text": "GROCERY",
+    "confidence": 1.0,
+    "box": {
+     "x": 395,
+     "y": 473,
+     "width": 150,
+     "height": 42
+    }
+   },
+   {
+    "text": "271100100 COCA-COLA",
+    "confidence": 0.998,
+    "box": {
+     "x": 392,
+     "y": 509,
+     "width": 379,
+     "height": 38
+    }
+   },
+   {
+    "text": "TFP",
+    "confidence": 1.0,
+    "box": {
+     "x": 946,
+     "y": 500,
+     "width": 84,
+     "height": 48
+    }
+   },
+   {
+    "text": "$7.59 .",
+    "confidence": 0.955,
+    "box": {
+     "x": 1104,
+     "y": 506,
+     "width": 154,
+     "height": 47
+    }
+   },
+   {
+    "text": "Bottle Deposit Fee",
+    "confidence": 0.988,
+    "box": {
+     "x": 577,
+     "y": 546,
+     "width": 367,
+     "height": 38
+    }
+   },
+   {
+    "text": "238070369 FavoriteDay",
+    "confidence": 0.993,
+    "box": {
+     "x": 388,
+     "y": 580,
+     "width": 418,
+     "height": 42
+    }
+   },
+   {
+    "text": "NF",
+    "confidence": 0.978,
+    "box": {
+     "x": 938,
+     "y": 568,
+     "width": 71,
+     "height": 59
+    }
+   },
+   {
+    "text": "288073672 FD ICE CREAM",
+    "confidence": 0.977,
+    "box": {
+     "x": 384,
+     "y": 616,
+     "width": 439,
+     "height": 42
+    }
+   },
+   {
+    "text": "$0.50",
+    "confidence": 1.0,
+    "box": {
+     "x": 1104,
+     "y": 546,
+     "width": 124,
+     "height": 43
+    }
+   },
+   {
+    "text": "$3.89",
+    "confidence": 0.992,
+    "box": {
+     "x": 1102,
+     "y": 584,
+     "width": 124,
+     "height": 43
+    }
+   },
+   {
+    "text": "$3.99",
+    "confidence": 1.0,
+    "box": {
+     "x": 1104,
+     "y": 620,
+     "width": 121,
+     "height": 42
+    }
+   },
+   {
+    "text": "226100060 FOSTER FARM",
+    "confidence": 0.993,
+    "box": {
+     "x": 380,
+     "y": 652,
+     "width": 424,
+     "height": 42
+    }
+   },
+   {
+    "text": "$4.35",
+    "confidence": 1.0,
+    "box": {
+     "x": 1102,
+     "y": 656,
+     "width": 124,
+     "height": 43
+    }
+   },
+   {
+    "text": "284030226 GG EGGS",
+    "confidence": 0.998,
+    "box": {
+     "x": 376,
+     "y": 688,
+     "width": 346,
+     "height": 42
+    }
+   },
+   {
+    "text": "$5.38",
+    "confidence": 1.0,
+    "box": {
+     "x": 1098,
+     "y": 692,
+     "width": 127,
+     "height": 48
+    }
+   },
+   {
+    "text": "2 @ $2.69 ea",
+    "confidence": 0.913,
+    "box": {
+     "x": 560,
+     "y": 724,
+     "width": 260,
+     "height": 48
+    }
+   },
+   {
+    "text": "NON RETAIL",
+    "confidence": 1.0,
+    "box": {
+     "x": 370,
+     "y": 766,
+     "width": 206,
+     "height": 38
+    }
+   },
+   {
+    "text": "004100019 TARGET BAG",
+    "confidence": 0.999,
+    "box": {
+     "x": 364,
+     "y": 800,
+     "width": 413,
+     "height": 47
+    }
+   },
+   {
+    "text": "TP",
+    "confidence": 1.0,
+    "box": {
+     "x": 929,
+     "y": 797,
+     "width": 74,
+     "height": 59
+    }
+   },
+   {
+    "text": "二",
+    "confidence": 0.975,
+    "box": {
+     "x": 1307,
+     "y": 762,
+     "width": 92,
+     "height": 95
+    }
+   },
+   {
+    "text": "2 @ $0.00 ea",
+    "confidence": 0.944,
+    "box": {
+     "x": 548,
+     "y": 834,
+     "width": 265,
+     "height": 54
+    }
+   },
+   {
+    "text": "$0.00",
+    "confidence": 0.997,
+    "box": {
+     "x": 1097,
+     "y": 810,
+     "width": 127,
+     "height": 48
+    }
+   },
+   {
+    "text": "Bag Fee",
+    "confidence": 1.0,
+    "box": {
+     "x": 544,
+     "y": 874,
+     "width": 169,
+     "height": 50
+    }
+   },
+   {
+    "text": "1",
+    "confidence": 0.972,
+    "box": {
+     "x": 1326,
+     "y": 848,
+     "width": 72,
+     "height": 54
+    }
+   },
+   {
+    "text": "$0.20",
+    "confidence": 0.999,
+    "box": {
+     "x": 1096,
+     "y": 888,
+     "width": 130,
+     "height": 48
+    }
+   },
+   {
+    "text": "T = CA TAX 10.25000 on $8.09",
+    "confidence": 0.988,
+    "box": {
+     "x": 395,
+     "y": 984,
+     "width": 604,
+     "height": 67
+    }
+   },
+   {
+    "text": "SUBTOTAL",
+    "confidence": 1.0,
+    "box": {
+     "x": 804,
+     "y": 956,
+     "width": 190,
+     "height": 50
+    }
+   },
+   {
+    "text": "$25.90",
+    "confidence": 1.0,
+    "box": {
+     "x": 1075,
+     "y": 967,
+     "width": 150,
+     "height": 48
+    }
+   },
+   {
+    "text": "$0.83",
+    "confidence": 0.997,
+    "box": {
+     "x": 1094,
+     "y": 1008,
+     "width": 131,
+     "height": 48
+    }
+   },
+   {
+    "text": "TOTAL",
+    "confidence": 1.0,
+    "box": {
+     "x": 864,
+     "y": 1042,
+     "width": 127,
+     "height": 50
+    }
+   },
+   {
+    "text": "$26.73",
+    "confidence": 1.0,
+    "box": {
+     "x": 1073,
+     "y": 1049,
+     "width": 154,
+     "height": 50
+    }
+   },
+   {
+    "text": "*1787 DEBIT TOTAL PAYMENT",
+    "confidence": 0.977,
+    "box": {
+     "x": 419,
+     "y": 1104,
+     "width": 553,
+     "height": 72
+    }
+   },
+   {
+    "text": "$26.73",
+    "confidence": 1.0,
+    "box": {
+     "x": 1072,
+     "y": 1130,
+     "width": 154,
+     "height": 50
+    }
+   },
+   {
+    "text": "AID: A0000000980840",
+    "confidence": 0.998,
+    "box": {
+     "x": 814,
+     "y": 1163,
+     "width": 437,
+     "height": 62
+    }
+   },
+   {
+    "text": "US DEBIT",
+    "confidence": 0.998,
+    "box": {
+     "x": 1050,
+     "y": 1216,
+     "width": 197,
+     "height": 50
+    }
+   },
+   {
+    "text": "AUTH CODE:",
+    "confidence": 1.0,
+    "box": {
+     "x": 749,
+     "y": 1246,
+     "width": 232,
+     "height": 55
+    }
+   },
+   {
+    "text": "143315",
+    "confidence": 1.0,
+    "box": {
+     "x": 1096,
+     "y": 1259,
+     "width": 151,
+     "height": 50
+    }
+   },
+   {
+    "text": "ETU WII",
+    "confidence": 0.717,
+    "box": {
+     "x": 388,
+     "y": 1355,
+     "width": 781,
+     "height": 90
+    }
+   },
+   {
+    "text": "WHEN YOU RETURN ANY ITEM, YOUR",
+    "confidence": 0.982,
+    "box": {
+     "x": 439,
+     "y": 1318,
+     "width": 684,
+     "height": 79
+    }
+   },
+   {
+    "text": "PROMOTIONAL DISCOUNT OR COUPON",
+    "confidence": 0.969,
+    "box": {
+     "x": 427,
+     "y": 1402,
+     "width": 700,
+     "height": 86
+    }
+   },
+   {
+    "text": "APPLIED TO THE ORIGINAL ORDER.",
+    "confidence": 0.983,
+    "box": {
+     "x": 425,
+     "y": 1446,
+     "width": 695,
+     "height": 86
+    }
+   },
+   {
+    "text": "Thanks for being a",
+    "confidence": 1.0,
+    "box": {
+     "x": 532,
+     "y": 1542,
+     "width": 436,
+     "height": 78
+    }
+   },
+   {
+    "text": "d fy .",
+    "confidence": 0.603,
+    "box": {
+     "x": 355,
+     "y": 1670,
+     "width": 790,
+     "height": 103
+    }
+   },
+   {
+    "text": "Visit Target.com/circle to see",
+    "confidence": 0.945,
+    "box": {
+     "x": 386,
+     "y": 1624,
+     "width": 719,
+     "height": 96
+    }
+   },
+   {
+    "text": "Target Circle member!",
+    "confidence": 0.994,
+    "box": {
+     "x": 505,
+     "y": 1588,
+     "width": 502,
+     "height": 79
+    }
+   },
+   {
+    "text": "TS",
+    "confidence": 0.439,
+    "box": {
+     "x": 244,
+     "y": 1798,
+     "width": 1033,
+     "height": 133
+    }
+   },
+   {
+    "text": "y",
+    "confidence": 0.6,
+    "box": {
+     "x": 288,
+     "y": 1858,
+     "width": 935,
+     "height": 114
+    }
+   },
+   {
+    "text": "Fee may not be refundable",
+    "confidence": 0.999,
+    "box": {
+     "x": 425,
+     "y": 2171,
+     "width": 616,
+     "height": 90
+    }
+   },
+   {
+    "text": "REC 2-6342-3202-0160-6853-7",
+    "confidence": 0.966,
+    "box": {
+     "x": 404,
+     "y": 2261,
+     "width": 664,
+     "height": 108
+    }
+   },
+   {
+    "text": "TakeHalp mine your Target Run batie",
+    "confidence": 0.814,
+    "box": {
+     "x": 271,
+     "y": 2321,
+     "width": 797,
+     "height": 79
+    }
+   },
+   {
+    "text": "ma",
+    "confidence": 0.496,
+    "box": {
+     "x": 794,
+     "y": 2329,
+     "width": 19,
+     "height": 17
+    }
+   },
+   {
+    "text": "help make",
+    "confidence": 0.698,
+    "box": {
+     "x": 379,
+     "y": 2358,
+     "width": 206,
+     "height": 24
+    }
+   }
+  ]
+ ],
+ "expect": {
+  "items": [
+   [
+    "COCA-COLA",
+    1,
+    7.59
+   ],
+   [
+    "Bottle Deposit Fee",
+    1,
+    0.5
+   ],
+   [
+    "FavoriteDay",
+    1,
+    3.89
+   ],
+   [
+    "FD ICE CREAM",
+    1,
+    3.99
+   ],
+   [
+    "FOSTER FARM",
+    1,
+    4.35
+   ],
+   [
+    "GG EGGS",
+    2,
+    5.38
+   ],
+   [
+    "Bag Fee",
+    1,
+    0.2
+   ]
+  ],
+  "subtotal": 25.9,
+  "tax": 0.83,
+  "total": 26.73,
+  "taxable": [
+   0,
+   1
+  ]
+ }
+}

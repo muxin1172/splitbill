@@ -614,9 +614,9 @@ async function getOcr(){
   const lib=await import(OCR_LIB).catch(()=>{throw new Error('识别引擎加载失败，请检查网络后重试')});
   if(ocrSvc){await ocrSvc.destroy().catch(()=>{});ocrSvc=null}
   const model=pickModel(lib,getModelKey());
-  let svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3},...(getUnwarp()?{unwarping:{enabled:true}}:{})});
+  let svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3,strategy:'per-box'},...(getUnwarp()?{unwarping:{enabled:true}}:{})});
   try{await svc.initialize();svc.canUnwarp=getUnwarp()}
-  catch(e){if(!getUnwarp())throw e;svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3}});await svc.initialize();svc.canUnwarp=false}   // 展平模型下载失败就不展平
+  catch(e){if(!getUnwarp())throw e;svc=new lib.PaddleOcrService({model,recognition:{minimumConfidence:.3,strategy:'per-box'}});await svc.initialize();svc.canUnwarp=false}   // 展平模型下载失败就不展平
   ocrSvc=svc;ocrKey=key;return svc;
 }
 // 图片转 canvas（过大的照片先缩到长边 2400px，PaddleOCR 自己做其余预处理）
@@ -644,15 +644,21 @@ function photoBalanced(o){const net=o.items.reduce((s,i)=>s+i.line_total-i.disco
 // 倾斜程度：倾斜/卷曲时，长文字行的外接框会被“撑高”，(框高−字高)/框宽 ≈ sin(倾角)
 function tiltOf(res){const b=res.map(x=>x.box);if(b.length<5)return 0;const hs=b.map(x=>x.height).sort((a,c)=>a-c),hm=hs[Math.floor(hs.length*.3)];
   const t=b.filter(x=>x.width>6*hm).map(x=>(x.height-hm)/x.width).sort((a,c)=>a-c);return t.length<6||t[Math.floor(t.length/2)]<.012?0:t[Math.floor(t.length*.75)]}   // 长行太少或多数行是平的：不算倾斜
+// <test:rowsFromBoxes>
 /* ---- 按坐标重建行：把同一高度的文字框（品名列、数量列、金额列）拼回一行 ---- */
 function rowsFromBoxes(results){
   const ws=results.filter(r=>r.text&&r.text.trim()).map(r=>({t:r.text.trim(),c:r.confidence*100,x:r.box.x,w:r.box.width,xc:r.box.x+r.box.width/2,cy0:r.box.y+r.box.height/2,h:Math.max(1,r.box.height)}));
-  // 估计照片倾斜角：试 -6°~6°，选让“左右分开的文字框落在同一水平线上”最多的角度
-  let bestT=0,bestScore=-1;
-  for(let deg=-6;deg<=6.001;deg+=.25){const t=Math.tan(deg*Math.PI/180);let score=0;
-    for(const a of ws)for(const b of ws){if(a===b||Math.abs(a.xc-b.xc)<2*a.h)continue;if(Math.abs((a.cy0-t*a.xc)-(b.cy0-t*b.xc))<.25*Math.min(a.h,b.h)){score++;break}}
-    if(score>bestScore||(score===bestScore&&Math.abs(t)<Math.abs(bestT))){bestScore=score;bestT=t}}
-  ws.forEach(w=>w.cy=w.cy0-bestT*w.xc);
+  /* 估计倾斜角：试 -6°~6°，选让“左右分开的文字框落在同一水平线上”最多的角度。
+     小票常常上下弯得不一样（底部卷起），所以每个框只看它上下附近的框来估计，不用整张一个角度 */
+  const hs=ws.map(w=>w.h).sort((a,b)=>a-b),hm=hs[Math.floor(hs.length/2)]||1;
+  for(let i=ws.length-1;i>=0;i--)if(ws[i].h>2.5*hm&&ws[i].t.length<=3)ws.splice(i,1);   // 跨好几行的高框里只有一两个字：是检测把几行的税码糊在一起，读出来的是乱码
+  // 每个框找左右方向上最贴合的同行框，角度对了这个偏差最小；偏差封顶，避免没有同行框的标题行干扰
+  const tiltNear=near=>{let bestT=0,best=Infinity;
+    for(let deg=-6;deg<=6.001;deg+=.25){const t=Math.tan(deg*Math.PI/180);let cost=0;
+      for(const a of near){let m=.5*hm;for(const b of near){if(a===b||Math.abs(a.xc-b.xc)<2*a.h)continue;m=Math.min(m,Math.abs((a.cy0-t*a.xc)-(b.cy0-t*b.xc)))}cost+=m}
+      if(cost<best-1e-6||(Math.abs(cost-best)<1e-6&&Math.abs(t)<Math.abs(bestT))){best=cost;bestT=t}}
+    return bestT};
+  ws.forEach(w=>{const t=tiltNear(ws.filter(o=>Math.abs(o.cy0-w.cy0)<6*hm));w.cy=w.cy0-t*(w.xc-ws.reduce((m,o)=>Math.min(m,o.x),Infinity))});
   ws.sort((a,b)=>a.cy-b.cy);
   const rows=[];
   for(const w of ws){let best=null,bd=Infinity;
@@ -661,47 +667,60 @@ function rowsFromBoxes(results){
       if(d<.5*Math.max(w.h,r.h)&&d<bd){bd=d;best=r}}
     if(best){best.ws.push(w);best.cy=best.ws.reduce((s,x)=>s+x.cy,0)/best.ws.length;best.h=best.ws.reduce((s,x)=>s+x.h,0)/best.ws.length}
     else rows.push({cy:w.cy,h:w.h,ws:[w]})}
-  return rows.sort((a,b)=>a.cy-b.cy).map(r=>{r.ws.sort((a,b)=>a.x-b.x);return{text:r.ws.map(w=>w.t).join(' '),conf:Math.min(...r.ws.map(w=>w.c))}});
+  /* 逐个框从上往下归行时，先到的框可能抢先并进上一行（如右边的价格挂到上面的分区标题上）。
+     归完后再调整：哪个框离另一行的中线明显更近、又不和那一行的框左右重叠，就挪过去，每次挪收益最大的那个 */
+  const mean=a=>a.reduce((s,x)=>s+x.cy,0)/a.length,ovl=(o,w)=>Math.min(o.x+o.w,w.x+w.w)-Math.max(o.x,w.x)>.3*Math.min(o.w,w.w);
+  for(let it=0;it<60;it++){let best=null;
+    for(const r of rows){if(r.ws.length<2)continue;for(const w of r.ws){const own=Math.abs(w.cy-mean(r.ws.filter(x=>x!==w)));
+      for(const q of rows){if(q===r||Math.abs(q.cy-w.cy)>hm||q.ws.some(o=>ovl(o,w)))continue;const g=own-Math.abs(w.cy-mean(q.ws));if(g>.1*hm&&(!best||g>best.g))best={g,w,r,q}}}}
+    if(!best)break;best.r.ws=best.r.ws.filter(x=>x!==best.w);best.q.ws.push(best.w);for(const r of [best.r,best.q]){r.cy=mean(r.ws);r.h=r.ws.reduce((s,x)=>s+x.h,0)/r.ws.length}}
+  return rows.sort((a,b)=>a.cy-b.cy).map(r=>{r.ws.sort((a,b)=>a.x-b.x);return{text:r.ws.map(w=>w.t).join(' '),conf:Math.min(...r.ws.map(w=>w.c)),x:r.ws[0].x,h:r.h}});
 }
+// </test>
 
 // <test:parsePhoto>
 /* ---- 行解析 ---- */
 const RX={
   sub:/小计|小計|sub\s*-?\s*total|net\s*total/i,
-  total:/合计|合計|总计|總計|总额|總額|应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|\btotal\b|amount\s*due|balance\s*due/i,
-  due:/应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|amount\s*due|balance\s*(?:due|to\s*pay)|(?:amount\s*)?to\s*pay|total\s*(?:due|purchase)|\*+\s*total/i,   // 最终应付金额（比普通“合计”更可信）
+  total:/合计|合計|总计|總計|总额|總額|应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|total(?![a-z])|amount\s*due|amt\.?\s*due|balance\s*due|\bdue\b|please\s*pay|^\W*total|\btotl\b|\bsum\b|ukupno|amount\s*payable|pay\s*this\s*amount|total\s*(?:due|purchase)|gross\s*amount|\b(?:totale|summe|gesamt(?:betrag)?|totaal|montant|importe)\b|zu\s*zahlen/i,
+  due:/应付|應付|应收|應收|实付|實付|实收|實收|付款金额|grand\s*total|amount\s*due|amt\.?\s*due|balance\s*(?:due|to\s*pay)|(?:amount\s*)?to\s*pay|total\s*(?:due|purchase)|\*+\s*total|zu\s*zahlen|please\s*pay|amount\s*payable|pay\s*this\s*amount/i,   // 最终应付金额（比普通“合计”更可信）
   svc:/服务费|服務費|小费|小費|加一|service|\bsvc\b|\btips?\b|gratuity/i,
-  tax:/税|稅|\b[g6chp]st\b|\bvat\b|\btax\b/i,
+  tax:/税|稅|\b[g6chp]st(?![a-z])|\bvat(?![a-z])|tax(?![a-z])|\b(?:iva|mwst|tva)(?![a-z])|\bi\.v\.a\b/i,
   disc:/优惠|優惠|折扣|折让|立减|满减|减免|抹零|让利|割引|値引|discount|coupon|promo|voucher|saving|\bdisc\b|\boff\b/i,
   orderDisc:/整单|满减|全单|总优惠|抹零|order|bill/i,
   skip:/\d+\s*ite[mn]s?\b|ite[mn]\(s\)|\bcustomer\b|dine\s*in|take\s*away|堂食|外带|打包|找零|现金|支付宝|微信|银联|刷卡|银行卡|积分|会员|电话|地址|日期|时间|单号|订单|流水|桌号|台号|收银|发票|谢谢|欢迎|人数|件数|tel\b|\bcash\b|\bchange\b|\bvisa\b|\bmaster\s*card\b|\bcard\b|\btender(?:ed)?\b|\bpayment\b|\bpaid\b|\brounding\b|\btips?\b|\bitem\(?s\)?|\bpax\b|\btable\b|\bcashier\b|\bwaiter\b|\binvoice\b|\breceipt\b|\bthank|\bwelcome\b|\bqty\b|\bprice\b|\bamount\b|数量|单价|金额|品名|名称|\barticles?\b|\bsku\b|\bupc\b/i,
 };
 // 行首就是这些词时，这一行是桌号、单号、支付等信息，不是商品（只看行首，菜名中间出现 table、cash 不算）
 const META=/^(?:table|tbl|guests?|pax|server|cashier|check|chk|order|invoice|receipt|tel|phone|date|time|customer|member|card|visa|master|amex|cash|change|tender|payment|paid|rounding|qty|price|amount|items?\b|total\s+number|桌号|台号|枱號|人数|人數|单号|單號|订单|流水|收银|收銀|日期|时间|時間|电话|電話|地址|会员卡|會員卡|积分|積分|现金|現金|找零|支付宝|微信|银联|刷卡|件数|数量|单价|金额|品名|名称|谢谢|欢迎|お預|お釣|釣り|八達通)(?![A-Za-z])/i;
-const PAY=/微信|支付宝|银联|现金|現金|刷卡|八達通|\bcard\b|\bvisa\b|\bmaster\s*card\b|\bamex\b|\bcash\b|\bnets\b|paynow|\bchip\b|\bamount:|お預|預り|tender/i;
-const CUR_TOK=/^(?:[¥$€£]|[S53]\$|RM|HK\$|NT\$|SGD|RMB|CNY|USD|HKD)$/i;   // OCR 常把 S$ 读成 5$/3$
-const NUM_TOK=/^-?(?:[¥$€£]|S\$|RM)?\d{1,6}(?:\.\d{1,2})?$/;
+const CHANGE=/找零|change|kembali|お釣|釣り|resto|rückgeld|wechselgeld|cambio|rendu/i;
+const NOTE=/total\s*(?:qty|items?|quantity|count)|items?\s*sold|no\.?\s*of\s*items|you\s*saved|\bwas\s*\$?\d|regular\s*price|\breg\.?\s*price|\borig(?:inal)?\s*(?:price)?\s*\$?\d|^@\s*\$?\d/i;
+const INCL=/incl|inklusive|inkl\b|included|enthalten|含税|含稅|已含/i;
+const PAY=/微信|支付宝|\btunai\b|\bpayment\b|银联|现金|現金|刷卡|八達通|\bcard\b|\b(?:contante|efectivo|espèces|bar|eftpos|debit|credit)\b|\bvisa\b|\bmaster\s*card\b|\bamex\b|\bcash\b|\bnets\b|paynow|\bchip\b|\bamount:|お預|預り|tender/i;
+const CUR_TOK=/^(?:[¥$€£]|[S53]\$|RM|HK\$|NT\$|SGD|RMB|CNY|USD|HKD|CHF|EUR|GBP|CAD|AUD|RP|IDR)$/i;   // OCR 常把 S$ 读成 5$/3$
+const NUM_TOK=/^-?(?:[¥$€£]|S\$|RM)?\d{1,9}(?:\.\d{1,2})?$/;
 const QTY_TOK=/^(?:[x×*X](\d{1,3})|(\d{1,3})[x×*X])$/;
 function normText(s){
   s=s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').replace(/￥/g,'¥').replace(/[−–—]/g,'-');
-  s=s.replace(/([一-鿿])\s+(?=[一-鿿])/g,'$1');
+  s=s.replace(/([一-鿿])\s+(?=[一-鿿])/g,'$1').replace(/(?<=[A-Za-z])0(?=[A-Za-z])/g,'O');
   s=s.replace(/[〉》」]/g,')').replace(/[〈《「]/g,'(');                     // 识别常把括号读成书名号
   s=s.replace(/[-~]?\s*(\d+\.\d{2})\s*[)）>](?=\s*$)/,'-$1 ');   // 行尾括号里的金额是负数（会计写法，宜家优惠行就是这样），负号常被读成 ~ 或丢失
   s=s.replace(/(\d)\s*[)）>]/g,'$1 ').replace(/[~～]\s*(?=\d)/g,'').replace(/\btota[1l]\b/gi,'Total');   // "-1.20)"、"~0.99"、"Tota1"          // OCR 常把中文字拆开
   s=s.replace(/(?:\b(?:HK|NT|US|S|A|C)\$|\bRM(?=\s*\d)|\b(?:RMB|CNY|USD|HKD|SGD)\b|[$¥€£])\s*(?=-?\d)/gi,'');   // 去掉贴在数字前的货币符号（HK$22.00、S$7.20、¥1,100）
+  s=s.replace(/(\d[.,]\d{2})\s*[€£¥$](?=\s|$)/g,'$1');                     // 货币符号写在金额后面：15,40€
   s=s.replace(/(\d),(\d{3})(?=\D|$)/g,'$1$2');                         // 千位逗号：1,100 → 1100
   s=s.replace(/(\d+\.\d{2})-(?=\s|$)/g,'-$1');                          // 负号在后：4.00- → -4.00
   s=s.replace(/^(\d{1,2})\s*[x×]\s+(?=[^\d\s])/i,'$1 ');                  // “2 x 菜名” → 行首数量
   s=s.replace(/(\d)\s*[.,·。]\s*(\d{2})(?!\d)/g,'$1.$2');                // "8 . 80" / "8,80" → 8.80
   s=s.replace(/(20\d{2}[-/.]\d{1,2}[-/.]\d{2})(\d{1,2}:\d{2})/,'$1 $2');      // 日期时间粘连
+  s=s.replace(/(\d)\s*[圃®©]\s*(?=\d)/g,'$1@');
   s=s.replace(/(\d{1,3})\s*([x×*@])\s*(\d+\.\d{1,2})/gi,'$1$2$3').replace(/([A-Za-z一-鿿])(\d{1,3}[x×*@]\d+\.\d{1,2})/g,'$1 $2');            // "2 x 3.00" / "2 @ 3.49" 统一成一个记号
   return s.trim();
 }
 function fixNum(t){return /\d/.test(t)&&/^[-¥$€S]*[\dOolI|.,]+$/.test(t)?t.replace(/[Oo]/g,'0').replace(/[lI|]/g,'1').replace(/,(?=\d{2}$)/,'.'):t}
-function parseLine(raw){
+function parseLine(raw,big){
   const text=normText(raw);
-  let toks=text.split(/\s+/).filter(Boolean).map(fixNum).filter(t=>!CUR_TOK.test(t)&&!/^\d{5,}$/.test(t));   // 5 位以上整数是商品编码，不是价格
-  while(toks.length>1&&/^[A-Z*#]$/.test(toks.at(-1)))toks.pop();          // 行尾税码，如 "A" "T"
+  let toks=text.split(/\s+/).filter(t=>/[\p{L}\p{N}]/u.test(t)).map(t=>t.replace(/^(-?\d{1,6}\.\d{2})(?:(?!L$|G$|M$|KG$|LB$|OZ$|ML$|CL$|CM$|MM$|PK$|CT$)[A-Z]{1,2}|[*.:])$/,'$1')).map(fixNum).filter((t,i,a)=>!CUR_TOK.test(t)&&!(big?/^\d{10,}$/.test(t)||(i===0&&/^\d{5,}$/.test(t)&&a.length>2):/^\d{5,}$/.test(t)));   // 去掉单独的标点、金额后粘着的税码（1.00N、5.00*、7.59.）   // 5 位以上整数是商品编码，不是价格
+  while(toks.length>1&&(/^[A-Z*#]$/.test(toks.at(-1))||(/^[A-Z]{2}$/.test(toks.at(-1))&&/\d\.\d{2}$/.test(toks.at(-2)))))toks.pop();          // 行尾税码，如 "A" "T"、金额后的 "FB"
   const nums=[];let qty=null,m;
   while(toks.length){const t=toks.at(-1);
     if(NUM_TOK.test(t)){nums.unshift(t);toks.pop()}
@@ -709,10 +728,11 @@ function parseLine(raw){
     else if((m=t.match(/^(\d{1,3})[x×*@](\d+\.\d{1,2})$/i))){qty=qty??Number(m[1]);nums.unshift(m[2]);toks.pop()}   // 2x3.00 / 2@3.49 → 数量×单价
     else{const g=!nums.length&&t.match(/^(.*?[^\d.\-¥$])(-?[¥$€]?\d{1,6}\.\d{2})$/);if(g){toks[toks.length-1]=g[1];nums.unshift(g[2]);continue}break}
   }
+  if(/^\d{6,}\s/.test(text))while(toks.length>1&&/^[TNFPX]{1,3}$/.test(toks.at(-1)))toks.pop();   // 行首有商品编码的零售小票：名字后面的 NF、TFP 是税码
   let bareName=null,lead=null;
   if(toks.length>2&&/^[B-HJ-Z]$/.test(toks[0])&&/[A-Za-z]{2}/.test(toks[1]))toks.shift();   // 行首单个字母是税码或部门码（Trader Joe's 的 T、Costco 的 E），不是名字
-  if(toks.length>1&&/^\d{1,2}$/.test(toks[0])&&/[A-Za-z一-鿿]/.test(toks[1]))lead=Number(toks.shift());   // 行首的数量列，如“3 Beer $26.94”
-  let name=toks.join(' ').replace(/^\d{1,3}\s*[.,、)\]]\s*/,'').replace(/\s*[x×*]\s*(\d{1,3})$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s*(\d{1,3})\s*[x×*]$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s+\d{1,3}$/,m=>{qty=qty??Number(m);bareName=m.trim();return''}).replace(/([\u4e00-\u9fff])(\d{1,2})$/,(_,c,q)=>{qty=qty??Number(q);return c}).trim();
+  if(toks.length>1&&/^\d{1,2}(?:\.0{1,3})?$/.test(toks[0])&&/[A-Za-z一-鿿]/.test(toks[1]))lead=Number(toks.shift());   // 行首的数量列，如“3 Beer $26.94”
+  let name=toks.join(' ').replace(/^\d{6,}(?=[A-Za-z])/,'').replace(/^\d{1,3}\s*[.,、)\]]\s*/,'').replace(/\s*[x×*]\s*(\d{1,3})$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s*(\d{1,3})\s*[x×*]$/i,(_,q)=>{qty=qty??Number(q);return''}).replace(/\s+\d{1,3}$/,m=>{qty=qty??Number(m);bareName=m.trim();return''}).replace(/([\u4e00-\u9fff])(\d{1,2})$/,(_,c,q)=>{qty=qty??Number(q);return c}).trim();
   const vals=nums.map(t=>({neg:t.startsWith('-'),dec:t.includes('.'),v:Number(t.replace(/[^\d.]/g,''))}));
   let bare=null;   // “ITEM 2 $10.00” 里的 2：可能是数量，也可能是名字的一部分，交给整张小票再判断
   let bareText='';
@@ -731,7 +751,12 @@ function resolveAmounts(p){
 }
 const cleanName=s=>s.replace(/^[^一-鿿ぁ-ヿA-Za-z0-9]+|[^一-鿿ぁ-ヿA-Za-z0-9)）】\]]+$/g,'').replace(/\s{2,}/g,' ').slice(0,30);
 function parsePhoto(lines){
-  const parsed=lines.map(l=>({...parseLine(l.text),raw:l.text,conf:l.conf}));
+  /* 整数货币（印尼盾、越南盾、韩元等）：金额没有小数、常用 . 或 , 分千位（60.000、24,000）、动辄五六位数。
+     多数金额是这种写法、几乎没有两位小数时，先去掉千位分隔符，并允许五位以上的整数作为金额（行首的长数字仍当商品编码） */
+  const THOU=/(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![\d.,]*\d)/g;
+  const nThou=lines.filter(l=>(l.text.match(THOU)||[]).length>0).length,nBig=lines.filter(l=>/(?:^|\s)\d{5,7}\s*$/.test(normText(l.text))).length,nDec=lines.filter(l=>/\d[.,]\d{2}(?!\d)/.test(l.text.replace(THOU,''))).length;
+  const big=nThou+nBig>=2&&nDec*2<nThou+nBig;
+  const parsed=lines.map(l=>{const tx=big?l.text.replace(THOU,m=>m.replace(/[.,]/g,'')):l.text;return{...parseLine(tx,big),raw:l.text,conf:l.conf,x:l.x,h:l.h}});
   const priced=parsed.filter(p=>p.vals.length);
   const intStyle=priced.length>0&&priced.filter(p=>!p.vals.at(-1).dec).length/priced.length>=.6;
   const o={items:[],maybe:[],subtotal:0,total:0,tax:0,service:0,orderDisc:0,date:'',time:'',order:'',store:'',cur:'',footer:[]};
@@ -744,6 +769,8 @@ function parsePhoto(lines){
     const keepName=seqLike||(!qtyCol&&!cjk)||!exact;
     if(p.name.includes('\u0000')){const[n,q]=p.name.split('\u0000');p.name=keepName?n+' '+q:n;if(!keepName)p.qty=Number(q)}
     else if(keepName){p.name=p.name+' '+(p.bareText||p.bare);p.vals=p.vals.slice(-1)}}
+  for(let i=0;i+1<parsed.length;i++){const a=parsed[i],b=parsed[i+1];
+    if(!a.vals.length&&b.vals.length&&!/[A-Za-z一-鿿ぁ-ヿ]/.test(b.name)&&(RX.total.test(a.text)||RX.sub.test(a.text)||RX.tax.test(a.text)||RX.svc.test(a.text))&&!NOTE.test(a.text)){b.name=a.name;b.text=a.text+' '+b.text;a.text='';a.name='';a.skip=true}}
   let pending='',after=false,closed=false,seenPrice=false;
   if(!intStyle)for(const p of parsed)if(p.vals.length&&p.vals.every(v=>!v.dec&&!v.neg)&&/[A-Za-z一-鿿ぁ-ヿ]{2}/.test(p.name)){p.name=p.name+' '+p.vals.map(v=>v.v).join(' ');p.vals=[]}   // 只有小整数的行是名字（如 "spout 7"），不是价格
   /* 按小票结构分区，而不是靠关键词黑名单：
@@ -752,7 +779,7 @@ function parsePhoto(lines){
   const isMeta=s=>META.test(s.replace(/^[^A-Za-z一-鿿ぁ-ヿ]+/,''));
   const footer=[];   // 结算区里带标签的金额：{kind,amt,rank}
   let openItem=false;   // 上一个价格行是商品：紧跟的无价格文字行可能是它的第二行名字或中文名
-  for(const [pi,p] of parsed.entries()){
+  for(const [pi,p] of parsed.entries()){if(p.skip)continue;
     const t=p.text,raw=p.raw;let mm;
     if(!o.date&&(mm=t.match(/(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/)))o.date=`${mm[1]}-${mm[2].padStart(2,'0')}-${mm[3].padStart(2,'0')}`;
     if(!o.date&&(mm=t.match(/(?:^|\D)(\d{1,2})([-/.])(\d{1,2})[-/.](20\d{2}|\d{2})(?!\d)/))){   // 13-08-2024（日-月）、11/28/2026 或 12/04/26（美式 月/日）
@@ -762,6 +789,11 @@ function parsePhoto(lines){
     if(!o.cur&&(mm=raw.match(/S\$|HK\$|NT\$|RM(?=\s*\d)|¥|￥|€|£|\$/)))o.cur=mm[0]==='￥'?'¥':mm[0];
     if((mm=t.match(/welcome\s+to\s+([A-Za-z][\w&' .-]{2,40})/i)))o.store=cleanName(mm[1]);
     const looksText=s=>/[一-鿿ぁ-ヿA-Za-z]{2,}/.test(s.replace(/[一二ー\-_=~·]/g,''));    // 排除被读成“一二ー”的分隔线
+    const det=!after&&t.match(/^[x×*]?\s*(\d{1,3})\s*[x×*@]\s*(\d+(?:\.\d{1,2})?)\s*(?:ea|each|[0o]a|\/\s*ea)?\.?\s*$/i);
+    if(det&&o.items.length){const q=+det[1],u=+det[2],prev=o.items.at(-1);   // 上一行商品的“数量×单价”明细
+      if(Math.abs(prev.line_total-q*u)<.011){prev.qty=q;prev.unit_price=u;continue}}
+    if(det){const nx=parsed.slice(pi+1).find(q=>q.vals.length);if(nx&&Math.abs(nx.vals.at(-1).v-det[1]*det[2])<.011){nx.qty=nx.qty??+det[1];continue}   // 明细写在商品名上面（4X3,00 / COPERTO 12,00）
+      if(!pending)continue}   // 对不上任何商品的明细行（如 0 元购物袋的“2 @ $0.00 ea”）：只是说明
     if(!p.vals.length){
       if(after)continue;
       const tr=t.match(/^[【\[(（]\s*([A-Za-z][A-Za-z '&\-]{2,})\s*[】\])）]?\W*$/);   // 菜名下方的英文翻译行，如【Sour Plum Juice】
@@ -770,41 +802,46 @@ function parsePhoto(lines){
       if(openItem){
         const nx=parsed.slice(pi+1).find(q=>q.vals.length),ownName=!nx||nx.name.replace(/[^一-鿿ぁ-ヿA-Za-z]/g,'').length>0;
         const it=o.items.at(-1),cjk=/[一-鿿ぁ-ヿ]/.test(p.name);
-        if(ownName&&cjk&&!/[一-鿿ぁ-ヿ]/.test(it.name)&&!it.alt){it.alt=cleanName(p.name);continue}               // 英文菜名下面的中文名
-        if(ownName&&!cjk&&!it.alt&&p.name.split(/\s+/).length<=3&&!/\b(with|and|of|in|w\/)$|[,&\-]$/i.test(p.name)){it.name=cleanName(it.name+' '+p.name);continue}   // 菜名折到第二行
+        const code=q=>q&&/^\d{6,}\s/.test(q.raw.trim());   // 上下两件商品都以商品编码开头、这一行没有：它是分区标题（GROCERY、NON RETAIL），不是上一件的第二行名字
+        const prevP=parsed.slice(0,pi).reverse().find(q=>q.vals.length);
+        const outdent=(p.x!=null&&it.x!=null&&p.x<it.x-.5*(p.h||0))||(code(prevP)&&code(nx)&&!code(p));
+        if(ownName&&cjk&&!outdent&&!/[一-鿿ぁ-ヿ]/.test(it.name)&&!it.alt){it.alt=cleanName(p.name);continue}               // 英文菜名下面的中文名
+        if(ownName&&!cjk&&!it.alt&&!outdent&&p.name.split(/\s+/).length<=3&&!/\b(with|and|of|in|w\/)$|[,&\-]$/i.test(p.name)){it.name=cleanName(it.name+' '+p.name);continue}   // 菜名折到第二行
       }
       const cand=cleanName(p.name.replace(/#?\d[\d-]*/g,' '));
       if(!o.store&&!seenPrice&&!o.date&&!/[:/]|\d{5,}|\b(st|ave|rd|road|blvd)\b|路|街|号/i.test(t)&&looksText(cand))o.store=cand;
       pending=p.name;openItem=false;continue}
-    const det=!after&&t.match(/^[x×*]?\s*(\d{1,3})\s*[x×*@]\s*(\d+(?:\.\d{1,2})?)\s*$/i);
-    if(det&&o.items.length){const q=+det[1],u=+det[2],prev=o.items.at(-1);   // 上一行商品的“数量×单价”明细
-      if(Math.abs(prev.line_total-q*u)<.011){prev.qty=q;prev.unit_price=u;continue}}
     const at=t.match(/@\s*(\d+(?:\.\d{1,2})?)/),pc=t.match(/(\d{1,3}(?:\.\d+)?)\s*%/);
     if(at&&pc&&RX.disc.test(t)&&o.items.length&&!after){const base=+at[1],d=Math.round(base*pc[1])/100,prev=o.items.at(-1);
       if(Math.abs(prev.line_total-(base-d))<.011){prev.orig=base;continue}            // 已是折后价，这行只是说明
       if(Math.abs(prev.line_total-base)<.011){prev.discount+=d;continue}}
     if(/^\d{1,2}$/.test(t.trim()))continue;   // 单独读出来的数量列数字（如“1”），不是价格
+    if(!closed&&NOTE.test(t))continue;   // 件数合计、原价/节省说明、“@单价”说明行：不是要付的钱
     seenPrice=true;const val=p.vals.at(-1),amt=val.v;
     if(closed){   // 合计之后：只认支付和找零
-      if(PAY.test(t)&&!/找零|\bchange\b|お釣|釣り/i.test(t))o.paid=o.paid||amt;if(/找零|\bchange\b|お釣|釣り/i.test(t))o.change=true;footer.push({kind:'num',amt});continue}
+      if(PAY.test(t)&&!CHANGE.test(t))o.paid=o.paid||amt;if(CHANGE.test(t))o.change=true;footer.push({kind:'pay',amt});continue}
     const label=p.name;
     // 负数或优惠标签：先认优惠，避免“10% Off”被当成税
     if((val.neg||RX.disc.test(label))&&!RX.sub.test(label)&&!RX.total.test(label)){const prev=o.items.at(-1);openItem=false;
       if(!after&&!prev&&!RX.orderDisc.test(t))continue;   // 照片最上面、前面还没有商品的优惠行：属于上一张照片里被切掉的那件商品，那张照片会读到
       if(!after&&prev&&!RX.orderDisc.test(t)&&prev.discount+amt<=prev.line_total+.001)prev.discount+=amt;else o.orderDisc+=amt;continue}
+    if(o.items.length&&CHANGE.test(label)&&(after||/^\W*(?:change|找零|kembali)/i.test(label))&&!RX.sub.test(label)){o.change=true;after=true;footer.push({kind:'pay',amt});openItem=false;continue}   // 找零（Change Due）不是合计
+    if(/taxable\s*(?:sub\s*)?(?:total|amount|sales)/i.test(label)){o.taxBase=o.taxBase||amt;after=true;openItem=false;continue}   // 应税小计：只有部分商品要交税时印出来
     if(RX.sub.test(label)){o.subtotal=o.subtotal||amt;after=true;openItem=false;continue}
     if(RX.svc.test(label)){o.service=o.service||amt;after=true;openItem=false;continue}
-    if(RX.tax.test(label)&&!RX.total.test(label)){o.tax=o.tax||amt;after=true;openItem=false;continue}
+    if(RX.tax.test(label)&&!RX.total.test(label)){const tb=t.match(/\bon\s*(\d+\.\d{2})/i)||t.match(/(\d+\.\d{2})\s*@\s*\d+(?:\.\d+)?\s*%/);if(tb&&+tb[1]!==amt&&!o.taxBase)o.taxBase=+tb[1];   // “CA TAX 10.25% on $8.09”、“Tax: $10.29 @ 10.25%”：税只按这部分商品算
+      if(!INCL.test(t))o.tax=o.tax||amt;after=true;openItem=false;continue}   // 含税说明行（Inclusive of GST、incl. VAT）只是说明，税已含在价格里
     if(RX.total.test(label)){footer.push({kind:'total',amt,rank:RX.due.test(label)?2:1});after=true;openItem=false;if(RX.due.test(label))closed=true;continue}
-    if(after){if(PAY.test(t)){o.paid=o.paid||amt;closed=true}else if(/\d{1,2}\s*%/.test(t)&&!o.tax)o.tax=amt;else footer.push({kind:'num',amt});continue}
+    if(after){if(CHANGE.test(t)){o.change=true;footer.push({kind:'pay',amt})}else if(PAY.test(t)){o.paid=o.paid||amt;closed=true;footer.push({kind:'pay',amt})}else if(/\d{1,2}\s*%/.test(t)&&!o.tax)o.tax=amt;else footer.push({kind:'num',amt});continue}
     const run=o.items.reduce((s,i)=>s+i.line_total-i.discount,0);
-    if(o.items.length>=2&&Math.abs(run-amt)<.011&&!looksText(label)){o.subtotal=o.subtotal||amt;after=true;openItem=false;continue}  // 没有标签、金额=前面商品之和 → 是小计
-    let name=label;if(name.replace(/[^一-鿿ぁ-ヿA-Za-z]/g,'').length<1){if(!pending){openItem=false;continue}name=pending}
+    const nxp=parsed.slice(pi+1).find(q=>q.vals.length),nxFoot=nxp&&(RX.tax.test(nxp.text)||RX.total.test(nxp.text)||RX.svc.test(nxp.text)||RX.sub.test(nxp.text));
+    if(o.items.length>=2&&Math.abs(run-amt)<.011&&(!looksText(label)||nxFoot)){o.subtotal=o.subtotal||amt;after=true;openItem=false;continue}  // 没有标签、金额=前面商品之和 → 是小计
+    let name=label,noName=false;if(name.replace(/[^一-鿿ぁ-ヿA-Za-z]/g,'').length<1){if(pending)name=pending;else if(o.items.length&&val.dec&&!val.neg){name='未命名';noName=true}else{openItem=false;continue}}   // 商品区里名字没读出来的价格行：保留金额（标成不清晰），不能丢
     else if(pending&&(/\b(with|and|of|in|w\/)$|[,&\-]$/i.test(pending)||/^[a-z]/.test(name)&&/[A-Z]/.test(pending[0]))&&!openItem)name=pending+' '+name;   // 菜名第一行以 with/and 结尾：和这行拼起来
     if(p.lead!=null){const c=Math.round(amt*100);if(p.qty==null&&p.lead>0&&c%p.lead===0)p.qty=p.lead;else name=p.lead+' '+name}   // 总价能被它整除才当数量，否则是名字的一部分（如 7 Up）
     const r=resolveAmounts(p);
-    const it={alt:'',name:cleanName(name),qty:r.qty,unit_price:r.unit,line_total:r.total,discount:0,conf:p.conf};
-    if(isMeta(label)||(!val.dec&&!intStyle)||amt<=0||amt>99999){if(amt>0&&amt<=99999)o.maybe.push({...it,why:isMeta(label)?'像是桌号、单号或支付信息':'金额没有小数'});openItem=false;pending='';continue}   // 不确定的行不丢，留给对账和用户确认
+    const it={alt:'',name:noName?name:cleanName(name),qty:r.qty,unit_price:r.unit,line_total:r.total,discount:0,conf:noName?0:p.conf,x:p.x};
+    if(isMeta(label)||(!val.dec&&!intStyle)||amt<=0||amt>(big||val.dec?1e9:99999)){if(amt>0&&amt<=(big||val.dec?1e9:99999))o.maybe.push({...it,why:isMeta(label)?'像是桌号、单号或支付信息':'金额没有小数'});openItem=false;pending='';continue}   // 不确定的行不丢，留给对账和用户确认
     o.items.push(it);pending='';openItem=true;
   }
   // 合计：优先“应收/应付/实付/Amount due”这类最终应付；如果还印了普通“合计”且更大，把它当作原价小计
@@ -817,13 +854,15 @@ function parsePhoto(lines){
   else if(tots.length){const best=tots.reduce((a,b)=>b.rank>a.rank||(b.rank===a.rank&&b.amt>a.amt)?b:a);o.total=best.amt;
     const other=tots.find(f=>f!==best&&f.amt>best.amt);if(other&&!o.subtotal)o.subtotal=other.amt}
   if(o.total&&tots.length>1){const other=tots.find(f=>f.amt>o.total&&f.rank<=1);if(other&&!o.subtotal&&Math.abs(other.amt-(G-o.tax-o.service+o.orderDisc+o.items.reduce((s,i)=>s+i.discount,0)))<.011)o.subtotal=other.amt}   // 普通“合计”比应付大、且等于原价合计：它是原价小计
-  o.footer=footer.map(f=>f.amt);
+  o.footer=footer.filter(f=>f.kind!=='pay').map(f=>f.amt);
+  if(!o.total&&o.subtotal&&Math.abs(o.items.reduce((s,i)=>s+i.line_total-i.discount,0)-o.orderDisc-o.subtotal)<.011)o.total=Math.round((o.subtotal+o.tax+o.service)*100)/100;
   if(!o.total&&o.paid&&!o.change)o.total=o.paid;
   const gross=o.items.reduce((s,i)=>s+i.line_total,0),dsum=o.items.reduce((s,i)=>s+i.discount,0);
   if(o.orderDisc&&dsum&&Math.abs(o.orderDisc-dsum)<.011){o.savings=o.orderDisc;o.orderDisc=0}
   // 小计+税=合计 对不上时（标签和金额错行很常见），用金额之间的加法关系重新认定
   const F=[...new Set([...o.footer,o.subtotal,o.tax,o.total].filter(x=>x>0).map(x=>Math.round(x*100)))];
-  const ok=!o.total||(o.subtotal&&o.tax<o.subtotal&&[0,o.orderDisc,dsum].some(d=>Math.abs(o.subtotal-d+o.tax+o.service-o.total)<.011));
+  const netI=gross-dsum-o.orderDisc+o.service;
+  const ok=!o.total||Math.abs(netI+o.tax-o.total)<.011||Math.abs(netI-o.total)<.011||(o.subtotal&&Math.abs(o.subtotal-o.total)<.011&&!o.tax)||(o.subtotal&&o.tax<o.subtotal&&[0,o.orderDisc,dsum].some(d=>Math.abs(o.subtotal-d+o.tax+o.service-o.total)<.011));
   if(!ok&&F.length>=3){let best=null;const net=Math.round((gross-dsum-o.orderDisc)*100);
     for(const a of F)for(const b of F)for(const c of F)if(b<a&&a+b===c&&b>0){const sc=(Math.abs(a-net)<=1?10:0)+(Math.abs(a-Math.round(gross*100))<=1?5:0)+c/1e9;if(!best||sc>best.sc)best={a,b,c,sc}}
     if(best){o.subtotal=best.a/100;o.tax=best.b/100;o.total=best.c/100;o.service=0}}
@@ -891,7 +930,7 @@ function buildReceipts(photoResults){
     const rc=reconcileOrderDisc({gross:items.reduce((s,i)=>s+(i.line_total||0),0),dsum:items.reduce((s,i)=>s+(i.discount||0),0),od:pick(ps,'orderDisc'),tax:pick(ps,'tax'),svc:pick(ps,'service'),total:pick(ps,'total')}),od=rc.od,savings=rc.savings||pick(ps,'savings');
     return{
     label:pick(ps,'store')||`小票 ${String.fromCharCode(65+gi)}`,datetime:[pick(ps,'date')||'',pick(ps,'time')||''].join(' ').trim(),
-    photos:ps.map(p=>p.idx).sort((a,b)=>a-b),subtotal:pick(ps,'subtotal'),tax:pick(ps,'tax'),service_charge:pick(ps,'service'),order_discount:od,savings,total:pick(ps,'total'),
+    photos:ps.map(p=>p.idx).sort((a,b)=>a-b),subtotal:pick(ps,'subtotal'),tax:pick(ps,'tax'),tax_base:pick(ps,'taxBase'),service_charge:pick(ps,'service'),order_discount:od,savings,total:pick(ps,'total'),
     items:items.map((it,i)=>({line:i+1,name:it.name,qty:it.qty,unit_price:it.unit_price,line_total:it.line_total,discount:Math.round(it.discount*100)/100,photos:it.photos.sort((a,b)=>a-b),unclear:!!it.unclear||it.conf<65})).concat(maybeOf(ps,items).map((it,i)=>({line:900+i,name:it.name,qty:it.qty,unit_price:it.unit_price,line_total:it.line_total,discount:0,photos:[it.photo],maybe:it.why})))}});
 }
 // </pipe>
@@ -987,6 +1026,16 @@ function solveReceipt(r){
     if(m.kind==='toggle'){i.checked=!i.checked;if(i.dup)i.dup=i.checked?false:i.dup;if(i.maybe&&i.checked){i.flag=`这一行原本没计入（${i.maybe}），按小票金额核对后补回`;i.maybe=''}}
     else{const from=(C(i.line_total)/100).toFixed(2);i.line_total=m.to/100;i.unit_price=Math.round(i.line_total/(i.qty||1)*100)/100;i.net=Math.max(0,i.line_total-(i.discount||0));i.flag=`金额按小票合计更正：识别为 ${from}，应为 ${i.line_total.toFixed(2)}，请对照小票确认`}}
 }
+/* 小票只对部分商品收税时（印了“税 on $8.09”或“应税小计”），找出金额加起来正好等于应税金额的那组商品，标成应税，
+   税就只分给买了这些商品的人。只有唯一一种组合时才标；对不上或有多种组合就不标，仍按全部消费分摊 */
+function markTaxable(r){
+  const B=C(r.tax_base),its=r.items.filter(i=>i.checked);if(!B||!C(r.tax)||its.length>60||B>500000)return;
+  const v=its.map(i=>C(i.line_total)-C(i.discount));if(B>=v.reduce((s,x)=>s+x,0))return;
+  const ways=[new Uint8Array(B+1)];ways[0][0]=1;   // ways[k][s]：前 k 件商品凑出 s 的组合数（封顶 2）
+  for(let k=0;k<v.length;k++){const p=ways[k],n=p.slice();if(v[k]>0)for(let x=B;x>=v[k];x--)n[x]=Math.min(2,n[x]+p[x-v[k]]);ways.push(n)}
+  if(ways[v.length][B]!==1)return;
+  for(let k=v.length-1,x=B;k>=0;k--){const take=v[k]>0&&x>=v[k]&&ways[k][x-v[k]]>0&&ways[k][x]===0;its[k].taxable=take;if(take)x-=v[k]}
+}
 function postProcess(data){
   const receipts=[];
   for(const r of data.receipts||[]){
@@ -1003,6 +1052,7 @@ function postProcess(data){
       if(norm(A.name)&&norm(A.name)===norm(B.name)&&Math.abs(A.line_total-B.line_total)<.005&&!A.photos.some(p=>B.photos.includes(p))){B.dup=true;B.checked=false;B.dupOf=A.name}
     }
     solveReceipt(r);
+    markTaxable(r);
   }
   return{currency:(data.currency||'').trim(),warnings:data.warnings||[],receipts};
 }
@@ -1041,10 +1091,9 @@ $('review-import').addEventListener('click',()=>{
   const d=lastScan,fill=$('review-extras')?.checked,rv=$('review').dataset;
   if(d.currency)CUR=d.currency;
   if($('review-replace').checked)items=items.filter(i=>!i.src);
-  const hasTax=false;
   for(const r of d.receipts)for(const i of r.items.filter(x=>x.checked)){
     const qty=Math.max(1,Math.round(i.qty||1)),unit=i.qty>0?(i.line_total/qty):i.line_total;
-    items.push(makeItem({name:i.name,qty,price:Math.round(unit*100)/100,disc:i.discount||0,taxable:hasTax,src:'#'+i.photos.join(' #'),flag:i.flag||''}));
+    items.push(makeItem({name:i.name,qty,price:Math.round(unit*100)/100,disc:i.discount||0,taxable:!!i.taxable,src:'#'+i.photos.join(' #'),flag:i.flag||''}));
   }
   receiptSavings=fill?Number(rv.savings)||0:0;
   if(fill){$('tax').value=fmt(rv.tax);$('tax-kind').value='amount';$('svc').value=fmt(rv.svc);$('svc-kind').value='amount';$('coupon-val').value=fmt(rv.od);$('coupon-kind').value='amount';if(Number(rv.total)>0)$('paid').value=fmt(rv.total)}
